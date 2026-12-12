@@ -3,305 +3,447 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050812">
-<title>TRI-FACTYSE | Digital Excellence</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050816">
+<title>TRI-FACTYSE | Beyond Ordinary</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#36baff;--purple:#9671ff;--muted:#9aaac2}
 html{scroll-behavior:smooth}
 body{
- background:#050812;color:#fff;
- font-family:Inter,sans-serif;overflow-x:hidden;
+ background:#050816;color:#fff;
+ font-family:Inter,Arial,sans-serif;overflow-x:hidden;
 }
-:root{--blue:#36a9ff;--cyan:#70e4ff;--muted:#8b9bb5}
 body:before{
  content:"";position:fixed;inset:0;z-index:-2;
  background:
- radial-gradient(ellipse at 50% 0%,#123b714d,transparent 48%),
- radial-gradient(ellipse at 100% 70%,#102e5840,transparent 45%),
- #050812;
-}
-body:after{
- content:"";position:fixed;inset:0;z-index:-1;
- pointer-events:none;opacity:.13;
- background-image:radial-gradient(#77bfff 1px,transparent 1px);
- background-size:35px 35px;
+ radial-gradient(ellipse at 20% 0%,#164b8740,transparent 45%),
+ radial-gradient(ellipse at 90% 70%,#542c8c25,transparent 45%),
+ #050816;
 }
 header{
- height:85px;padding:0 7%;
- display:flex;align-items:center;justify-content:space-between;
- position:sticky;top:0;z-index:100;
- background:#050812d9;backdrop-filter:blur(20px);
- border-bottom:1px solid #ffffff12;
+ height:76px;padding:0 6%;
+ display:flex;justify-content:space-between;align-items:center;
+ position:sticky;top:0;z-index:20;
+ background:#070b1bdc;backdrop-filter:blur(18px);
+ border-bottom:1px solid #ffffff16;
 }
 .brand{display:flex;align-items:center;gap:12px}
-.brand-icon{
+.logo-icon{
  width:43px;height:43px;border-radius:13px;
  display:grid;place-items:center;
- background:linear-gradient(135deg,#5ecbff,#1463c8);
- color:white;font-size:23px;font-weight:900;
- box-shadow:0 0 25px #238cff55;
+ background:linear-gradient(135deg,#70eaff,#2364ff,#804aff);
+ box-shadow:0 0 25px #35aaff66;
+ font-size:24px;font-weight:900;
+ animation:logoMove 2.2s ease-in-out infinite;
+}
+@keyframes logoMove{
+ 0%,100%{transform:rotateY(0deg) rotate(-5deg);box-shadow:0 0 15px #35aaff55}
+ 50%{transform:rotateY(180deg) rotate(5deg);box-shadow:0 0 35px #35aaffaa}
 }
 .brand-name{
  font-family:Orbitron,sans-serif;
- font-size:19px;font-weight:800;letter-spacing:1px;
+ font-size:18px;font-weight:900;letter-spacing:1px;
 }
-.brand-name span{color:#55baff}
-nav{display:flex;gap:30px}
-nav a{
- color:#a8b8d0;text-decoration:none;font-size:13px;
- transition:.3s
-}
-nav a:hover{color:var(--cyan)}
+.brand-name span{color:#57bfff}
+nav{display:flex;gap:23px}
+nav a{color:#bdc9dd;text-decoration:none;font-size:12px}
+nav a:hover{color:#5acaff}
 .nav-btn{
- padding:11px 19px;border:1px solid #348cff70;
- border-radius:8px;color:#fff;text-decoration:none;
- font-size:12px;background:#1675d91c;
+ padding:10px 16px;border-radius:8px;
+ background:#153b66;border:1px solid #388dff88;
+ color:white;text-decoration:none;font-size:12px;
 }
 .hero{
- min-height:660px;display:flex;flex-direction:column;
- align-items:center;justify-content:center;text-align:center;
- padding:90px 20px 65px;position:relative;
+ padding:65px 6% 40px;
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:35px;max-width:1250px;margin:auto;
 }
 .eyebrow{
- border:1px solid #398ee94d;padding:9px 17px;
- border-radius:40px;color:#80caff;font-size:10px;
- letter-spacing:3px;background:#0e24422b;
+ display:inline-block;padding:9px 14px;border-radius:30px;
+ background:#12375a55;border:1px solid #3b9dff66;
+ color:#72ceff;font-size:10px;letter-spacing:2px;
 }
 .hero h1{
  font-family:Orbitron,sans-serif;
- font-size:clamp(38px,7vw,76px);
- letter-spacing:-3px;line-height:1.2;
- margin:30px 0 15px;
+ font-size:clamp(36px,5vw,65px);
+ line-height:1.2;margin:24px 0;
 }
-.hero h1 span{
- background:linear-gradient(90deg,#fff,#64baff,#9aebff);
- background-clip:text;-webkit-background-clip:text;
- color:transparent;
+.gradient{
+ background:linear-gradient(90deg,#54caff,#a48aff,#fff);
+ color:transparent;background-clip:text;
 }
-.hero p{
- max-width:580px;color:#9eacc1;
- font-size:15px;line-height:1.9;
+.hero p{color:var(--muted);font-size:14px;line-height:1.9}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{
+ padding:14px 20px;border-radius:9px;
+ text-decoration:none;font-size:12px;font-weight:800;
+ display:inline-block;cursor:pointer;border:0;
 }
-.hero-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;justify-content:center}
-.primary,.secondary{
- padding:15px 25px;border-radius:9px;
- text-decoration:none;font-weight:700;font-size:13px;
- transition:.3s;display:inline-block;
+.primary{background:linear-gradient(100deg,#1478f6,#4dcaff);color:white}
+.secondary{border:1px solid #526581;color:white;background:#ffffff08}
+.game-card{
+ padding:18px;border-radius:20px;
+ background:linear-gradient(145deg,#152b49,#0a1429);
+ border:1px solid #398bdc55;
+ box-shadow:0 20px 70px #0008,0 0 35px #168bff19;
+ position:relative;overflow:hidden;
 }
-.primary{
- color:white;background:linear-gradient(110deg,#1678ec,#39baff);
- box-shadow:0 8px 35px #168aff40;
+.game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.game-top strong{font-family:Orbitron;font-size:13px}
+.live{font-size:10px;color:#65e6b3;letter-spacing:1px}
+.game-screen{
+ height:190px;border-radius:12px;position:relative;overflow:hidden;
+ background:linear-gradient(#0b2444,#10203b 72%,#14253b);
+ border:1px solid #416a9955;
 }
-.secondary{border:1px solid #ffffff2a;color:#dceaff}
-.primary:hover,.secondary:hover{transform:translateY(-3px)}
-.orb{
- width:145px;height:145px;border-radius:50%;
- margin:55px auto 0;display:grid;place-items:center;
- font-size:60px;
- background:radial-gradient(circle at 35% 25%,#a4e5ff,#1974d8 40%,#07172f 75%);
- box-shadow:0 0 35px #198aff77,0 0 110px #168aff35;
- animation:float 4s ease-in-out infinite;
- border:1px solid #9cdcff80;
+.game-screen:before{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse at 50% 20%,#298aff38,transparent 65%);
 }
-@keyframes float{50%{transform:translateY(-13px)}}
-.stats{
- display:flex;justify-content:center;gap:65px;
- flex-wrap:wrap;margin-top:55px;
+.game-screen canvas{width:100%;height:100%;display:block}
+.game-controls{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin-top:14px;
 }
-.stat strong{font-family:Orbitron;color:#8bd8ff;font-size:23px}
-.stat small{display:block;color:#8293ad;font-size:10px;letter-spacing:2px;margin-top:5px}
-section{padding:85px 7%}
-.section-head{text-align:center;margin-bottom:42px}
-.section-head small{color:#54baff;letter-spacing:3px;font-size:10px}
-.section-head h2{font-size:clamp(27px,4vw,40px);margin:12px 0}
-.section-head p{color:#8e9db5;font-size:14px}
+.play-btn{
+ flex:1;background:linear-gradient(100deg,#1379fa,#40c8ff);
+ border:0;border-radius:9px;padding:14px;
+ color:white;font-weight:900;letter-spacing:1px;
+ cursor:pointer;
+}
+.score{font-family:Orbitron;font-size:12px;color:#8cd9ff}
+.game-hint{text-align:center;color:#8195b3;font-size:10px;margin-top:12px}
+.section{padding:75px 6%;max-width:1150px;margin:auto}
+.heading{text-align:center;margin-bottom:32px}
+.heading small{color:#5bbcff;letter-spacing:3px;font-size:10px}
+.heading h2{font-family:Orbitron;font-size:clamp(23px,4vw,35px);margin:12px 0}
+.heading p{color:var(--muted);font-size:13px}
 .glass{
- background:linear-gradient(140deg,#152641c9,#0c1528e8);
- border:1px solid #ffffff17;
- border-radius:20px;
- box-shadow:0 20px 65px #0005;
- backdrop-filter:blur(15px);
+ background:linear-gradient(145deg,#152541,#0b1427);
+ border:1px solid #ffffff19;border-radius:19px;
+ padding:30px;max-width:650px;margin:auto;
+ box-shadow:0 20px 55px #0005;
 }
-.access{max-width:620px;margin:auto;padding:35px}
-.access-icon{font-size:37px;margin-bottom:16px}
-.access h3{font-size:22px}
-.access p{color:#8e9db5;font-size:13px;margin:8px 0 20px}
+.glass h3{font-size:22px;margin-bottom:8px}
+.glass p{font-size:13px;color:var(--muted);margin-bottom:15px}
 input{
- width:100%;padding:16px;margin:8px 0;
- background:#060e1d;border:1px solid #314461;
- border-radius:9px;color:white;outline:none;
- font:inherit;font-size:13px;
+ width:100%;padding:15px;margin:8px 0;
+ background:#071123;border:1px solid #354b6b;
+ border-radius:9px;color:white;font-size:14px;
+ outline:none;
 }
-input:focus{border-color:#48adff;box-shadow:0 0 15px #248fff22}
+input:focus{border-color:#4abaff}
 .action{
- border:0;width:100%;padding:16px;
- border-radius:9px;background:linear-gradient(100deg,#176de0,#35b9ff);
- color:white;font-weight:800;letter-spacing:1px;
- cursor:pointer;margin-top:12px;
+ width:100%;padding:15px;margin-top:12px;
+ border:0;border-radius:9px;
+ background:linear-gradient(100deg,#1975f2,#42c4ff);
+ color:white;font-weight:800;cursor:pointer;
 }
-#unlockMessage,#uploadMessage{color:#83d6ff;font-size:13px;margin-top:15px}
+.message{font-size:12px;color:#7dd4ff;margin-top:12px}
 .features{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
+ display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
 }
 .feature{
- padding:28px;border-radius:16px;
- background:#101d32;border:1px solid #ffffff12;
- transition:.35s;
+ padding:23px;border:1px solid #ffffff15;
+ background:#111e34;border-radius:15px;
+ transition:.3s;
 }
-.feature:hover{
- transform:translateY(-8px);
- border-color:#49aaff8c;
- box-shadow:0 15px 40px #137bff1b;
-}
-.feature .icon{font-size:32px}
-.feature h3{font-size:17px;margin:17px 0 7px}
-.feature p{font-size:12px;color:#8e9db5;line-height:1.8}
-.admin{max-width:620px;margin:auto;padding:32px}
+.feature:hover{transform:translateY(-7px);border-color:#40b8ff}
+.feature .ico{font-size:30px}
+.feature h3{font-size:14px;margin:14px 0 7px}
+.feature p{color:#94a6c0;font-size:11px;line-height:1.7}
 footer{
- border-top:1px solid #ffffff15;
- padding:45px 20px;text-align:center;
- background:#080f1d;
+ padding:38px 20px;text-align:center;
+ border-top:1px solid #ffffff16;background:#080e1d;
 }
-footer p{color:#8293ac;font-size:12px;margin-top:10px}
-footer strong{color:#65bdff}
-@media(max-width:650px){
- header{padding:0 5%;height:72px}
- .brand-name{font-size:15px}
- nav{gap:12px}
- nav a{font-size:11px}
+footer strong{color:#5bc7ff;letter-spacing:4px}
+footer p{font-size:11px;color:#8394ae;margin-top:10px}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;padding-top:48px}
+ .features{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+ header{padding:0 4%;height:68px}
+ .brand-name{font-size:14px}
+ .logo-icon{width:36px;height:36px}
+ nav{gap:11px}
+ nav a{font-size:10px}
  .nav-btn{display:none}
- .hero{min-height:590px}
- .stats{gap:30px}
- section{padding:65px 5%}
- .access,.admin{padding:23px}
+ .hero{padding:45px 5% 20px}
+ .game-screen{height:175px}
+ .section{padding:55px 5%}
+ .glass{padding:22px}
+ .features{gap:10px}
+ .feature{padding:17px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="brand">
-  <div class="brand-icon">T</div>
+  <div class="logo-icon">T</div>
   <div class="brand-name">TRI-<span>FACTYSE</span></div>
  </div>
  <nav>
   <a href="#home">Home</a>
-  <a href="#access">Access</a>
-  <a href="#features">Features</a>
+  <a href="#game">Game</a>
+  <a href="#files">Files</a>
  </nav>
- <a href="#access" class="nav-btn">GET ACCESS ↗</a>
+ <a href="#files" class="nav-btn">GET ACCESS ↗</a>
 </header>
 
 <main>
-<div class="hero" id="home">
- <div class="eyebrow">✦ THE NEXT GENERATION OF DIGITAL ACCESS</div>
- <h1>Beyond Digital.<br><span>Beyond Ordinary.</span></h1>
- <p>
-  Experience a new standard of private digital access.
-  Your documents, media and digital world — all in one place.
- </p>
- <div class="hero-actions">
-  <a class="primary" href="#access">EXPLORE PLATFORM ↗</a>
-  <a class="secondary" href="#features">DISCOVER MORE</a>
+<section class="hero" id="home">
+ <div>
+  <div class="eyebrow">✦ NEXT GENERATION DIGITAL PLATFORM</div>
+  <h1>BEYOND<br><span class="gradient">ORDINARY.</span></h1>
+  <p>
+   Discover your own digital universe.
+   Explore, play and unlock your private
+   digital content in one extraordinary place.
+  </p>
+  <div class="hero-buttons">
+   <a href="#game" class="btn primary">PLAY DINO GAME ↓</a>
+   <a href="#files" class="btn secondary">UNLOCK FILES ↗</a>
+  </div>
  </div>
- <div class="orb">✦</div>
- <div class="stats">
-  <div class="stat"><strong>01</strong><small>YOUR SPACE</small></div>
-  <div class="stat"><strong>∞</strong><small>POSSIBILITIES</small></div>
-  <div class="stat"><strong>360°</strong><small>DIGITAL ACCESS</small></div>
- </div>
-</div>
 
-<section id="access">
- <div class="section-head">
-  <small>EXCLUSIVE DIGITAL ACCESS</small>
-  <h2>Enter Your Private Space</h2>
-  <p>Your unique access code opens your assigned content.</p>
- </div>
- <div class="glass access">
-  <div class="access-icon">🔐</div>
-  <h3>Unlock Your File</h3>
-  <p>Documents · Photos · Videos · Digital Files</p>
-  <form id="unlockForm">
-   <input id="secretCode" placeholder="Enter your secret access code" required>
-   <button class="action" type="submit">UNLOCK YOUR FILE →</button>
-  </form>
-  <div id="unlockMessage"></div>
+ <div class="game-card" id="game">
+  <div class="game-top">
+   <strong>🦖 DINO RUNNER</strong>
+   <span class="live">● PLAYABLE GAME</span>
+  </div>
+  <div class="game-screen">
+   <canvas id="gameCanvas"></canvas>
+  </div>
+  <div class="game-controls">
+   <button class="play-btn" id="playBtn">▶ PLAY NOW</button>
+   <span class="score">SCORE: <span id="score">0</span></span>
+  </div>
+  <div class="game-hint" id="gameHint">
+   Tap PLAY NOW • Tap screen or press SPACE to jump
+  </div>
  </div>
 </section>
 
-<section id="features">
- <div class="section-head">
-  <small>BUILT FOR YOUR DIGITAL WORLD</small>
-  <h2>One Platform. Endless Possibilities.</h2>
-  <p>A dedicated space for your digital content.</p>
+<section class="section" id="files">
+ <div class="heading">
+  <small>EXCLUSIVE DIGITAL ACCESS</small>
+  <h2>Unlock Your File</h2>
+  <p>One code. Your private content.</p>
+ </div>
+ <div class="glass">
+  <div style="font-size:34px">🔐</div>
+  <h3>Private Access Portal</h3>
+  <p>Enter your unique code to access your assigned file.</p>
+  <form id="unlockForm">
+   <input id="secretCode" placeholder="Enter your secret code" required>
+   <button class="action">UNLOCK YOUR FILE →</button>
+  </form>
+  <div class="message" id="unlockMessage"></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="heading">
+  <small>YOUR DIGITAL UNIVERSE</small>
+  <h2>One Platform. Everything.</h2>
+  <p>A place for your digital world.</p>
  </div>
  <div class="features">
   <div class="feature">
-   <div class="icon">📄</div>
+   <div class="ico">📄</div>
    <h3>Documents</h3>
-   <p>Access your PDF and important documents.</p>
+   <p>PDF and document access.</p>
   </div>
   <div class="feature">
-   <div class="icon">🎬</div>
-   <h3>Video Library</h3>
-   <p>Your assigned video content in one place.</p>
+   <div class="ico">🎬</div>
+   <h3>Videos</h3>
+   <p>Private video library.</p>
   </div>
   <div class="feature">
-   <div class="icon">🖼️</div>
-   <h3>Image Gallery</h3>
-   <p>Access your personal image collection.</p>
+   <div class="ico">🖼️</div>
+   <h3>Images</h3>
+   <p>Photo and image access.</p>
   </div>
   <div class="feature">
-   <div class="icon">🔐</div>
-   <h3>Private Access</h3>
-   <p>Unique access codes for individual files.</p>
+   <div class="ico">🔒</div>
+   <h3>Privacy</h3>
+   <p>Individual access codes.</p>
   </div>
- </div>
+</div>
 </section>
 
-<section id="admin">
- <div class="section-head">
+<section class="section" id="admin">
+ <div class="heading">
   <small>ADMINISTRATION</small>
-  <h2>Content Management</h2>
-  <p>Authorized administrator upload panel.</p>
+  <h2>File Management</h2>
+  <p>Administrator access only.</p>
  </div>
- <div class="glass admin">
+ <div class="glass">
   <h3>📂 Upload New File</h3>
-  <p style="color:#91a5bf;font-size:13px;margin:8px 0 15px">
-   PDF, DOC, DOCX, JPG, PNG, MP4 and more.
-  </p>
+  <p>PDF, DOC, DOCX, JPG, PNG, MP4 and more.</p>
   <form id="uploadForm">
    <input id="adminKey" type="password" placeholder="Admin authentication key" required>
    <input id="fileInput" type="file" required>
    <input id="newCode" placeholder="Create unique access code" required>
-   <button class="action" type="submit">UPLOAD FILE</button>
+   <button class="action">UPLOAD FILE</button>
   </form>
-  <div id="uploadMessage"></div>
+  <div id="uploadMessage" class="message"></div>
  </div>
 </section>
 </main>
 
 <footer>
  <div class="brand" style="justify-content:center">
-  <div class="brand-icon">T</div>
+  <div class="logo-icon">T</div>
   <div class="brand-name">TRI-<span>FACTYSE</span></div>
  </div>
- <p>THE FUTURE IS YOURS TO EXPLORE.</p>
- <p>Designed & Developed by <strong>HAMDANIG</strong></p>
- <p>© 2026 TRI-FACTYSE. All Rights Reserved.</p>
+ <p>YOUR DIGITAL WORLD. YOUR PRIVATE SPACE.</p>
+ <p>DESIGNED & CREATED BY</p>
+ <strong>✦ HAMDANIG ✦</strong>
+ <p>© 2026 TRI-FACTYSE. ALL RIGHTS RESERVED.</p>
 </footer>
 
 <script>
-const API="/api";
+// DINO RUNNER GAME
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
+const playBtn=document.getElementById("playBtn");
+const scoreEl=document.getElementById("score");
+const hint=document.getElementById("gameHint");
 
+let running=false,over=false,score=0,frame=0;
+let dino={x:35,y:0,w:29,h:34,vy:0,jump:false};
+let obstacles=[];
+
+function resize(){
+ const r=canvas.getBoundingClientRect();
+ const oldW=canvas.width;
+ canvas.width=Math.max(300,r.width*devicePixelRatio);
+ canvas.height=Math.max(150,r.height*devicePixelRatio);
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ dino.y=canvas.clientHeight-45;
+}
+window.addEventListener("resize",resize);
+resize();
+
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ ctx.clearRect(0,0,w,h);
+ const ground=h-12;
+
+ // Stars
+ for(let i=0;i<18;i++){
+  const x=(i*83-frame*.3)%(w+10);
+  ctx.fillStyle="#8ad5ff66";
+  ctx.fillRect(x,(i*31)%95,2,2);
+ }
+ // Ground
+ ctx.strokeStyle="#50baff88";
+ ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(0,ground);ctx.lineTo(w,ground);ctx.stroke();
+
+ // Dino
+ ctx.save();
+ ctx.translate(dino.x,dino.y);
+ ctx.fillStyle="#55d7ff";
+ ctx.shadowColor="#24aaff";
+ ctx.shadowBlur=12;
+ ctx.fillRect(0,9,23,21);
+ ctx.fillRect(14,0,15,16);
+ ctx.fillRect(-5,14,7,7);
+ ctx.fillStyle="#07152a";
+ ctx.shadowBlur=0;
+ ctx.fillRect(23,4,3,3);
+ ctx.fillStyle="#55d7ff";
+ ctx.fillRect(4,29,6,7);
+ ctx.fillRect(17,29,6,7);
+ ctx.restore();
+
+ // Obstacles
+ obstacles.forEach(o=>{
+  ctx.fillStyle="#b28aff";
+  ctx.shadowColor="#9a6aff";ctx.shadowBlur=12;
+  ctx.fillRect(o.x,ground-o.h,o.w,o.h);
+  ctx.shadowBlur=0;
+  ctx.fillStyle="#d4bfff";
+  ctx.fillRect(o.x+4,ground-o.h+5,4,5);
+ });
+ ctx.shadowBlur=0;
+
+ if(!running){
+  ctx.fillStyle="#b5d8ff";
+  ctx.font="12px Arial";
+  ctx.textAlign="center";
+  ctx.fillText(over?"GAME OVER — PRESS RESTART":"READY TO RUN?",w/2,28);
+ }
+}
+
+function jump(){
+ if(running&&!dino.jump){
+  dino.vy=-10.5;dino.jump=true;
+ }
+}
+
+function startGame(){
+ running=true;over=false;score=0;frame=0;obstacles=[];
+ dino.y=canvas.clientHeight-45;
+ dino.vy=0;dino.jump=false;
+ playBtn.textContent="RESTART GAME";
+ hint.textContent="Jump over obstacles! Good luck!";
+ gameLoop();
+}
+
+function gameLoop(){
+ if(!running){draw();return}
+ const h=canvas.clientHeight,ground=h-12;
+ frame++;
+ dino.y+=dino.vy;
+ dino.vy+=.48;
+ if(dino.y>=ground-34){dino.y=ground-34;dino.vy=0;dino.jump=false}
+ if(frame%85===0){
+  obstacles.push({x:canvas.clientWidth+10,w:13,h:22+Math.random()*15});
+ }
+ obstacles.forEach(o=>o.x-=3.5);
+ obstacles=obstacles.filter(o=>o.x>-30);
+
+ for(const o of obstacles){
+  if(dino.x+23>o.x+3&&dino.x+3<o.x+o.w&&
+     dino.y+34>ground-o.h){
+   running=false;over=true;
+   hint.textContent="Game over! Tap RESTART GAME to play again.";
+   playBtn.textContent="↻ PLAY AGAIN";
+  }
+ }
+ if(running){
+  score++;
+  scoreEl.textContent=Math.floor(score/5);
+ }
+ draw();
+ if(running)requestAnimationFrame(gameLoop);
+}
+
+playBtn.addEventListener("click",startGame);
+canvas.addEventListener("pointerdown",jump);
+document.addEventListener("keydown",e=>{
+ if(e.code==="Space"||e.code==="ArrowUp"){
+  if(running){e.preventDefault();jump()}
+ }
+});
+draw();
+
+// PRIVATE FILE API - connect backend before use
+const API="/api";
 document.getElementById("unlockForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const msg=document.getElementById("unlockMessage");
- msg.textContent="Verifying access...";
+ msg.textContent="Checking access code...";
  try{
   const r=await fetch(API+"/unlock",{
    method:"POST",headers:{"Content-Type":"application/json"},
@@ -312,9 +454,8 @@ document.getElementById("unlockForm").addEventListener("submit",async e=>{
   if(d.url){
    msg.textContent="";
    const a=document.createElement("a");
-   a.href=d.url;a.textContent="Open your file ↗";
-   a.target="_blank";a.rel="noopener";
-   msg.append(a);
+   a.href=d.url;a.target="_blank";a.rel="noopener";
+   a.textContent="Open your file ↗";msg.append(a);
   }else msg.textContent=d.message||"File unavailable";
  }catch(err){msg.textContent=err.message}
 });
@@ -331,7 +472,7 @@ document.getElementById("uploadForm").addEventListener("submit",async e=>{
   form.append("code",document.getElementById("newCode").value);
   const r=await fetch(API+"/upload",{
    method:"POST",
-   headers:{"Authorization":"Bearer "+document.getElementById("adminKey").value},
+   headers:{Authorization:"Bearer "+document.getElementById("adminKey").value},
    body:form
   });
   const d=await r.json();

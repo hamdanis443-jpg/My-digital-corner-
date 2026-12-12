@@ -4,516 +4,375 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>My Digital Corner | Explore Your Digital Universe</title>
-
-<meta name="description" content="Welcome to My Digital Corner. Explore digital content, exclusive videos and creativity.">
-
-<meta name="theme-color" content="#0b1224">
+<meta name="theme-color" content="#080b18">
+<title>TRI-FACTYSE | Premium Digital Experience</title>
+<meta name="description" content="Tri-Factyse — Your private digital video access platform.">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080b18;
+  --panel:#10172a;
+  --blue:#42d9ff;
+  --purple:#9272ff;
+  --muted:#9ba8c2;
+  --white:#f5f7ff;
 }
-
-html {
-  scroll-behavior: smooth;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Inter,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ min-height:100vh;
+ overflow-x:hidden;
 }
-
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #080f20;
-  color: #ffffff;
-  line-height: 1.6;
+body:before{
+ content:"";
+ position:fixed;
+ width:550px;height:550px;
+ background:#2455ff20;
+ filter:blur(110px);
+ top:-220px;left:-180px;
+ pointer-events:none;
+ z-index:-1;
 }
-
-header {
-  background: #101a30;
-  border-bottom: 1px solid #26344d;
-  padding: 17px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+body:after{
+ content:"";
+ position:fixed;
+ width:500px;height:500px;
+ background:#8b4dff18;
+ filter:blur(120px);
+ bottom:-250px;right:-150px;
+ pointer-events:none;
+ z-index:-1;
 }
-
-.logo {
-  font-size: 20px;
-  font-weight: 800;
-  color: #ffffff;
+nav{
+ height:82px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:0 8%;
+ border-bottom:1px solid #ffffff12;
+ background:#080b18cc;
+ backdrop-filter:blur(20px);
+ position:sticky;top:0;z-index:10;
 }
-
-.logo span {
-  color: #60a5fa;
+.brand{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:-1.3px;
 }
-
-nav a {
-  color: #d5dfef;
-  text-decoration: none;
-  margin-left: 18px;
-  font-size: 14px;
+.brand span{color:var(--blue)}
+.nav-right{
+ display:flex;align-items:center;gap:25px;
 }
-
-nav a:hover {
-  color: #60a5fa;
+.nav-right a{
+ color:#c0c9da;text-decoration:none;font-size:13px;
 }
-
-.hero {
-  text-align: center;
-  padding: 90px 20px 65px;
-  background:
-    radial-gradient(ellipse at top, #1b3970 0%, transparent 65%),
-    #080f20;
+.admin-btn{
+ background:#17243a;
+ border:1px solid #344866;
+ color:white;padding:11px 18px;
+ border-radius:9px;cursor:pointer;
 }
-
-.tag {
-  display: inline-block;
-  background: #172e54;
-  color: #78b5ff;
-  padding: 7px 16px;
-  border-radius: 30px;
-  font-size: 12px;
-  letter-spacing: 1px;
-  margin-bottom: 22px;
+.hero{
+ max-width:1100px;
+ margin:auto;
+ padding:105px 25px 65px;
+ text-align:center;
 }
-
-.hero h1 {
-  font-size: clamp(34px, 7vw, 57px);
-  line-height: 1.15;
-  max-width: 750px;
-  margin: auto;
+.pill{
+ display:inline-flex;align-items:center;gap:9px;
+ border:1px solid #42d9ff44;
+ background:#42d9ff0c;
+ color:var(--blue);
+ padding:10px 17px;border-radius:30px;
+ font-size:11px;font-weight:700;
+ letter-spacing:2px;
 }
-
-.hero h1 span {
-  color: #60a5fa;
+.dot{
+ width:7px;height:7px;background:#42d9ff;
+ border-radius:50%;
+ box-shadow:0 0 12px var(--blue);
 }
-
-.hero p {
-  color: #a9bad3;
-  max-width: 560px;
-  margin: 20px auto 30px;
-  font-size: 16px;
+h1{
+ font-size:clamp(43px,8vw,82px);
+ font-weight:900;
+ letter-spacing:-5px;
+ line-height:1.08;
+ margin:30px 0 22px;
 }
-
-.main-btn {
-  display: inline-block;
-  padding: 13px 26px;
-  background: #2878f5;
-  color: white;
-  border-radius: 9px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: .2s;
+.gradient{
+ background:linear-gradient(100deg,#42d9ff,#8c7aff,#d18aff);
+ -webkit-background-clip:text;
+ background-clip:text;color:transparent;
 }
-
-.main-btn:hover {
-  background: #145bd0;
-  transform: translateY(-2px);
+.description{
+ color:var(--muted);
+ max-width:610px;margin:auto;
+ line-height:1.8;font-size:15px;
 }
-
-.section {
-  padding: 65px 20px;
-  max-width: 1050px;
-  margin: auto;
+.hero-actions{
+ display:flex;justify-content:center;
+ gap:13px;margin-top:35px;flex-wrap:wrap;
 }
-
-.section-title {
-  text-align: center;
-  font-size: 30px;
-  margin-bottom: 12px;
+.primary,.secondary{
+ padding:15px 23px;border-radius:10px;
+ font-weight:700;text-decoration:none;
+ cursor:pointer;font-size:13px;
 }
-
-.section-subtitle {
-  text-align: center;
-  color: #9aacc6;
-  margin-bottom: 35px;
+.primary{
+ color:#07101b;
+ background:linear-gradient(100deg,#42d9ff,#8b82ff);
+ border:0;
 }
-
-.unlock-card {
-  max-width: 470px;
-  margin: auto;
-  padding: 30px;
-  border: 1px solid #293d5d;
-  border-radius: 18px;
-  background: linear-gradient(145deg,#142440,#101a2e);
-  box-shadow: 0 15px 40px #0005;
+.secondary{
+ color:white;background:#ffffff08;
+ border:1px solid #ffffff25;
 }
-
-.lock-icon {
-  font-size: 38px;
-  margin-bottom: 10px;
+.section{
+ max-width:1000px;margin:35px auto 90px;
+ padding:0 22px;
 }
-
-.unlock-card h3 {
-  font-size: 23px;
-  margin-bottom: 7px;
+.access-card{
+ background:linear-gradient(145deg,#141e35,#0d1425);
+ border:1px solid #ffffff17;
+ border-radius:22px;
+ padding:40px;
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 25px 80px #0006;
 }
-
-.unlock-card p {
-  color: #aabbd4;
-  font-size: 14px;
-  margin-bottom: 18px;
+.access-card:before{
+ content:"";
+ position:absolute;top:0;left:10%;
+ width:80%;height:1px;
+ background:linear-gradient(90deg,transparent,var(--blue),transparent);
 }
-
-input {
-  width: 100%;
-  padding: 15px;
-  border-radius: 9px;
-  background: #f8fafc;
-  color: #172033;
-  border: 2px solid transparent;
-  outline: none;
-  font-size: 16px;
-  margin-bottom: 12px;
+.card-label{
+ color:var(--blue);font-size:11px;
+ letter-spacing:2px;font-weight:800;
 }
-
-input:focus {
-  border-color: #60a5fa;
+.card-heading{
+ font-size:29px;margin:17px 0 12px;
+ letter-spacing:-1px;
 }
-
-button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 9px;
-  background: #2878f5;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
+.card-text{
+ color:var(--muted);font-size:14px;
+ line-height:1.7;margin-bottom:26px;
 }
-
-button:disabled {
-  opacity: .6;
+.code-area{
+ display:flex;gap:12px;
 }
-
-#message {
-  margin-top: 15px;
-  font-size: 14px;
-  color: #ffaaaa;
+input{
+ min-width:0;flex:1;
+ background:#080e1c;
+ border:1px solid #34425c;
+ border-radius:10px;
+ padding:16px;
+ color:white;font-size:14px;
+ outline:none;
 }
-
-#videoArea {
-  display: none;
-  margin-top: 22px;
+input:focus{border-color:var(--blue)}
+.unlock{
+ padding:0 24px;border:0;
+ border-radius:10px;
+ color:#07101b;font-weight:800;
+ background:linear-gradient(100deg,#42d9ff,#8b82ff);
+ cursor:pointer;
 }
-
-#videoArea h3 {
-  margin-bottom: 12px;
+.message{
+ color:#aebbd0;
+ font-size:12px;margin-top:17px;
+ min-height:18px;
 }
-
-video {
-  width: 100%;
-  border-radius: 12px;
-  background: black;
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;margin-top:24px;
 }
-
-.back-btn {
-  margin-top: 15px;
-  background: #33445f;
+.feature{
+ background:#10182a;
+ border:1px solid #ffffff12;
+ border-radius:15px;
+ padding:24px 20px;
 }
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 18px;
+.feature-icon{
+ font-size:25px;margin-bottom:17px;
 }
-
-.feature {
-  padding: 25px;
-  background: #121f36;
-  border: 1px solid #293d5d;
-  border-radius: 14px;
+.feature h3{font-size:15px;margin-bottom:9px}
+.feature p{
+ font-size:12px;color:var(--muted);
+ line-height:1.7;
 }
-
-.feature .icon {
-  font-size: 30px;
-  margin-bottom: 10px;
+footer{
+ border-top:1px solid #ffffff12;
+ padding:40px 20px;text-align:center;
+ background:#080b18;
 }
-
-.feature h3 {
-  margin-bottom: 7px;
+.footer-brand{
+ font-size:21px;font-weight:900;
+ letter-spacing:2px;color:var(--blue);
+ text-shadow:0 0 20px #42d9ff66;
 }
-
-.feature p {
-  color: #9aacc6;
-  font-size: 14px;
+footer p{
+ color:#8491aa;font-size:12px;
+ margin-top:12px;line-height:1.8;
 }
-
-footer {
-  border-top: 1px solid #25344d;
-  padding: 30px 20px;
-  text-align: center;
-  background: #0d172b;
-  color: #91a3bf;
-  font-size: 13px;
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#000b;z-index:20;
+ align-items:center;justify-content:center;
+ padding:20px;
 }
-
-footer strong {
-  color: #60a5fa;
+.modal-box{
+ background:#111a2e;
+ border:1px solid #ffffff20;
+ border-radius:18px;padding:30px;
+ max-width:400px;width:100%;
+ text-align:center;
 }
-
-@media(max-width:600px) {
-  header {
-    padding: 15px;
-  }
-
-  .logo {
-    font-size: 17px;
-  }
-
-  nav a {
-    margin-left: 8px;
-    font-size: 12px;
-  }
-
-  .hero {
-    padding: 65px 18px 45px;
-  }
-
-  .features {
-    grid-template-columns: 1fr;
-  }
-
-  .unlock-card {
-    padding: 23px 18px;
-  }
+.modal-box h2{margin-bottom:12px}
+.modal-box p{
+ color:var(--muted);font-size:13px;
+ line-height:1.7;margin-bottom:22px;
+}
+.close{
+ margin-top:15px;color:#b4bfd0;
+ background:none;border:0;cursor:pointer;
+}
+@media(max-width:650px){
+ nav{padding:0 5%;height:70px}
+ .brand{font-size:19px}
+ .nav-right{gap:10px}
+ .nav-right a{display:none}
+ .admin-btn{padding:10px 12px;font-size:11px}
+ .hero{padding-top:75px}
+ h1{letter-spacing:-2.5px}
+ .access-card{padding:26px 19px}
+ .card-heading{font-size:24px}
+ .code-area{flex-direction:column}
+ .unlock{padding:16px}
+ .features{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">✦ My Digital <span>Corner</span></div>
+<nav>
+ <div class="brand">TRI-<span>FACTYSE</span></div>
+ <div class="nav-right">
+  <a href="#home">Home</a>
+  <a href="#access">Video Access</a>
+  <button class="admin-btn" onclick="openAdmin()">Admin Portal ↗</button>
+ </div>
+</nav>
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#videos">Videos</a>
-    <a href="#about">About</a>
-  </nav>
-</header>
-
-<section class="hero" id="home">
-  <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
-
-  <h1>
-    Explore Your <span>Digital Universe</span>
-  </h1>
-
-  <p>
-    Discover digital content, exclusive videos
-    and creative experiences. Your personal
-    corner of the internet.
+<main id="home">
+ <section class="hero">
+  <div class="pill"><span class="dot"></span> PRIVATE DIGITAL EXPERIENCE</div>
+  <h1>Access Beyond<br><span class="gradient">Ordinary.</span></h1>
+  <p class="description">
+   Welcome to Tri-Factyse. A modern private video
+   access experience designed for simplicity,
+   exclusivity and convenience.
   </p>
-
-  <a href="#videos" class="main-btn">
-    Explore Videos →
-  </a>
-</section>
-
-<section class="section" id="videos">
-
-  <h2 class="section-title">Private Video Access</h2>
-
-  <p class="section-subtitle">
-    Have an access code? Unlock your video below.
-  </p>
-
-  <div class="unlock-card">
-
-    <div class="lock-icon">🔐</div>
-
-    <h3>Unlock Your Video</h3>
-
-    <p>
-      Enter your unique secret code to access
-      your assigned video.
-    </p>
-
-    <div id="codeArea">
-
-      <input
-        type="password"
-        id="secretCode"
-        placeholder="Enter your secret code"
-        maxlength="64"
-        autocomplete="off"
-      >
-
-      <button id="unlockBtn" onclick="unlockVideo()">
-        UNLOCK VIDEO
-      </button>
-
-    </div>
-
-    <div id="message" role="status"></div>
-
-    <div id="videoArea">
-
-      <h3 id="videoTitle"></h3>
-
-      <video
-        id="videoPlayer"
-        controls
-        controlsList="nodownload"
-        disablePictureInPicture
-        playsinline
-      ></video>
-
-      <button class="back-btn" onclick="resetPlayer()">
-        ← Back
-      </button>
-
-    </div>
-
+  <div class="hero-actions">
+   <a href="#access" class="primary">Unlock Your Video ↗</a>
+   <a href="#features" class="secondary">Explore Platform</a>
   </div>
-</section>
+ </section>
 
-<section class="section" id="about">
+ <section class="section" id="access">
+  <div class="access-card">
+   <div class="card-label">✦ EXCLUSIVE CONTENT</div>
+   <h2 class="card-heading">Your Access Starts Here.</h2>
+   <p class="card-text">
+    Have an access code? Enter your unique code
+    below to access your assigned video.
+   </p>
+   <div class="code-area">
+    <input id="accessCode" type="text"
+     placeholder="Enter your access code"
+     autocomplete="off">
+    <button class="unlock" onclick="unlockVideo()">
+     UNLOCK VIDEO →
+    </button>
+   </div>
+   <div class="message" id="message">
+    Your private viewing experience awaits.
+   </div>
+  </div>
+ </section>
 
-  <h2 class="section-title">Explore My Corner</h2>
-
-  <p class="section-subtitle">
-    A place for digital creativity and content.
-  </p>
-
+ <section class="section" id="features">
   <div class="features">
-
-    <div class="feature">
-      <div class="icon">🎬</div>
-      <h3>Exclusive Videos</h3>
-      <p>Access selected videos using your unique code.</p>
-    </div>
-
-    <div class="feature">
-      <div class="icon">🔐</div>
-      <h3>Private Access</h3>
-      <p>Code-based access to assigned video content.</p>
-    </div>
-
-    <div class="feature">
-      <div class="icon">🌐</div>
-      <h3>Digital World</h3>
-      <p>Your own personal space on the internet.</p>
-    </div>
-
-    <div class="feature">
-      <div class="icon">📱</div>
-      <h3>Mobile Friendly</h3>
-      <p>Enjoy the website on phones and computers.</p>
-    </div>
-
+   <div class="feature">
+    <div class="feature-icon">✦</div>
+    <h3>Exclusive Access</h3>
+    <p>Private video access through individual codes.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon">◈</div>
+    <h3>Simple Experience</h3>
+    <p>A clean and easy-to-use viewing interface.</p>
+   </div>
+   <div class="feature">
+    <div class="feature-icon">⬡</div>
+    <h3>Modern Platform</h3>
+    <p>Designed for mobile, tablet and desktop screens.</p>
+   </div>
   </div>
-</section>
+ </section>
+</main>
 
 <footer>
-  <p>© 2026 <strong>My Digital Corner</strong></p>
-  <p>Your Personal World on the Internet.</p>
+ <div class="footer-brand">✦ HAMDANIG ✦</div>
+ <p>DESIGNED & CREATED BY HAMDANI G</p>
+ <p>© 2026 TRI-FACTYSE. ALL RIGHTS RESERVED.</p>
 </footer>
 
+<div class="modal" id="adminModal">
+ <div class="modal-box">
+  <h2>Admin Portal</h2>
+  <p>
+   The secure administrator system is being prepared.
+   Admin authentication will be connected before
+   enabling video management.
+  </p>
+  <button class="primary" onclick="closeAdmin()">GOT IT</button>
+  <br>
+  <button class="close" onclick="closeAdmin()">Close</button>
+ </div>
+</div>
+
 <script>
+function unlockVideo(){
+ const code=document.getElementById("accessCode").value.trim();
+ const message=document.getElementById("message");
 
-// Add your Supabase project details later.
-const SUPABASE_URL = "YOUR_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_KEY";
+ if(!code){
+  message.textContent="Please enter your access code.";
+  return;
+ }
 
-async function unlockVideo() {
-
-  const code = document
-    .getElementById("secretCode")
-    .value.trim();
-
-  const message = document.getElementById("message");
-  const button = document.getElementById("unlockBtn");
-
-  if (!code) {
-    message.textContent = "Please enter your secret code.";
-    return;
-  }
-
-  if (
-    SUPABASE_URL === "YOUR_PROJECT_URL" ||
-    SUPABASE_ANON_KEY === "YOUR_PUBLISHABLE_KEY"
-  ) {
-    message.textContent =
-      "Video access is being configured. Please try again later.";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "VERIFYING...";
-
-  message.textContent = "";
-
-  try {
-
-    const response = await fetch(
-      SUPABASE_URL + "/functions/v1/unlock-video",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_ANON_KEY,
-          "Authorization": "Bearer " + SUPABASE_ANON_KEY
-        },
-        body: JSON.stringify({ code })
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error || "Invalid code.");
-    }
-
-    document.getElementById("videoTitle")
-      .textContent = result.title;
-
-    const player = document.getElementById("videoPlayer");
-
-    player.src = result.videoUrl;
-
-    document.getElementById("codeArea").style.display = "none";
-
-    document.getElementById("videoArea").style.display = "block";
-
-  } catch (error) {
-
-    message.textContent = error.message;
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "UNLOCK VIDEO";
-
-  }
+ message.textContent=
+ "Video access is not configured yet. Please check back soon.";
 }
 
-function resetPlayer() {
-
-  const player = document.getElementById("videoPlayer");
-
-  player.pause();
-  player.removeAttribute("src");
-  player.load();
-
-  document.getElementById("videoArea").style.display = "none";
-
-  document.getElementById("codeArea").style.display = "block";
-
-  document.getElementById("secretCode").value = "";
-
-  document.getElementById("message").textContent = "";
-
+function openAdmin(){
+ document.getElementById("adminModal").style.display="flex";
 }
-
+function closeAdmin(){
+ document.getElementById("adminModal").style.display="none";
+}
+document.getElementById("accessCode").addEventListener("keydown",e=>{
+ if(e.key==="Enter") unlockVideo();
+});
 </script>
 
 </body>
-  </html>
-
+</html>

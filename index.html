@@ -4,375 +4,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b18">
-<title>TRI-FACTYSE | Premium Digital Experience</title>
-<meta name="description" content="Tri-Factyse — Your private digital video access platform.">
-
+<meta name="theme-color" content="#050812">
+<title>TRI-FACTYSE | Digital Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --bg:#080b18;
-  --panel:#10172a;
-  --blue:#42d9ff;
-  --purple:#9272ff;
-  --muted:#9ba8c2;
-  --white:#f5f7ff;
-}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- font-family:Inter,Arial,sans-serif;
- background:var(--bg);
- color:var(--white);
- min-height:100vh;
- overflow-x:hidden;
+ background:#050812;color:#fff;
+ font-family:Inter,sans-serif;overflow-x:hidden;
 }
+:root{--blue:#36a9ff;--cyan:#70e4ff;--muted:#8b9bb5}
 body:before{
- content:"";
- position:fixed;
- width:550px;height:550px;
- background:#2455ff20;
- filter:blur(110px);
- top:-220px;left:-180px;
- pointer-events:none;
- z-index:-1;
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 50% 0%,#123b714d,transparent 48%),
+ radial-gradient(ellipse at 100% 70%,#102e5840,transparent 45%),
+ #050812;
 }
 body:after{
- content:"";
- position:fixed;
- width:500px;height:500px;
- background:#8b4dff18;
- filter:blur(120px);
- bottom:-250px;right:-150px;
- pointer-events:none;
- z-index:-1;
+ content:"";position:fixed;inset:0;z-index:-1;
+ pointer-events:none;opacity:.13;
+ background-image:radial-gradient(#77bfff 1px,transparent 1px);
+ background-size:35px 35px;
 }
-nav{
- height:82px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:0 8%;
+header{
+ height:85px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ position:sticky;top:0;z-index:100;
+ background:#050812d9;backdrop-filter:blur(20px);
  border-bottom:1px solid #ffffff12;
- background:#080b18cc;
- backdrop-filter:blur(20px);
- position:sticky;top:0;z-index:10;
 }
-.brand{
- font-size:23px;
- font-weight:900;
- letter-spacing:-1.3px;
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+ width:43px;height:43px;border-radius:13px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#5ecbff,#1463c8);
+ color:white;font-size:23px;font-weight:900;
+ box-shadow:0 0 25px #238cff55;
 }
-.brand span{color:var(--blue)}
-.nav-right{
- display:flex;align-items:center;gap:25px;
+.brand-name{
+ font-family:Orbitron,sans-serif;
+ font-size:19px;font-weight:800;letter-spacing:1px;
 }
-.nav-right a{
- color:#c0c9da;text-decoration:none;font-size:13px;
+.brand-name span{color:#55baff}
+nav{display:flex;gap:30px}
+nav a{
+ color:#a8b8d0;text-decoration:none;font-size:13px;
+ transition:.3s
 }
-.admin-btn{
- background:#17243a;
- border:1px solid #344866;
- color:white;padding:11px 18px;
- border-radius:9px;cursor:pointer;
+nav a:hover{color:var(--cyan)}
+.nav-btn{
+ padding:11px 19px;border:1px solid #348cff70;
+ border-radius:8px;color:#fff;text-decoration:none;
+ font-size:12px;background:#1675d91c;
 }
 .hero{
- max-width:1100px;
- margin:auto;
- padding:105px 25px 65px;
- text-align:center;
+ min-height:660px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+ padding:90px 20px 65px;position:relative;
 }
-.pill{
- display:inline-flex;align-items:center;gap:9px;
- border:1px solid #42d9ff44;
- background:#42d9ff0c;
- color:var(--blue);
- padding:10px 17px;border-radius:30px;
- font-size:11px;font-weight:700;
- letter-spacing:2px;
+.eyebrow{
+ border:1px solid #398ee94d;padding:9px 17px;
+ border-radius:40px;color:#80caff;font-size:10px;
+ letter-spacing:3px;background:#0e24422b;
 }
-.dot{
- width:7px;height:7px;background:#42d9ff;
- border-radius:50%;
- box-shadow:0 0 12px var(--blue);
+.hero h1{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(38px,7vw,76px);
+ letter-spacing:-3px;line-height:1.2;
+ margin:30px 0 15px;
 }
-h1{
- font-size:clamp(43px,8vw,82px);
- font-weight:900;
- letter-spacing:-5px;
- line-height:1.08;
- margin:30px 0 22px;
+.hero h1 span{
+ background:linear-gradient(90deg,#fff,#64baff,#9aebff);
+ background-clip:text;-webkit-background-clip:text;
+ color:transparent;
 }
-.gradient{
- background:linear-gradient(100deg,#42d9ff,#8c7aff,#d18aff);
- -webkit-background-clip:text;
- background-clip:text;color:transparent;
+.hero p{
+ max-width:580px;color:#9eacc1;
+ font-size:15px;line-height:1.9;
 }
-.description{
- color:var(--muted);
- max-width:610px;margin:auto;
- line-height:1.8;font-size:15px;
-}
-.hero-actions{
- display:flex;justify-content:center;
- gap:13px;margin-top:35px;flex-wrap:wrap;
-}
+.hero-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;justify-content:center}
 .primary,.secondary{
- padding:15px 23px;border-radius:10px;
- font-weight:700;text-decoration:none;
- cursor:pointer;font-size:13px;
+ padding:15px 25px;border-radius:9px;
+ text-decoration:none;font-weight:700;font-size:13px;
+ transition:.3s;display:inline-block;
 }
 .primary{
- color:#07101b;
- background:linear-gradient(100deg,#42d9ff,#8b82ff);
- border:0;
+ color:white;background:linear-gradient(110deg,#1678ec,#39baff);
+ box-shadow:0 8px 35px #168aff40;
 }
-.secondary{
- color:white;background:#ffffff08;
- border:1px solid #ffffff25;
+.secondary{border:1px solid #ffffff2a;color:#dceaff}
+.primary:hover,.secondary:hover{transform:translateY(-3px)}
+.orb{
+ width:145px;height:145px;border-radius:50%;
+ margin:55px auto 0;display:grid;place-items:center;
+ font-size:60px;
+ background:radial-gradient(circle at 35% 25%,#a4e5ff,#1974d8 40%,#07172f 75%);
+ box-shadow:0 0 35px #198aff77,0 0 110px #168aff35;
+ animation:float 4s ease-in-out infinite;
+ border:1px solid #9cdcff80;
 }
-.section{
- max-width:1000px;margin:35px auto 90px;
- padding:0 22px;
+@keyframes float{50%{transform:translateY(-13px)}}
+.stats{
+ display:flex;justify-content:center;gap:65px;
+ flex-wrap:wrap;margin-top:55px;
 }
-.access-card{
- background:linear-gradient(145deg,#141e35,#0d1425);
+.stat strong{font-family:Orbitron;color:#8bd8ff;font-size:23px}
+.stat small{display:block;color:#8293ad;font-size:10px;letter-spacing:2px;margin-top:5px}
+section{padding:85px 7%}
+.section-head{text-align:center;margin-bottom:42px}
+.section-head small{color:#54baff;letter-spacing:3px;font-size:10px}
+.section-head h2{font-size:clamp(27px,4vw,40px);margin:12px 0}
+.section-head p{color:#8e9db5;font-size:14px}
+.glass{
+ background:linear-gradient(140deg,#152641c9,#0c1528e8);
  border:1px solid #ffffff17;
- border-radius:22px;
- padding:40px;
- position:relative;
- overflow:hidden;
- box-shadow:0 25px 80px #0006;
+ border-radius:20px;
+ box-shadow:0 20px 65px #0005;
+ backdrop-filter:blur(15px);
 }
-.access-card:before{
- content:"";
- position:absolute;top:0;left:10%;
- width:80%;height:1px;
- background:linear-gradient(90deg,transparent,var(--blue),transparent);
-}
-.card-label{
- color:var(--blue);font-size:11px;
- letter-spacing:2px;font-weight:800;
-}
-.card-heading{
- font-size:29px;margin:17px 0 12px;
- letter-spacing:-1px;
-}
-.card-text{
- color:var(--muted);font-size:14px;
- line-height:1.7;margin-bottom:26px;
-}
-.code-area{
- display:flex;gap:12px;
-}
+.access{max-width:620px;margin:auto;padding:35px}
+.access-icon{font-size:37px;margin-bottom:16px}
+.access h3{font-size:22px}
+.access p{color:#8e9db5;font-size:13px;margin:8px 0 20px}
 input{
- min-width:0;flex:1;
- background:#080e1c;
- border:1px solid #34425c;
- border-radius:10px;
- padding:16px;
- color:white;font-size:14px;
- outline:none;
+ width:100%;padding:16px;margin:8px 0;
+ background:#060e1d;border:1px solid #314461;
+ border-radius:9px;color:white;outline:none;
+ font:inherit;font-size:13px;
 }
-input:focus{border-color:var(--blue)}
-.unlock{
- padding:0 24px;border:0;
- border-radius:10px;
- color:#07101b;font-weight:800;
- background:linear-gradient(100deg,#42d9ff,#8b82ff);
- cursor:pointer;
+input:focus{border-color:#48adff;box-shadow:0 0 15px #248fff22}
+.action{
+ border:0;width:100%;padding:16px;
+ border-radius:9px;background:linear-gradient(100deg,#176de0,#35b9ff);
+ color:white;font-weight:800;letter-spacing:1px;
+ cursor:pointer;margin-top:12px;
 }
-.message{
- color:#aebbd0;
- font-size:12px;margin-top:17px;
- min-height:18px;
-}
+#unlockMessage,#uploadMessage{color:#83d6ff;font-size:13px;margin-top:15px}
 .features{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:17px;margin-top:24px;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
 }
 .feature{
- background:#10182a;
- border:1px solid #ffffff12;
- border-radius:15px;
- padding:24px 20px;
+ padding:28px;border-radius:16px;
+ background:#101d32;border:1px solid #ffffff12;
+ transition:.35s;
 }
-.feature-icon{
- font-size:25px;margin-bottom:17px;
+.feature:hover{
+ transform:translateY(-8px);
+ border-color:#49aaff8c;
+ box-shadow:0 15px 40px #137bff1b;
 }
-.feature h3{font-size:15px;margin-bottom:9px}
-.feature p{
- font-size:12px;color:var(--muted);
- line-height:1.7;
-}
+.feature .icon{font-size:32px}
+.feature h3{font-size:17px;margin:17px 0 7px}
+.feature p{font-size:12px;color:#8e9db5;line-height:1.8}
+.admin{max-width:620px;margin:auto;padding:32px}
 footer{
- border-top:1px solid #ffffff12;
- padding:40px 20px;text-align:center;
- background:#080b18;
+ border-top:1px solid #ffffff15;
+ padding:45px 20px;text-align:center;
+ background:#080f1d;
 }
-.footer-brand{
- font-size:21px;font-weight:900;
- letter-spacing:2px;color:var(--blue);
- text-shadow:0 0 20px #42d9ff66;
-}
-footer p{
- color:#8491aa;font-size:12px;
- margin-top:12px;line-height:1.8;
-}
-.modal{
- display:none;position:fixed;inset:0;
- background:#000b;z-index:20;
- align-items:center;justify-content:center;
- padding:20px;
-}
-.modal-box{
- background:#111a2e;
- border:1px solid #ffffff20;
- border-radius:18px;padding:30px;
- max-width:400px;width:100%;
- text-align:center;
-}
-.modal-box h2{margin-bottom:12px}
-.modal-box p{
- color:var(--muted);font-size:13px;
- line-height:1.7;margin-bottom:22px;
-}
-.close{
- margin-top:15px;color:#b4bfd0;
- background:none;border:0;cursor:pointer;
-}
+footer p{color:#8293ac;font-size:12px;margin-top:10px}
+footer strong{color:#65bdff}
 @media(max-width:650px){
- nav{padding:0 5%;height:70px}
- .brand{font-size:19px}
- .nav-right{gap:10px}
- .nav-right a{display:none}
- .admin-btn{padding:10px 12px;font-size:11px}
- .hero{padding-top:75px}
- h1{letter-spacing:-2.5px}
- .access-card{padding:26px 19px}
- .card-heading{font-size:24px}
- .code-area{flex-direction:column}
- .unlock{padding:16px}
- .features{grid-template-columns:1fr}
+ header{padding:0 5%;height:72px}
+ .brand-name{font-size:15px}
+ nav{gap:12px}
+ nav a{font-size:11px}
+ .nav-btn{display:none}
+ .hero{min-height:590px}
+ .stats{gap:30px}
+ section{padding:65px 5%}
+ .access,.admin{padding:23px}
 }
 </style>
 </head>
-
 <body>
 
-<nav>
- <div class="brand">TRI-<span>FACTYSE</span></div>
- <div class="nav-right">
-  <a href="#home">Home</a>
-  <a href="#access">Video Access</a>
-  <button class="admin-btn" onclick="openAdmin()">Admin Portal ↗</button>
+<header>
+ <div class="brand">
+  <div class="brand-icon">T</div>
+  <div class="brand-name">TRI-<span>FACTYSE</span></div>
  </div>
-</nav>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#access">Access</a>
+  <a href="#features">Features</a>
+ </nav>
+ <a href="#access" class="nav-btn">GET ACCESS ↗</a>
+</header>
 
-<main id="home">
- <section class="hero">
-  <div class="pill"><span class="dot"></span> PRIVATE DIGITAL EXPERIENCE</div>
-  <h1>Access Beyond<br><span class="gradient">Ordinary.</span></h1>
-  <p class="description">
-   Welcome to Tri-Factyse. A modern private video
-   access experience designed for simplicity,
-   exclusivity and convenience.
-  </p>
-  <div class="hero-actions">
-   <a href="#access" class="primary">Unlock Your Video ↗</a>
-   <a href="#features" class="secondary">Explore Platform</a>
-  </div>
- </section>
-
- <section class="section" id="access">
-  <div class="access-card">
-   <div class="card-label">✦ EXCLUSIVE CONTENT</div>
-   <h2 class="card-heading">Your Access Starts Here.</h2>
-   <p class="card-text">
-    Have an access code? Enter your unique code
-    below to access your assigned video.
-   </p>
-   <div class="code-area">
-    <input id="accessCode" type="text"
-     placeholder="Enter your access code"
-     autocomplete="off">
-    <button class="unlock" onclick="unlockVideo()">
-     UNLOCK VIDEO →
-    </button>
-   </div>
-   <div class="message" id="message">
-    Your private viewing experience awaits.
-   </div>
-  </div>
- </section>
-
- <section class="section" id="features">
-  <div class="features">
-   <div class="feature">
-    <div class="feature-icon">✦</div>
-    <h3>Exclusive Access</h3>
-    <p>Private video access through individual codes.</p>
-   </div>
-   <div class="feature">
-    <div class="feature-icon">◈</div>
-    <h3>Simple Experience</h3>
-    <p>A clean and easy-to-use viewing interface.</p>
-   </div>
-   <div class="feature">
-    <div class="feature-icon">⬡</div>
-    <h3>Modern Platform</h3>
-    <p>Designed for mobile, tablet and desktop screens.</p>
-   </div>
-  </div>
- </section>
-</main>
-
-<footer>
- <div class="footer-brand">✦ HAMDANIG ✦</div>
- <p>DESIGNED & CREATED BY HAMDANI G</p>
- <p>© 2026 TRI-FACTYSE. ALL RIGHTS RESERVED.</p>
-</footer>
-
-<div class="modal" id="adminModal">
- <div class="modal-box">
-  <h2>Admin Portal</h2>
-  <p>
-   The secure administrator system is being prepared.
-   Admin authentication will be connected before
-   enabling video management.
-  </p>
-  <button class="primary" onclick="closeAdmin()">GOT IT</button>
-  <br>
-  <button class="close" onclick="closeAdmin()">Close</button>
+<main>
+<div class="hero" id="home">
+ <div class="eyebrow">✦ THE NEXT GENERATION OF DIGITAL ACCESS</div>
+ <h1>Beyond Digital.<br><span>Beyond Ordinary.</span></h1>
+ <p>
+  Experience a new standard of private digital access.
+  Your documents, media and digital world — all in one place.
+ </p>
+ <div class="hero-actions">
+  <a class="primary" href="#access">EXPLORE PLATFORM ↗</a>
+  <a class="secondary" href="#features">DISCOVER MORE</a>
+ </div>
+ <div class="orb">✦</div>
+ <div class="stats">
+  <div class="stat"><strong>01</strong><small>YOUR SPACE</small></div>
+  <div class="stat"><strong>∞</strong><small>POSSIBILITIES</small></div>
+  <div class="stat"><strong>360°</strong><small>DIGITAL ACCESS</small></div>
  </div>
 </div>
 
+<section id="access">
+ <div class="section-head">
+  <small>EXCLUSIVE DIGITAL ACCESS</small>
+  <h2>Enter Your Private Space</h2>
+  <p>Your unique access code opens your assigned content.</p>
+ </div>
+ <div class="glass access">
+  <div class="access-icon">🔐</div>
+  <h3>Unlock Your File</h3>
+  <p>Documents · Photos · Videos · Digital Files</p>
+  <form id="unlockForm">
+   <input id="secretCode" placeholder="Enter your secret access code" required>
+   <button class="action" type="submit">UNLOCK YOUR FILE →</button>
+  </form>
+  <div id="unlockMessage"></div>
+ </div>
+</section>
+
+<section id="features">
+ <div class="section-head">
+  <small>BUILT FOR YOUR DIGITAL WORLD</small>
+  <h2>One Platform. Endless Possibilities.</h2>
+  <p>A dedicated space for your digital content.</p>
+ </div>
+ <div class="features">
+  <div class="feature">
+   <div class="icon">📄</div>
+   <h3>Documents</h3>
+   <p>Access your PDF and important documents.</p>
+  </div>
+  <div class="feature">
+   <div class="icon">🎬</div>
+   <h3>Video Library</h3>
+   <p>Your assigned video content in one place.</p>
+  </div>
+  <div class="feature">
+   <div class="icon">🖼️</div>
+   <h3>Image Gallery</h3>
+   <p>Access your personal image collection.</p>
+  </div>
+  <div class="feature">
+   <div class="icon">🔐</div>
+   <h3>Private Access</h3>
+   <p>Unique access codes for individual files.</p>
+  </div>
+ </div>
+</section>
+
+<section id="admin">
+ <div class="section-head">
+  <small>ADMINISTRATION</small>
+  <h2>Content Management</h2>
+  <p>Authorized administrator upload panel.</p>
+ </div>
+ <div class="glass admin">
+  <h3>📂 Upload New File</h3>
+  <p style="color:#91a5bf;font-size:13px;margin:8px 0 15px">
+   PDF, DOC, DOCX, JPG, PNG, MP4 and more.
+  </p>
+  <form id="uploadForm">
+   <input id="adminKey" type="password" placeholder="Admin authentication key" required>
+   <input id="fileInput" type="file" required>
+   <input id="newCode" placeholder="Create unique access code" required>
+   <button class="action" type="submit">UPLOAD FILE</button>
+  </form>
+  <div id="uploadMessage"></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="brand" style="justify-content:center">
+  <div class="brand-icon">T</div>
+  <div class="brand-name">TRI-<span>FACTYSE</span></div>
+ </div>
+ <p>THE FUTURE IS YOURS TO EXPLORE.</p>
+ <p>Designed & Developed by <strong>HAMDANIG</strong></p>
+ <p>© 2026 TRI-FACTYSE. All Rights Reserved.</p>
+</footer>
+
 <script>
-function unlockVideo(){
- const code=document.getElementById("accessCode").value.trim();
- const message=document.getElementById("message");
+const API="/api";
 
- if(!code){
-  message.textContent="Please enter your access code.";
-  return;
- }
+document.getElementById("unlockForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const msg=document.getElementById("unlockMessage");
+ msg.textContent="Verifying access...";
+ try{
+  const r=await fetch(API+"/unlock",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({code:document.getElementById("secretCode").value})
+  });
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error||"Access denied");
+  if(d.url){
+   msg.textContent="";
+   const a=document.createElement("a");
+   a.href=d.url;a.textContent="Open your file ↗";
+   a.target="_blank";a.rel="noopener";
+   msg.append(a);
+  }else msg.textContent=d.message||"File unavailable";
+ }catch(err){msg.textContent=err.message}
+});
 
- message.textContent=
- "Video access is not configured yet. Please check back soon.";
-}
-
-function openAdmin(){
- document.getElementById("adminModal").style.display="flex";
-}
-function closeAdmin(){
- document.getElementById("adminModal").style.display="none";
-}
-document.getElementById("accessCode").addEventListener("keydown",e=>{
- if(e.key==="Enter") unlockVideo();
+document.getElementById("uploadForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const msg=document.getElementById("uploadMessage");
+ const f=document.getElementById("fileInput").files[0];
+ if(!f)return;
+ msg.textContent="Uploading...";
+ try{
+  const form=new FormData();
+  form.append("file",f);
+  form.append("code",document.getElementById("newCode").value);
+  const r=await fetch(API+"/upload",{
+   method:"POST",
+   headers:{"Authorization":"Bearer "+document.getElementById("adminKey").value},
+   body:form
+  });
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error||"Upload failed");
+  msg.textContent=d.message||"Upload successful";
+  e.target.reset();
+ }catch(err){msg.textContent=err.message}
 });
 </script>
-
 </body>
 </html>

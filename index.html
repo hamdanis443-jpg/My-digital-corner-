@@ -1,1 +1,519 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Digital Corner | Explore Your Digital Universe</title>
+
+<meta name="description" content="Welcome to My Digital Corner. Explore digital content, exclusive videos and creativity.">
+
+<meta name="theme-color" content="#0b1224">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #080f20;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+header {
+  background: #101a30;
+  border-bottom: 1px solid #26344d;
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.logo span {
+  color: #60a5fa;
+}
+
+nav a {
+  color: #d5dfef;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #60a5fa;
+}
+
+.hero {
+  text-align: center;
+  padding: 90px 20px 65px;
+  background:
+    radial-gradient(ellipse at top, #1b3970 0%, transparent 65%),
+    #080f20;
+}
+
+.tag {
+  display: inline-block;
+  background: #172e54;
+  color: #78b5ff;
+  padding: 7px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 7vw, 57px);
+  line-height: 1.15;
+  max-width: 750px;
+  margin: auto;
+}
+
+.hero h1 span {
+  color: #60a5fa;
+}
+
+.hero p {
+  color: #a9bad3;
+  max-width: 560px;
+  margin: 20px auto 30px;
+  font-size: 16px;
+}
+
+.main-btn {
+  display: inline-block;
+  padding: 13px 26px;
+  background: #2878f5;
+  color: white;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.main-btn:hover {
+  background: #145bd0;
+  transform: translateY(-2px);
+}
+
+.section {
+  padding: 65px 20px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #9aacc6;
+  margin-bottom: 35px;
+}
+
+.unlock-card {
+  max-width: 470px;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid #293d5d;
+  border-radius: 18px;
+  background: linear-gradient(145deg,#142440,#101a2e);
+  box-shadow: 0 15px 40px #0005;
+}
+
+.lock-icon {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.unlock-card h3 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.unlock-card p {
+  color: #aabbd4;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #172033;
+  border: 2px solid transparent;
+  outline: none;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+input:focus {
+  border-color: #60a5fa;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #2878f5;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #ffaaaa;
+}
+
+#videoArea {
+  display: none;
+  margin-top: 22px;
+}
+
+#videoArea h3 {
+  margin-bottom: 12px;
+}
+
+video {
+  width: 100%;
+  border-radius: 12px;
+  background: black;
+}
+
+.back-btn {
+  margin-top: 15px;
+  background: #33445f;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+}
+
+.feature {
+  padding: 25px;
+  background: #121f36;
+  border: 1px solid #293d5d;
+  border-radius: 14px;
+}
+
+.feature .icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.feature h3 {
+  margin-bottom: 7px;
+}
+
+.feature p {
+  color: #9aacc6;
+  font-size: 14px;
+}
+
+footer {
+  border-top: 1px solid #25344d;
+  padding: 30px 20px;
+  text-align: center;
+  background: #0d172b;
+  color: #91a3bf;
+  font-size: 13px;
+}
+
+footer strong {
+  color: #60a5fa;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 15px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 65px 18px 45px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .unlock-card {
+    padding: 23px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ My Digital <span>Corner</span></div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#videos">Videos</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
+
+  <h1>
+    Explore Your <span>Digital Universe</span>
+  </h1>
+
+  <p>
+    Discover digital content, exclusive videos
+    and creative experiences. Your personal
+    corner of the internet.
+  </p>
+
+  <a href="#videos" class="main-btn">
+    Explore Videos →
+  </a>
+</section>
+
+<section class="section" id="videos">
+
+  <h2 class="section-title">Private Video Access</h2>
+
+  <p class="section-subtitle">
+    Have an access code? Unlock your video below.
+  </p>
+
+  <div class="unlock-card">
+
+    <div class="lock-icon">🔐</div>
+
+    <h3>Unlock Your Video</h3>
+
+    <p>
+      Enter your unique secret code to access
+      your assigned video.
+    </p>
+
+    <div id="codeArea">
+
+      <input
+        type="password"
+        id="secretCode"
+        placeholder="Enter your secret code"
+        maxlength="64"
+        autocomplete="off"
+      >
+
+      <button id="unlockBtn" onclick="unlockVideo()">
+        UNLOCK VIDEO
+      </button>
+
+    </div>
+
+    <div id="message" role="status"></div>
+
+    <div id="videoArea">
+
+      <h3 id="videoTitle"></h3>
+
+      <video
+        id="videoPlayer"
+        controls
+        controlsList="nodownload"
+        disablePictureInPicture
+        playsinline
+      ></video>
+
+      <button class="back-btn" onclick="resetPlayer()">
+        ← Back
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="about">
+
+  <h2 class="section-title">Explore My Corner</h2>
+
+  <p class="section-subtitle">
+    A place for digital creativity and content.
+  </p>
+
+  <div class="features">
+
+    <div class="feature">
+      <div class="icon">🎬</div>
+      <h3>Exclusive Videos</h3>
+      <p>Access selected videos using your unique code.</p>
+    </div>
+
+    <div class="feature">
+      <div class="icon">🔐</div>
+      <h3>Private Access</h3>
+      <p>Code-based access to assigned video content.</p>
+    </div>
+
+    <div class="feature">
+      <div class="icon">🌐</div>
+      <h3>Digital World</h3>
+      <p>Your own personal space on the internet.</p>
+    </div>
+
+    <div class="feature">
+      <div class="icon">📱</div>
+      <h3>Mobile Friendly</h3>
+      <p>Enjoy the website on phones and computers.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <strong>My Digital Corner</strong></p>
+  <p>Your Personal World on the Internet.</p>
+</footer>
+
+<script>
+
+// Add your Supabase project details later.
+const SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_KEY";
+
+async function unlockVideo() {
+
+  const code = document
+    .getElementById("secretCode")
+    .value.trim();
+
+  const message = document.getElementById("message");
+  const button = document.getElementById("unlockBtn");
+
+  if (!code) {
+    message.textContent = "Please enter your secret code.";
+    return;
+  }
+
+  if (
+    SUPABASE_URL === "YOUR_PROJECT_URL" ||
+    SUPABASE_ANON_KEY === "YOUR_PUBLISHABLE_KEY"
+  ) {
+    message.textContent =
+      "Video access is being configured. Please try again later.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "VERIFYING...";
+
+  message.textContent = "";
+
+  try {
+
+    const response = await fetch(
+      SUPABASE_URL + "/functions/v1/unlock-video",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify({ code })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Invalid code.");
+    }
+
+    document.getElementById("videoTitle")
+      .textContent = result.title;
+
+    const player = document.getElementById("videoPlayer");
+
+    player.src = result.videoUrl;
+
+    document.getElementById("codeArea").style.display = "none";
+
+    document.getElementById("videoArea").style.display = "block";
+
+  } catch (error) {
+
+    message.textContent = error.message;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "UNLOCK VIDEO";
+
+  }
+}
+
+function resetPlayer() {
+
+  const player = document.getElementById("videoPlayer");
+
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+
+  document.getElementById("videoArea").style.display = "none";
+
+  document.getElementById("codeArea").style.display = "block";
+
+  document.getElementById("secretCode").value = "";
+
+  document.getElementById("message").textContent = "";
+
+}
+
+</script>
+
+</body>
+  </html>
+

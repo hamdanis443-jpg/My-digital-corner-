@@ -672,52 +672,118 @@ resize();
 // Requires a configured secure backend
 // ========================================
 
-const API="https://trifactyse-upload-api.hamdanis443.workers.dev";
 
-document.getElementById("unlockForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const msg=document.getElementById("unlockMessage");
-msg.textContent="Checking access code...";
-try{
-const r=await fetch(API+"/unlock",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({code:document.getElementById("secretCode").value})
-});
-const d=await r.json();
-if(!r.ok)throw Error(d.error||"Access denied");
-if(d.url){
-msg.textContent="";
-const a=document.createElement("a");
-a.href=d.url;
-a.target="_blank";
-a.rel="noopener";
-a.textContent="Open your file ↗";
-msg.append(a);
-}else msg.textContent=d.message||"File unavailable";
-}catch(err){msg.textContent=err.message}
+const API = "https://trifactyse-upload-api.hamdanis443.workers.dev";
+
+// UNLOCK FILE
+document.getElementById("unlockForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const msg = document.getElementById("unlockMessage");
+  msg.textContent = "Checking access code...";
+
+  try {
+    const r = await fetch(API + "/unlock", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        code: document.getElementById("secretCode").value
+      })
+    });
+
+    const d = await r.json();
+    if (!r.ok) throw Error(d.error || "Access denied");
+
+    msg.textContent = "";
+    const a = document.createElement("a");
+    a.href = d.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open your file ↗";
+    msg.append(a);
+
+  } catch (err) {
+    msg.textContent = err.message;
+  }
 });
 
-document.getElementById("uploadForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const msg=document.getElementById("uploadMessage");
-const f=document.getElementById("fileInput").files[0];
-if(!f)return;
-msg.textContent="Uploading...";
-try{
-const form=new FormData();
-form.append("file",f);
-form.append("code",document.getElementById("newCode").value);
-const r=await fetch(API+"/upload",{
-method:"POST",
-headers:{Authorization:"Bearer "+document.getElementById("adminKey").value},
-body:form
-});
-const d=await r.json();
-if(!r.ok)throw Error(d.error||"Upload failed");
-msg.textContent=d.message||"Upload successful";
-e.target.reset();
-}catch(err){msg.textContent=err.message}
+// UPLOAD FILE
+document.getElementById("uploadForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const msg = document.getElementById("uploadMessage");
+  const file = document.getElementById("fileInput").files[0];
+  const code = document.getElementById("newCode").value.trim();
+  const adminKey = document.getElementById("adminKey").value;
+
+  if (!file || !code) return;
+
+  try {
+    msg.textContent = "Getting authentication...";
+
+    const authResponse = await fetch(API + "/auth", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + adminKey
+      },
+      body: JSON.stringify({})
+    });
+
+    const auth = await authResponse.json();
+    if (!authResponse.ok) {
+      throw Error(auth.error || "Authentication failed");
+    }
+
+    msg.textContent = "Uploading to ImageKit...";
+
+    const form = new FormData();
+    form.append("file", file);
+    form.append("fileName", file.name);
+    form.append("publicKey", auth.publicKey);
+    form.append("token", auth.token);
+    form.append("signature", auth.signature);
+    form.append("expire", auth.expire);
+
+    const uploadResponse = await fetch(
+      "https://upload.imagekit.io/api/v1/files/upload",
+      {method: "POST", body: form}
+    );
+
+    const uploaded = await uploadResponse.json();
+
+    if (!uploadResponse.ok) {
+      throw Error(uploaded.message || "ImageKit upload failed");
+    }
+
+    msg.textContent = "Saving file information...";
+
+    const saveResponse = await fetch(API + "/save", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + adminKey
+      },
+      body: JSON.stringify({
+        code: code,
+        fileId: uploaded.fileId,
+        fileName: uploaded.name,
+        fileUrl: uploaded.url
+      })
+    });
+
+    const saved = await saveResponse.json();
+
+    if (!saveResponse.ok) {
+      throw Error(saved.error || "Saving failed");
+    }
+
+    msg.textContent = "Upload successful!";
+    e.target.reset();
+
+  } catch (err) {
+    msg.textContent = "ERROR: " + err.message;
+  }
 });
 </script>
 </body>

@@ -11,6 +11,118 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
+/* TRI-FACTYSE AI IMAGE GENERATOR */
+.image-studio{
+  padding:25px;
+  text-align:left;
+  min-height:400px;
+}
+.image-studio-heading{
+  text-align:center;
+  margin-bottom:25px;
+}
+.image-studio-heading h2{
+  font-size:27px;
+  margin:12px 0;
+  background:linear-gradient(90deg,#69d8ff,#a38aff);
+  color:transparent;
+  background-clip:text;
+}
+.image-studio-heading p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+.image-label{
+  display:block;
+  color:#dce8ff;
+  font-size:12px;
+  font-weight:700;
+  margin:18px 0 9px;
+}
+.image-prompt{
+  width:100%;
+  min-height:115px;
+  resize:vertical;
+  background:#091326;
+  border:1px solid #304361;
+  border-radius:12px;
+  color:white;
+  padding:15px;
+  outline:none;
+  font:inherit;
+  font-size:13px;
+  line-height:1.7;
+}
+.image-prompt:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 15px #42baff22;
+}
+.image-style{
+  width:100%;
+  padding:13px;
+  border-radius:10px;
+  border:1px solid #304361;
+  background:#091326;
+  color:white;
+  font:inherit;
+  font-size:13px;
+}
+.image-generate{
+  width:100%;
+  margin-top:20px;
+  padding:15px;
+  border:0;
+  border-radius:11px;
+  color:white;
+  font-size:13px;
+  font-weight:800;
+  background:linear-gradient(110deg,#168be8,#7951db);
+  box-shadow:0 5px 22px #397dff33;
+}
+.image-status{
+  min-height:25px;
+  text-align:center;
+  color:#91baff;
+  font-size:12px;
+  margin:15px 0;
+  line-height:1.6;
+}
+.image-result{
+  display:none;
+  margin-top:20px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:#091326;
+}
+.image-result img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:10px;
+}
+.image-download{
+  display:block;
+  text-align:center;
+  margin-top:13px;
+  padding:13px;
+  border-radius:10px;
+  background:#17365c;
+  color:white;
+  font-size:12px;
+  font-weight:700;
+}
+.image-note{
+  color:#8195b5;
+  font-size:10px;
+  text-align:center;
+  margin-top:16px;
+}
+@media(max-width:520px){
+  .image-studio{padding:17px}
+  .image-studio-heading h2{font-size:23px}
+}
 <style>
 :root{
  --bg:#050816;
@@ -319,16 +431,64 @@ Aap Urdu, Roman Urdu ya English mein baat kar sakte hain.
  </div>
 </section>
 
+
 <!-- AI IMAGES -->
 <section class="section" id="images">
- <div class="card studio">
-  <div class="studio-icon">🎨</div>
-  <h2>AI Image Studio</h2>
-  <p>
-   Turn your imagination into amazing artwork.
-   Create unique visuals from your ideas.
+ <div class="card image-studio">
+
+  <div class="image-studio-heading">
+   <div class="studio-icon">🎨</div>
+   <h2>AI Image Studio</h2>
+   <p>
+    Turn your imagination into reality.
+    Describe your idea and let TRI-FACTYSE AI create it.
+   </p>
+  </div>
+
+  <label class="image-label" for="imagePrompt">
+   ✦ Describe Your Image
+  </label>
+
+  <textarea
+   id="imagePrompt"
+   class="image-prompt"
+   maxlength="2048"
+   placeholder="Describe the image you want to create..."
+  ></textarea>
+
+  <label class="image-label" for="imageStyle">
+   ✦ Choose Image Style
+  </label>
+
+  <select id="imageStyle" class="image-style">
+   <option value="realistic">Photorealistic</option>
+   <option value="cinematic">Cinematic</option>
+   <option value="3d">3D Art</option>
+   <option value="anime">Anime</option>
+   <option value="fantasy">Fantasy</option>
+   <option value="digital art">Digital Art</option>
+  </select>
+
+  <button type="button" class="image-generate" id="generateImage">
+   ✨ GENERATE IMAGE
+  </button>
+
+  <div id="imageStatus" class="image-status"
+   role="status" aria-live="polite"></div>
+
+  <div class="image-result" id="imageResult">
+   <img id="generatedImage" alt="AI generated artwork">
+
+   <a id="downloadImage" class="image-download"
+    href="#" download="trifactyse-ai-image.jpg">
+    ↓ Download Image
+   </a>
+  </div>
+
+  <p class="image-note">
+   Powered by TRI-FACTYSE AI · FLUX.1 Schnell
   </p>
-  <span class="coming">IMAGE GENERATION — SETUP REQUIRED</span>
+
  </div>
 </section>
 
@@ -513,6 +673,83 @@ newButton.addEventListener("click",() => {
 })();
 </script>
 
+<script>
+(() => {
+  "use strict";
+
+  const IMAGE_API =
+    "https://trifactyse-image.hamdanis443.workers.dev/generate";
+
+  const promptBox = document.getElementById("imagePrompt");
+  const styleBox = document.getElementById("imageStyle");
+  const button = document.getElementById("generateImage");
+  const status = document.getElementById("imageStatus");
+  const result = document.getElementById("imageResult");
+  const image = document.getElementById("generatedImage");
+  const download = document.getElementById("downloadImage");
+
+  button.addEventListener("click", async () => {
+    const prompt = promptBox.value.trim();
+
+    if (!prompt) {
+      status.textContent = "Please enter an image description.";
+      return;
+    }
+
+    if (prompt.length > 2048) {
+      status.textContent = "Maximum 2048 characters allowed.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "GENERATING...";
+    status.textContent = "Creating your image. Please wait...";
+    result.style.display = "none";
+
+    try {
+      const finalPrompt =
+        prompt + ", " + styleBox.value + " style, detailed artwork";
+
+      const response = await fetch(IMAGE_API, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          prompt: finalPrompt
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success || !data.image) {
+        throw new Error(data.error || "Generation failed.");
+      }
+
+      if (!data.image.startsWith("data:image/jpeg;base64,")) {
+        throw new Error("Invalid image format.");
+      }
+
+      image.src = data.image;
+      download.href = data.image;
+      result.style.display = "block";
+      status.textContent = "Your image is ready!";
+
+      result.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+
+    } catch (error) {
+      status.textContent = "Error: " + error.message;
+    } finally {
+      button.disabled = false;
+      button.textContent = "✨ GENERATE IMAGE";
+    }
+  });
+})();
+</script>
+ 
 </body>
     </html>
     

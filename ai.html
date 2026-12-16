@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050816">
+<title>TRI-FACTYSE AI</title>
+<meta name="description" content="Meet TRI-FACTYSE AI. Your intelligent assistant is ready to try it free.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#050816;
+ --panel:#0c1428;
+ --panel2:#111d36;
+ --border:#253653;
+ --blue:#42baff;
+ --purple:#9271ff;
+ --text:#f3f6ff;
+ --muted:#91a4c5;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ min-height:100vh;-webkit-text-size-adjust:100%;
+}
+button,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Animated background */
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{
+ position:absolute;width:350px;height:350px;
+ border-radius:50%;filter:blur(110px);opacity:.17;
+ background:#176bff;top:100px;left:-170px;
+}
+.orb.two{background:#8c40ff;top:450px;left:auto;right:-180px}
+
+/* Header and animated logo */
+.header{
+ position:sticky;top:0;z-index:20;
+ min-height:76px;padding:12px 5%;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:12px;
+ background:#070d1dec;
+ -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:46px;height:46px;border-radius:13px;
+ display:grid;place-items:center;
+ font-size:28px;font-weight:900;color:white;
+ background:linear-gradient(135deg,#70eaff,#2364ff,#804aff);
+ box-shadow:0 0 22px #398cff66;
+ transform-style:preserve-3d;
+ animation:logoMotion 4s ease-in-out infinite;
+}
+@keyframes logoMotion{
+ 0%,100%{transform:perspective(400px) rotateY(-22deg) rotateZ(-4deg)}
+ 50%{transform:perspective(400px) rotateY(22deg) rotateZ(4deg)}
+}
+.brand-name{font-family:Orbitron,sans-serif;font-size:14px;font-weight:800;letter-spacing:1px}
+.brand-sub{font-size:9px;color:var(--muted);margin-top:5px}
+.back{
+ border:1px solid var(--border);border-radius:10px;
+ padding:10px 13px;font-size:12px;color:#c9d8f0;
+ background:#101a30;white-space:nowrap;
+}
+
+/* Hero */
+.hero{text-align:center;padding:55px 16px 30px;max-width:850px;margin:auto}
+.eyebrow{
+ display:inline-block;color:#77caff;
+ border:1px solid #315a91;background:#112343;
+ border-radius:30px;padding:9px 15px;
+ font-size:10px;letter-spacing:2px;font-weight:700;
+}
+.hero h1{
+ font-size:clamp(34px,7vw,64px);
+ letter-spacing:-2px;margin:22px 0 12px;
+ background:linear-gradient(100deg,#69d8ff,#a38aff,#67baff);
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+}
+.hero p{color:#a4b5d1;line-height:1.8;font-size:14px;margin:auto;max-width:570px}
+
+/* Main navigation */
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:15px 12px 25px}
+.tab{
+ padding:12px 17px;border-radius:11px;
+ border:1px solid var(--border);
+ color:#b7c7e1;background:#101a30;
+ font-size:12px;font-weight:600;transition:.2s;
+}
+.tab:hover{border-color:var(--blue)}
+.tab.active{
+ color:white;
+ background:linear-gradient(110deg,#176dce,#7545dc);
+ border-color:#65b9ff;
+ box-shadow:0 0 20px #397dff44;
+}
+
+/* Workspace */
+.workspace{max-width:930px;padding:0 15px 65px;margin:auto}
+.section{display:none}
+.section.active{display:block}
+.card{
+ background:linear-gradient(145deg,#101a30,#0a1122);
+ border:1px solid var(--border);
+ border-radius:19px;overflow:hidden;
+ box-shadow:0 18px 55px #0005;
+}
+
+/* Chat */
+.chat-head{
+ padding:17px 19px;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--border);
+}
+.chat-title{font-size:14px;font-weight:700}
+.status{font-size:10px;color:#64e7b0}
+.messages{
+ height:min(420px,62vh);overflow-y:auto;
+ padding:20px;display:flex;flex-direction:column;gap:15px;
+ scrollbar-width:thin;scrollbar-color:#2b3c5c transparent;
+}
+.message{
+ max-width:86%;padding:13px 16px;
+ border-radius:14px;font-size:14px;
+ line-height:1.8;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.message.bot{
+ background:#182641;border:1px solid #2b3c5c;
+ align-self:flex-start;border-bottom-left-radius:4px;
+}
+.message.user{
+ background:linear-gradient(115deg,#185cae,#6241a5);
+ align-self:flex-end;border-bottom-right-radius:4px;
+}
+.copy{
+ display:block;margin-top:9px;background:#2a3e5c;color:white;
+ border:0;border-radius:7px;padding:6px 10px;font-size:11px;
+}
+.composer{padding:15px;border-top:1px solid var(--border)}
+.composer textarea{
+ width:100%;min-height:68px;max-height:160px;
+ resize:vertical;background:#091326;
+ border:1px solid #304361;border-radius:12px;
+ color:white;padding:14px;outline:none;
+}
+.composer textarea:focus{border-color:var(--blue)}
+.composer-bottom{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin-top:12px;
+}
+.hint{font-size:10px;color:#8295b0}
+.secondary{
+ background:#1a2942;color:#d7e4f7;border:1px solid #344968;
+ border-radius:9px;padding:10px 13px;font-size:11px;
+}
+.primary{
+ border:0;border-radius:10px;padding:12px 20px;
+ background:linear-gradient(110deg,#168be8,#7951db);
+ color:white;font-size:12px;font-weight:700;
+}
+button:disabled{opacity:.5;cursor:wait}
+
+/* Creative studio (videos, free media) */
+.studio{text-align:center;padding:40px 20px;min-height:340px}
+.studio-icon{
+ width:75px;height:75px;margin:0 auto 18px;
+ display:grid;place-items:center;
+ font-size:36px;border-radius:22px;
+ background:linear-gradient(135deg,#163c70,#422c75);
+ box-shadow:0 0 30px #497aff33;
+}
+.studio h2{font-size:25px;margin:10px}
+.studio p{color:var(--muted);font-size:13px;line-height:1.8;max-width:470px;margin:12px auto 20px}
+.coming{
+ display:inline-block;border:1px solid #6652a9;
+ background:#241b42;color:#d3c3ff;
+ border-radius:30px;padding:9px 15px;font-size:10px;letter-spacing:1px;
+}
+.free-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+.free-link{
+ border:1px solid #334c72;background:#14233e;
+ padding:12px 16px;border-radius:10px;font-size:12px;color:#d9e8ff;
+}
+.free-link:hover{border-color:var(--blue)}
+.small-note{font-size:11px}
+
+/* TRI-FACTYSE AI IMAGE STUDIO */
+.image-studio{padding:28px;text-align:left;min-height:400px}
+.image-studio-heading{text-align:center;margin-bottom:26px}
+.image-studio-heading .studio-icon{width:64px;height:64px;font-size:30px;margin-bottom:12px}
+.image-studio-heading h2{
+ font-size:27px;margin:8px 0;
+ background:linear-gradient(90deg,#69d8ff,#a38aff);
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+}
+.image-studio-heading p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 auto;max-width:440px}
+.studio-grid{display:grid;gap:26px}
+.field-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.image-label{display:block;color:#dce8ff;font-size:12px;font-weight:700;padding:0}
+.link-btn{background:none;border:0;color:#8fb6ff;font-size:11px;padding:4px 2px}
+.link-btn:hover{color:white}
+.prompt-wrap{position:relative}
+.image-prompt{
+ width:100%;min-height:140px;resize:vertical;
+ background:#091326;border:1px solid #304361;border-radius:14px;
+ color:white;padding:15px 15px 34px;outline:none;
+ font-size:16px;line-height:1.6;transition:.2s;
+}
+.image-prompt::placeholder{color:#62759a}
+.image-prompt:focus{border-color:var(--blue);box-shadow:0 0 0 3px #42baff1f,0 0 18px #42baff22}
+.counter{position:absolute;right:13px;bottom:10px;font-size:10px;color:#7185a6;pointer-events:none}
+.style-set{border:0;padding:0;margin:20px 0 0;min-width:0}
+.style-set legend{margin-bottom:9px}
+.style-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px}
+.chip{position:relative;display:block}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{
+ display:flex;flex-direction:column;align-items:center;gap:5px;
+ padding:12px 6px;border:1px solid #304361;border-radius:12px;
+ background:#091326;font-size:19px;text-align:center;cursor:pointer;transition:.2s;
+}
+.chip b{font-size:11px;font-weight:600;color:#b7c7e1}
+.chip:hover span{border-color:var(--blue)}
+.chip input:checked+span{
+ border-color:#65b9ff;
+ background:linear-gradient(135deg,#123a6a,#38276e);
+ box-shadow:0 0 16px #397dff33;
+}
+.chip input:checked+span b{color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.image-generate{
+ width:100%;margin-top:20px;padding:16px;border:0;border-radius:12px;
+ color:white;font-size:13px;font-weight:800;letter-spacing:.5px;
+ background:linear-gradient(110deg,#168be8,#7951db);
+ box-shadow:0 5px 22px #397dff33;
+ display:flex;align-items:center;justify-content:center;gap:10px;transition:.2s;
+}
+.image-generate:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 28px #397dff55}
+.spin{
+ width:15px;height:15px;border:2px solid #ffffff55;border-top-color:#fff;
+ border-radius:50%;animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.image-status{min-height:22px;text-align:center;color:#91baff;font-size:12px;margin:14px 0 0;line-height:1.6}
+.image-status.err{color:#ff8fa3}
+.image-status.ok{color:#64e7b0}
+
+.preview-head{
+ display:flex;justify-content:space-between;align-items:center;
+ font-size:12px;font-weight:700;color:#dce8ff;margin-bottom:9px;
+}
+.badge{
+ font-size:9px;letter-spacing:1px;color:#d3c3ff;
+ border:1px solid #6652a9;background:#241b42;
+ border-radius:30px;padding:4px 9px;
+}
+.preview-frame{
+ display:grid;place-items:center;min-height:260px;padding:10px;
+ border:1px dashed #34507a;border-radius:16px;overflow:hidden;
+ background:radial-gradient(circle at 50% 0,#14264a,#091326 70%);
+}
+.preview-frame.has-image{border-style:solid;border-color:var(--border)}
+.preview-msg{text-align:center;color:var(--muted);font-size:12px;line-height:1.7;padding:20px}
+.preview-msg .ic{font-size:34px}
+.preview-msg b{display:block;color:#dce8ff;font-size:14px;margin:6px 0 2px}
+.shimmer{
+ width:100%;aspect-ratio:1/1;border-radius:12px;
+ display:grid;place-items:center;color:#9fc4ff;font-size:12px;text-align:center;
+ background:linear-gradient(100deg,#0d1a33 30%,#1c3157 50%,#0d1a33 70%);
+ background-size:200% 100%;animation:shimmer 1.4s linear infinite;
+}
+@keyframes shimmer{to{background-position:-200% 0}}
+.image-result{width:100%;text-align:center}
+.image-result img{
+ display:block;margin:auto;width:auto;height:auto;
+ max-width:100%;max-height:min(72vh,640px);
+ border-radius:10px;box-shadow:0 10px 35px #0007;
+}
+.image-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.image-download,.image-open{
+ flex:1 1 140px;text-align:center;padding:13px;
+ border-radius:10px;color:white;font-size:12px;font-weight:700;
+}
+.image-download{background:linear-gradient(110deg,#168be8,#7951db)}
+.image-open{background:#17365c;border:1px solid #2f5184}
+.image-note{color:#8195b5;font-size:10px;text-align:center;margin:24px 0 0;line-height:1.7}
+
+/* Footer */
+.footer{text-align:center;padding:25px 12px;border-top:1px solid var(--border);color:#7185a6;font-size:10px}
+
+@media(min-width:820px){
+ .studio-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+}
+@media(prefers-reduced-motion:reduce){.shimmer{animation:none}}
+@media(max-width:520px){
+ .header{padding:10px 13px;min-height:68px}
+ .brand-name{font-size:11px}
+ .logo{width:41px;height:41px}
+ .back{padding:9px;font-size:10px}
+ .hero{padding-top:38px}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;padding:10px 15px 20px}
+ .messages{height:min(370px,58vh);padding:13px}
+ .message{max-width:95%}
+ .tab{padding:11px 12px;font-size:11px}
+ .studio{padding:32px 16px}
+ .image-studio{padding:17px}
+ .image-studio-heading h2{font-size:23px}
+ .image-prompt{min-height:120px}
+}
+@media(max-width:420px){.hint{display:none}}
+</style>
+</head>
+
+<body>
+
+<div class="ambient">
+ <div class="orb"></div>
+ <div class="orb two"></div>
+</div>
+
+<header class="header">
+ <div class="brand">
+  <div class="logo">T</div>
+  <div>
+   <div class="brand-name">TRI-FACTYSE AI</div>
+   <div class="brand-sub">INTELLIGENCE REIMAGINED</div>
+  </div>
+ </div>
+ <a href="/" class="back">← Back to Website</a>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">✦ YOUR INTELLIGENT ASSISTANT ✦</div>
+ <h1>Talk. Create. Explore.</h1>
+ <p>
+ Your intelligent assistant is ready.
+ Ask questions, explore ideas and discover
+ creative possibilities with TRI-FACTYSE AI.
+ </p>
+</section>
+
+<div class="tabs" role="tablist" aria-label="TRI-FACTYSE AI tools">
+ <button type="button" class="tab active" id="tab-chat" role="tab" aria-selected="true" aria-controls="chat" data-tab="chat">✦ AI Chat</button>
+ <button type="button" class="tab" id="tab-images" role="tab" aria-selected="false" aria-controls="images" data-tab="images">▧ AI Images</button>
+ <button type="button" class="tab" id="tab-videos" role="tab" aria-selected="false" aria-controls="videos" data-tab="videos">▶ AI Videos</button>
+ <button type="button" class="tab" id="tab-free" role="tab" aria-selected="false" aria-controls="free" data-tab="free">✧ Free Media</button>
+</div>
+
+<main class="workspace">
+
+<!-- CHAT -->
+<section class="section active" id="chat" role="tabpanel" aria-labelledby="tab-chat">
+ <div class="card">
+  <div class="chat-head">
+   <div class="chat-title">✦ TRI-FACTYSE Assistant</div>
+   <div class="status">● READY</div>
+  </div>
+
+  <div class="messages" id="messages" role="log" aria-live="polite">
+   <div class="message bot">Assalam o Alaikum! Welcome to TRI-FACTYSE AI.
+
+I am ready to help you with questions, learning, writing, ideas and more.
+
+Aap Urdu, Roman Urdu ya English mein baat kar sakte hain.</div>
+  </div>
+
+  <div class="composer">
+   <textarea id="prompt" maxlength="5000" autocomplete="off"
+    aria-label="Message TRI-FACTYSE AI"
+    placeholder="Message TRI-FACTYSE AI..."></textarea>
+   <div class="composer-bottom">
+    <button type="button" class="secondary" id="newChat">＋ New Chat</button>
+    <span class="hint">Enter to send</span>
+    <button type="button" class="primary" id="send">Send ↑</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- AI IMAGES -->
+<section class="section" id="images" role="tabpanel" aria-labelledby="tab-images">
+ <div class="card image-studio">
+
+  <div class="image-studio-heading">
+   <div class="studio-icon">🎨</div>
+   <h2>AI Image Studio</h2>
+   <p>
+    Turn your imagination into reality.
+    Describe your idea and let TRI-FACTYSE AI create it.
+   </p>
+  </div>
+
+  <div class="studio-grid">
+
+   <div class="image-controls">
+    <div class="field-head">
+     <label class="image-label" for="imagePrompt">✦ Describe Your Image</label>
+     <button type="button" class="link-btn" id="clearPrompt">Clear</button>
+    </div>
+
+    <div class="prompt-wrap">
+     <textarea
+      id="imagePrompt"
+      class="image-prompt"
+      maxlength="2048"
+      placeholder="Example: A glowing futuristic city floating above the clouds at sunset"
+     ></textarea>
+     <span class="counter" id="promptCount">0 / 2048</span>
+    </div>
+
+    <fieldset class="style-set" id="imageStyle">
+     <legend class="image-label">✦ Choose Image Style</legend>
+     <div class="style-grid">
+      <label class="chip"><input type="radio" name="imageStyle" value="realistic" checked><span>📷<b>Photorealistic</b></span></label>
+      <label class="chip"><input type="radio" name="imageStyle" value="cinematic"><span>🎬<b>Cinematic</b></span></label>
+      <label class="chip"><input type="radio" name="imageStyle" value="3d"><span>🧊<b>3D Art</b></span></label>
+      <label class="chip"><input type="radio" name="imageStyle" value="anime"><span>🌸<b>Anime</b></span></label>
+      <label class="chip"><input type="radio" name="imageStyle" value="fantasy"><span>🐉<b>Fantasy</b></span></label>
+      <label class="chip"><input type="radio" name="imageStyle" value="digital art"><span>🖌️<b>Digital Art</b></span></label>
+     </div>
+    </fieldset>
+
+    <button type="button" class="image-generate" id="generateImage">
+     <span class="spin" id="genSpin" hidden></span>
+     <span id="genLabel">✨ GENERATE IMAGE</span>
+    </button>
+
+    <div id="imageStatus" class="image-status" role="status" aria-live="polite"></div>
+   </div>
+
+   <div class="image-preview">
+    <div class="preview-head">
+     <span>✦ Preview</span>
+     <span class="badge">FLUX.1 SCHNELL</span>
+    </div>
+
+    <div class="preview-frame" id="previewFrame">
+     <div class="preview-msg" id="previewEmpty">
+      <div class="ic">🖼️</div>
+      <b>Your image will appear here</b>
+      Write a description, pick a style and press Generate.
+     </div>
+
+     <div class="shimmer" id="previewLoading" hidden>Creating your image…</div>
+
+     <div class="image-result" id="imageResult" hidden>
+      <img id="generatedImage" alt="AI generated artwork">
+     </div>
+    </div>
+
+    <div class="image-actions" id="imageActions" hidden>
+     <a id="downloadImage" class="image-download" href="#" download="trifactyse-ai-image.jpg">↓ Download Image</a>
+     <a id="openImage" class="image-open" href="#" target="_blank" rel="noopener noreferrer">Open Full Size ↗</a>
+    </div>
+   </div>
+
+  </div>
+
+  <p class="image-note">
+   Powered by TRI-FACTYSE AI · FLUX.1 Schnell<br>
+   Tip: Ctrl/Cmd + Enter generates. On some phones you can also press and hold the image to save it.
+  </p>
+
+ </div>
+</section>
+
+<!-- AI VIDEOS -->
+<section class="section" id="videos" role="tabpanel" aria-labelledby="tab-videos">
+ <div class="card studio">
+  <div class="studio-icon">🎬</div>
+  <h2>AI Video Studio</h2>
+  <p>
+   Bring your creative ideas to life.
+   Explore AI-powered video creation.
+  </p>
+  <span class="coming">VIDEO GENERATION — SETUP REQUIRED</span>
+ </div>
+</section>
+
+<!-- FREE STOCK MEDIA -->
+<section class="section" id="free" role="tabpanel" aria-labelledby="tab-free">
+ <div class="card studio">
+  <div class="studio-icon">🌌</div>
+  <h2>Free Images &amp; Videos</h2>
+  <p>
+   Explore free stock photography and videos
+   from these external media libraries.
+  </p>
+  <div class="free-links">
+   <a class="free-link" href="https://unsplash.com"
+    target="_blank" rel="noopener noreferrer">Free Images ↗</a>
+   <a class="free-link" href="https://www.pexels.com"
+    target="_blank" rel="noopener noreferrer">Images &amp; Videos ↗</a>
+   <a class="free-link" href="https://pixabay.com"
+    target="_blank" rel="noopener noreferrer">Free Media ↗</a>
+  </div>
+  <p class="small-note">
+   External websites have their own usage and licensing terms.
+  </p>
+ </div>
+</section>
+
+</main>
+
+<footer class="footer">
+ © 2026 TRI-FACTYSE AI · CREATED BY HAMDANIG
+</footer>
+
+<script>
+(() => {
+"use strict";
+
+const API = "https://trifactyse-ai.hamdanis443.workers.dev/chat";
+const IMAGE_API = "https://trifactyse-image.hamdanis443.workers.dev/generate";
+
+const $ = id => document.getElementById(id);
+
+async function readJson(response) {
+ try { return await response.json(); } catch { return null; }
+}
+
+function friendlyError(error) {
+ if (error && error.name === "AbortError") return "The request took too long.";
+ if (error instanceof TypeError) return "Could not reach the server. Check your internet connection.";
+ return (error && error.message) || "Something went wrong.";
+}
+
+/* ---------- Tabs ---------- */
+const tabs = Array.from(document.querySelectorAll(".tab"));
+tabs.forEach(button => {
+ button.addEventListener("click", () => {
+  tabs.forEach(tab => {
+   const on = tab === button;
+   tab.classList.toggle("active", on);
+   tab.setAttribute("aria-selected", String(on));
+  });
+  document.querySelectorAll(".section").forEach(section =>
+   section.classList.toggle("active", section.id === button.dataset.tab)
+  );
+ });
+});
+
+/* ---------- AI Chat ---------- */
+const messages = $("messages");
+const promptBox = $("prompt");
+const sendButton = $("send");
+const newButton = $("newChat");
+
+let history = [];
+
+function addMessage(role, text) {
+ const bubble = document.createElement("div");
+ bubble.className = "message " + role;
+
+ const content = document.createElement("div");
+ content.textContent = text;
+ bubble.appendChild(content);
+
+ if (role === "bot") {
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "copy";
+  copy.textContent = "Copy answer";
+
+  copy.addEventListener("click", async () => {
+   try {
+    await navigator.clipboard.writeText(text);
+    copy.textContent = "Copied!";
+   } catch {
+    copy.textContent = "Copy unavailable";
+   }
+   setTimeout(() => { copy.textContent = "Copy answer"; }, 2000);
+  });
+
+  bubble.appendChild(copy);
+ }
+
+ messages.appendChild(bubble);
+ messages.scrollTop = messages.scrollHeight;
+}
+
+async function sendMessage() {
+ const text = promptBox.value.trim();
+ if (!text || sendButton.disabled) return;
+
+ const userMessage = {role:"user", content:text};
+
+ addMessage("user", text);
+ promptBox.value = "";
+
+ sendButton.disabled = true;
+ sendButton.textContent = "Thinking...";
+
+ const typing = document.createElement("div");
+ typing.className = "message bot";
+ typing.textContent = "TRI-FACTYSE AI is thinking...";
+ messages.appendChild(typing);
+ messages.scrollTop = messages.scrollHeight;
+
+ try {
+  const response = await fetch(API, {
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    messages:[...history,userMessage].slice(-10)
+   })
+  });
+
+  const data = await readJson(response);
+
+  if (!response.ok) {
+   throw new Error((data && data.error) || "AI service unavailable.");
+  }
+
+  if (!data || typeof data.answer !== "string" || !data.answer.trim()) {
+   throw new Error("The AI returned an empty response.");
+  }
+
+  history.push(userMessage);
+  history.push({role:"assistant", content:data.answer});
+  history = history.slice(-10);
+
+  typing.remove();
+  addMessage("bot", data.answer);
+
+ } catch (error) {
+  typing.remove();
+  addMessage("bot",
+   "Sorry! " + friendlyError(error) +
+   "\nPlease try again in a moment."
+  );
+ } finally {
+  sendButton.disabled = false;
+  sendButton.textContent = "Send ↑";
+  promptBox.focus();
+ }
+}
+
+sendButton.addEventListener("click", sendMessage);
+
+promptBox.addEventListener("keydown", event => {
+ if (event.key === "Enter" && !event.shiftKey) {
+  event.preventDefault();
+  sendMessage();
+ }
+});
+
+newButton.addEventListener("click", () => {
+ history = [];
+ messages.replaceChildren();
+ addMessage("bot",
+  "Welcome back to TRI-FACTYSE AI! What would you like to explore today?"
+ );
+ promptBox.value = "";
+});
+
+/* ---------- AI Image Studio ---------- */
+const imagePrompt = $("imagePrompt");
+const generateBtn = $("generateImage");
+const genLabel = $("genLabel");
+const genSpin = $("genSpin");
+const statusBox = $("imageStatus");
+const frame = $("previewFrame");
+const emptyBox = $("previewEmpty");
+const loadingBox = $("previewLoading");
+const resultBox = $("imageResult");
+const image = $("generatedImage");
+const actions = $("imageActions");
+const download = $("downloadImage");
+const openLink = $("openImage");
+const counter = $("promptCount");
+
+const EXT = {"image/jpeg":"jpg", "image/png":"png", "image/webp":"webp"};
+let blobUrl = null;
+
+function setStatus(text, kind) {
+ statusBox.textContent = text;
+ statusBox.className = "image-status" + (kind ? " " + kind : "");
+}
+
+function showState(state) {
+ emptyBox.hidden = state !== "empty";
+ loadingBox.hidden = state !== "loading";
+ resultBox.hidden = state !== "ready";
+ actions.hidden = state !== "ready";
+ frame.classList.toggle("has-image", state === "ready");
+}
+
+function dataUrlToBlob(dataUrl) {
+ const comma = dataUrl.indexOf(",");
+ const mime = dataUrl.slice(5, comma).split(";")[0];
+ const binary = atob(dataUrl.slice(comma + 1));
+ const bytes = new Uint8Array(binary.length);
+ for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+ return new Blob([bytes], {type:mime});
+}
+
+function updateCount() {
+ counter.textContent = imagePrompt.value.length + " / 2048";
+}
+
+imagePrompt.addEventListener("input", updateCount);
+
+$("clearPrompt").addEventListener("click", () => {
+ imagePrompt.value = "";
+ updateCount();
+ imagePrompt.focus();
+});
+
+imagePrompt.addEventListener("keydown", event => {
+ if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+  event.preventDefault();
+  generateBtn.click();
+ }
+});
+
+generateBtn.addEventListener("click", async () => {
+ const prompt = imagePrompt.value.trim();
+
+ if (!prompt) {
+  setStatus("Please enter an image description.", "err");
+  imagePrompt.focus();
+  return;
+ }
+
+ if (prompt.length > 2048) {
+  setStatus("Maximum 2048 characters allowed.", "err");
+  return;
+ }
+
+ const checked = document.querySelector('input[name="imageStyle"]:checked');
+ const style = checked ? checked.value : "realistic";
+
+ generateBtn.disabled = true;
+ genLabel.textContent = "GENERATING...";
+ genSpin.hidden = false;
+ setStatus("Creating your image. Please wait...");
+ showState("loading");
+
+ const controller = new AbortController();
+ const timer = setTimeout(() => controller.abort(), 120000);
+
+ try {
+  const finalPrompt = prompt + ", " + style + " style, detailed artwork";
+
+  const response = await fetch(IMAGE_API, {
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({prompt:finalPrompt}),
+   signal:controller.signal
+  });
+
+  const data = await readJson(response) || {};
+
+  if (!response.ok || !data.success || !data.image) {
+   throw new Error(data.error || "Generation failed.");
+  }
+
+  const match = /^data:(image\/(?:jpeg|png|webp));base64,/.exec(data.image);
+  if (!match) {
+   throw new Error("Invalid image format.");
+  }
+
+  let url = data.image;
+  let isBlob = false;
+  try {
+   url = URL.createObjectURL(dataUrlToBlob(data.image));
+   isBlob = true;
+  } catch {
+   url = data.image;
+  }
+
+  await new Promise((resolve, reject) => {
+   image.onload = resolve;
+   image.onerror = () => reject(new Error("The image could not be displayed."));
+   image.src = url;
+  });
+
+  if (blobUrl) URL.revokeObjectURL(blobUrl);
+  blobUrl = isBlob ? url : null;
+
+  download.href = url;
+  download.download = "trifactyse-ai-image-" + Date.now() + "." + EXT[match[1]];
+  openLink.href = url;
+
+  showState("ready");
+  setStatus("Your image is ready!", "ok");
+  frame.scrollIntoView({behavior:"smooth", block:"nearest"});
+
+ } catch (error) {
+  showState("empty");
+  setStatus("Error: " + friendlyError(error), "err");
+ } finally {
+  clearTimeout(timer);
+  generateBtn.disabled = false;
+  genLabel.textContent = "✨ GENERATE IMAGE";
+  genSpin.hidden = true;
+ }
+});
+
+showState("empty");
+updateCount();
+})();
+</script>
+
+</body>
+</html>

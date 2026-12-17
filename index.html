@@ -349,7 +349,451 @@ nav a{font-size:10px}
 // Responsive original game engine
 // ========================================
 
-  const API = "https://trifactyse-upload-api.hamdanis443.workers.dev";
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas ? canvas.getContext("2d") : null;
+const playBtn=document.getElementById("playBtn");
+const jumpBtn=document.getElementById("jumpBtn");
+const scoreEl=document.getElementById("score");
+const hint=document.getElementById("gameHint");
+
+// Stop safely if the canvas is unavailable; keep the rest of the website working.
+if(!canvas || !ctx){
+  if(playBtn) playBtn.disabled=true;
+  if(jumpBtn) jumpBtn.disabled=true;
+  if(hint) hint.textContent="This browser could not start the game canvas. Please reload or update your browser.";
+}
+
+let W=0,H=0,dpr=1;
+let running=false,over=false;
+let lastTime=0,elapsed=0,score=0,best=0;
+let spawnTimer=0,raf=0;
+let dino,obstacles=[],clouds=[],particles=[];
+let groundOffset=0,jumpCount=0;
+
+const rand=(a,b)=>Math.random()*(b-a)+a;
+const ground=()=>H-23;
+
+try{best=Number(localStorage.getItem("trifactyse_dino_best"))||0}catch(e){best=0}
+
+function resize(){
+if(!canvas || !ctx)return;
+const r=canvas.getBoundingClientRect();
+if(!r.width||!r.height)return;
+W=r.width;H=r.height;
+dpr=Math.min(window.devicePixelRatio||1,2);
+canvas.width=Math.round(W*dpr);
+canvas.height=Math.round(H*dpr);
+ctx.setTransform(dpr,0,0,dpr,0,0);
+if(!dino||!running)resetDino();
+draw();
+}
+
+function resetDino(){
+dino={x:Math.max(28,W*.085),y:ground()-43,w:44,h:43,vy:0,frame:0};
+jumpCount=0;
+}
+
+function rect(x,y,w,h,color){
+ctx.fillStyle=color;
+ctx.fillRect(Math.round(x),Math.round(y),w,h);
+}
+
+function rounded(x,y,w,h,r,color){
+ctx.fillStyle=color;
+ctx.beginPath();
+// Older mobile browsers may not support CanvasRenderingContext2D.roundRect.
+// Use a compatible path fallback so the Dino game never becomes a blank canvas.
+if(typeof ctx.roundRect === "function"){
+  ctx.roundRect(x,y,w,h,r);
+}else{
+  const radius=Math.max(0,Math.min(r,w/2,h/2));
+  ctx.moveTo(x+radius,y);
+  ctx.arcTo(x+w,y,x+w,y+h,radius);
+  ctx.arcTo(x+w,y+h,x,y+h,radius);
+  ctx.arcTo(x,y+h,x,y,radius);
+  ctx.arcTo(x,y,x+w,y,radius);
+  ctx.closePath();
+}
+ctx.fill();
+}
+
+function makeParticles(x,y,color,count=8){
+for(let i=0;i<count;i++){
+particles.push({
+x,y,vx:rand(-130,130),vy:rand(-150,20),
+life:rand(.25,.65),max:.65,color,size:rand(2,5)
+});
+}
+}
+
+function initScene(){
+clouds=[];
+for(let i=0;i<6;i++){
+clouds.push({x:rand(0,W),y:rand(20,H*.45),size:rand(.7,1.3),speed:rand(12,24)});
+}
+obstacles=[];
+particles=[];
+spawnTimer=1.3;
+groundOffset=0;
+}
+
+function drawBackground(){
+const g=ground();
+const sky=ctx.createLinearGradient(0,0,0,H);
+sky.addColorStop(0,"#12243c");
+sky.addColorStop(.65,"#29475b");
+sky.addColorStop(1,"#43596a");
+ctx.fillStyle=sky;
+ctx.fillRect(0,0,W,H);
+
+// Moon glow
+ctx.save();
+ctx.shadowColor="#8bcfff";
+ctx.shadowBlur=18;
+ctx.fillStyle="#e1efff";
+ctx.beginPath();
+ctx.arc(W-43,33,12,0,Math.PI*2);
+ctx.fill();
+ctx.restore();
+
+// Stars
+for(let i=0;i<18;i++){
+const x=(i*97+31)%W;
+const y=(i*37+12)%(H*.55);
+ctx.globalAlpha=.35+Math.sin(elapsed*2+i)*.2;
+rect(x,y,2,2,"#e1f5ff");
+}
+ctx.globalAlpha=1;
+
+// Clouds
+clouds.forEach(c=>{
+const x=c.x,y=c.y,s=c.size;
+ctx.fillStyle="#a8c5df";
+ctx.globalAlpha=.65;
+ctx.beginPath();
+ctx.arc(x,y,9*s,0,Math.PI*2);
+ctx.arc(x+12*s,y-5*s,12*s,0,Math.PI*2);
+ctx.arc(x+26*s,y,9*s,0,Math.PI*2);
+ctx.fill();
+});
+ctx.globalAlpha=1;
+
+// Mountains
+ctx.fillStyle="#263c51";
+ctx.beginPath();
+ctx.moveTo(0,g-25);
+for(let x=0;x<=W+20;x+=20){
+ctx.lineTo(x,g-25-Math.sin((x+elapsed*17)*.012)*13);
+}
+ctx.lineTo(W,g);
+ctx.lineTo(0,g);
+ctx.fill();
+
+ctx.fillStyle="#304d60";
+ctx.beginPath();
+ctx.moveTo(0,g);
+for(let x=0;x<=W+40;x+=40){
+ctx.lineTo(x,g-35-Math.sin(x*.025+elapsed)*9);
+}
+ctx.lineTo(W,g);
+ctx.fill();
+
+// Ground
+rect(0,g,W,3,"#d8f1ff");
+rect(0,g+3,W,H-g,"#152b3e");
+
+for(let i=0;i<25;i++){
+let x=(i*53-groundOffset)%(W+53);
+if(x<0)x+=W+53;
+rect(x,g+10,12,2,"#7695a9");
+}
+for(let i=0;i<10;i++){
+let x=(i*113-groundOffset*.6)%(W+113);
+if(x<0)x+=W+113;
+rect(x,g+17,3,2,"#3f718f");
+}
+}
+
+function drawDino(){
+const x=dino.x,y=dino.y;
+const c="#e2f3ff",dark="#8cc9e9";
+const run=Math.floor(dino.frame)%2;
+ctx.save();
+
+// Shadow
+ctx.globalAlpha=.25;
+ctx.fillStyle="#000";
+ctx.beginPath();
+ctx.ellipse(x+22,ground()+3,24,4,0,0,Math.PI*2);
+ctx.fill();
+ctx.globalAlpha=1;
+
+// Tail
+ctx.fillStyle=dark;
+ctx.beginPath();
+ctx.moveTo(x+7,y+24);
+ctx.lineTo(x-7,y+19);
+ctx.lineTo(x-5,y+29);
+ctx.lineTo(x+8,y+32);
+ctx.fill();
+
+// Body and head
+rounded(x+6,y+16,27,25,7,c);
+rounded(x+21,y+1,24,25,5,c);
+rect(x+27,y+5,15,3,"#b7e4ff");
+rect(x+34,y+13,11,3,dark);
+rect(x+37,y+7,4,4,"#071426");
+rect(x+29,y+24,10,4,dark);
+
+// Legs
+if(dino.y<ground()-dino.h+2){
+rect(x+11,y+36,6,9,c);
+rect(x+28,y+36,6,9,c);
+}else if(run===0){
+rect(x+10,y+37,7,7,c);
+rect(x+28,y+36,7,4,c);
+rect(x+6,y+43,12,3,c);
+}else{
+rect(x+11,y+36,7,4,c);
+rect(x+28,y+37,7,7,c);
+rect(x+27,y+43,12,3,c);
+}
+
+// Blue glow
+ctx.globalAlpha=.15;
+ctx.shadowColor="#6bd0ff";
+ctx.shadowBlur=18;
+rounded(x+8,y+17,28,21,6,"#6bd0ff");
+ctx.restore();
+}
+
+function drawCactus(o){
+const x=o.x,y=ground()-o.h;
+const c="#8ee7a7",dark="#42ad7b";
+rounded(x+9,y,11,o.h,3,c);
+rect(x+12,y+5,3,o.h-9,"#b7ffd0");
+if(o.type!==2){
+rounded(x,y+13,9,7,3,c);
+rect(x,y+15,6,13,c);
+rect(x+2,y+15,3,8,"#b7ffd0");
+}
+if(o.type!==1){
+rounded(x+19,y+22,9,7,3,c);
+rect(x+22,y+20,6,15,c);
+}
+rect(x+9,y+o.h-5,11,4,dark);
+}
+
+function drawBird(o){
+const wing=Math.sin(elapsed*13)*8;
+ctx.save();
+ctx.translate(o.x,o.y);
+ctx.fillStyle="#f2d5a1";
+ctx.beginPath();
+ctx.ellipse(0,0,15,7,0,0,Math.PI*2);
+ctx.fill();
+ctx.fillStyle="#f7bd75";
+ctx.beginPath();
+ctx.moveTo(-3,-2);
+ctx.lineTo(-12,-wing);
+ctx.lineTo(4,-4);
+ctx.fill();
+ctx.beginPath();
+ctx.moveTo(3,0);
+ctx.lineTo(15,-4);
+ctx.lineTo(10,3);
+ctx.fill();
+ctx.fillStyle="#182a42";
+ctx.fillRect(8,-3,3,3);
+ctx.restore();
+}
+
+function drawParticles(){
+particles.forEach(p=>{
+ctx.globalAlpha=Math.max(0,p.life/p.max);
+rect(p.x,p.y,p.size,p.size,p.color);
+});
+ctx.globalAlpha=1;
+}
+
+function drawHUD(){
+ctx.textAlign="right";
+ctx.font="bold 11px Orbitron,Arial";
+ctx.fillStyle="#a9dfff";
+ctx.fillText("BEST "+String(best).padStart(5,"0"),W-13,19);
+}
+
+function drawOverlay(){
+if(running)return;
+ctx.fillStyle="#07152588";
+ctx.fillRect(0,0,W,H);
+ctx.textAlign="center";
+ctx.fillStyle="#fff";
+ctx.font="bold 17px Orbitron,Arial";
+ctx.fillText(over?"GAME OVER":"DINO RUNNER",W/2,H/2-10);
+ctx.font="11px Arial";
+ctx.fillStyle="#a8d8ff";
+ctx.fillText(over?"YOUR SCORE: "+Math.floor(score):"PRESS PLAY TO START",W/2,H/2+14);
+}
+
+function draw(){
+if(!ctx || !W || !H)return;
+ctx.clearRect(0,0,W,H);
+drawBackground();
+obstacles.forEach(o=>{
+if(o.type==="bird")drawBird(o);
+else drawCactus(o);
+});
+drawDino();
+drawParticles();
+drawHUD();
+drawOverlay();
+}
+
+function jump(){
+if(!running||!dino||jumpCount>=2)return;
+dino.vy=jumpCount===0?-570:-500;
+jumpCount++;
+makeParticles(dino.x+15,ground()-4,"#8adfff",5);
+}
+
+function spawnObstacle(){
+const r=Math.random();
+if(r>.73&&score>180){
+obstacles.push({type:"bird",x:W+30,y:ground()-rand(65,105),w:32,h:20});
+}else{
+const type=r>.35?1:2;
+const height=rand(30,48);
+obstacles.push({type,x:W+30,y:ground()-height,h:height,w:30});
+}
+}
+
+function collision(a,b){
+return a.x+7<b.x+b.w-5&&
+a.x+a.w-5>b.x+5&&
+a.y+7<b.y+b.h-3&&
+a.y+a.h-4>b.y+3;
+}
+
+function finishGame(){
+running=false;
+over=true;
+best=Math.max(best,Math.floor(score));
+try{localStorage.setItem("trifactyse_dino_best",best)}catch(e){}
+playBtn.textContent="↻ PLAY AGAIN";
+hint.textContent="GAME OVER • Tap PLAY AGAIN to beat your record";
+makeParticles(dino.x+20,dino.y+20,"#ff9b82",20);
+draw();
+}
+
+function update(dt){
+elapsed+=dt;
+score+=dt*10;
+const g=ground();
+const currentSpeed=340+Math.min(score*1.15,260);
+
+// Dinosaur physics
+dino.y+=dino.vy*dt;
+dino.vy+=1450*dt;
+dino.frame+=dt*13;
+if(dino.y>=g-dino.h){
+dino.y=g-dino.h;
+dino.vy=0;
+jumpCount=0;
+}
+
+// Terrain
+groundOffset=(groundOffset+currentSpeed*dt)%Math.max(W,1);
+
+// Clouds
+clouds.forEach(c=>{
+c.x-=c.speed*dt;
+if(c.x<-65){c.x=W+40;c.y=rand(20,H*.45)}
+});
+
+// Obstacles
+spawnTimer-=dt;
+if(spawnTimer<=0){
+spawnObstacle();
+spawnTimer=rand(1.05,1.65)*Math.max(.65,1-score/2500);
+}
+obstacles.forEach(o=>o.x-=currentSpeed*dt);
+obstacles=obstacles.filter(o=>o.x>-60);
+
+// Particles
+particles.forEach(p=>{
+p.x+=p.vx*dt;
+p.y+=p.vy*dt;
+p.vy+=350*dt;
+p.life-=dt;
+});
+particles=particles.filter(p=>p.life>0);
+
+// Collision
+const player={x:dino.x,y:dino.y,w:dino.w,h:dino.h};
+for(const o of obstacles){
+const box=o.type==="bird"
+?{x:o.x,y:o.y-7,w:29,h:19}
+:{x:o.x,y:g-o.h,w:o.w,h:o.h};
+if(collision(player,box)){finishGame();return}
+}
+
+scoreEl.textContent=String(Math.floor(score)).padStart(4,"0");
+}
+
+function loop(time){
+if(!running)return;
+const dt=Math.min(Math.max((time-lastTime)/1000,0),.035);
+lastTime=time;
+update(dt);
+draw();
+if(running)raf=requestAnimationFrame(loop);
+}
+
+function startGame(){
+cancelAnimationFrame(raf);
+score=0;
+elapsed=0;
+running=true;
+over=false;
+lastTime=performance.now();
+resetDino();
+initScene();
+playBtn.textContent="↻ RESTART";
+hint.textContent="SPACE / ↑ / TAP / JUMP TO FLY";
+scoreEl.textContent="0000";
+draw();
+raf=requestAnimationFrame(loop);
+}
+
+// Game controls
+playBtn.addEventListener("click",startGame);
+
+jumpBtn.addEventListener("pointerdown",e=>{
+e.preventDefault();
+jump();
+});
+
+canvas.addEventListener("pointerdown",()=>{
+if(running)jump();
+});
+
+document.addEventListener("keydown",e=>{
+if(e.code==="Space"||e.code==="ArrowUp"){
+if(running){e.preventDefault();jump()}
+}
+});
+
+window.addEventListener("resize",resize);
+resize();
+
+// ========================================
+// FILE ACCESS API
+// Requires a configured secure backend
+// ========================================
+
+
+const API = "https://trifactyse-upload-api.hamdanis443.workers.dev";
 
 // UNLOCK FILE
 document.getElementById("unlockForm").addEventListener("submit", async e => {

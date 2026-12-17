@@ -886,5 +886,126 @@ updateCount();
 })();
 </script>
 
+<script>
+(() => {
+ "use strict";
+
+ const API = "https://trifactyse-video.hamdanis443.workers.dev";
+
+ const prompt = document.getElementById("videoPrompt");
+ const seconds = document.getElementById("videoSeconds");
+ const ratio = document.getElementById("videoRatio");
+ const button = document.getElementById("generateVideo");
+ const status = document.getElementById("videoStatus");
+ const video = document.getElementById("generatedVideo");
+ const empty = document.getElementById("videoEmpty");
+ const download = document.getElementById("downloadVideo");
+
+ let busy = false;
+
+ function message(text, kind = "") {
+  status.textContent = text;
+  status.className = "image-status " + kind;
+ }
+
+ button.addEventListener("click", async () => {
+  const text = prompt.value.trim();
+
+  if (busy) return;
+
+  if (!text) {
+   message("Please describe your video first.", "err");
+   prompt.focus();
+   return;
+  }
+
+  busy = true;
+  button.disabled = true;
+  button.textContent = "GENERATING...";
+  message("Submitting your video request...");
+  empty.style.display = "block";
+  video.style.display = "none";
+  download.style.display = "none";
+  video.removeAttribute("src");
+  video.load();
+
+  try {
+   const response = await fetch(API + "/generate", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+     prompt: text,
+     seconds: seconds.value,
+     aspect_ratio: ratio.value
+    })
+   });
+
+   const task = await response.json();
+
+   if (!response.ok || !task.success || !task.video_id) {
+    throw new Error(task.error || "Could not submit video.");
+   }
+
+   message("Video is in the queue. Generating...");
+
+   let completed = false;
+
+   for (let i = 0; i < 180; i++) {
+    await new Promise(resolve => setTimeout(resolve, 5000));
+
+    const check = await fetch(
+     API + "/status?video_id=" + encodeURIComponent(task.video_id)
+    );
+
+    const data = await check.json();
+
+    if (!check.ok || !data.success) {
+     throw new Error(data.error || "Could not check video status.");
+    }
+
+    if (data.status === "failed") {
+     throw new Error(data.error || "Video generation failed.");
+    }
+
+    if (data.status === "completed" && data.video_url) {
+     if (!/^https:\/\//i.test(data.video_url)) {
+      throw new Error("Invalid video URL.");
+     }
+
+     video.src = data.video_url;
+     download.href = data.video_url;
+
+     empty.style.display = "none";
+     video.style.display = "block";
+     download.style.display = "block";
+
+     message("Your video is ready!", "ok");
+     video.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+     });
+
+     completed = true;
+     break;
+    }
+
+    message("Video is processing... Please wait.");
+   }
+
+   if (!completed) {
+    throw new Error("Generation is taking longer than expected. Try checking again later.");
+   }
+
+  } catch (error) {
+   message("Error: " + error.message, "err");
+  } finally {
+   busy = false;
+   button.disabled = false;
+   button.textContent = "✨ GENERATE VIDEO";
+  }
+ });
+})();
+</script>
+ 
 </body>
 </html>

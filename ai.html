@@ -478,18 +478,87 @@ Aap Urdu, Roman Urdu ya English mein baat kar sakte hain.</div>
  </div>
 </section>
 
+
 <!-- AI VIDEOS -->
 <section class="section" id="videos" role="tabpanel" aria-labelledby="tab-videos">
- <div class="card studio">
-  <div class="studio-icon">🎬</div>
-  <h2>AI Video Studio</h2>
-  <p>
-   Bring your creative ideas to life.
-   Explore AI-powered video creation.
+ <div class="card image-studio">
+  <div class="image-studio-heading">
+   <div class="studio-icon">🎬</div>
+   <h2>AI Video Studio</h2>
+   <p>Describe your scene and create a short AI video.</p>
+  </div>
+
+  <div class="studio-grid">
+   <div>
+    <label class="image-label" for="videoPrompt">✦ Describe Your Video</label>
+    <textarea id="videoPrompt" class="image-prompt"
+     maxlength="2000"
+     placeholder="Example: A cinematic futuristic car driving through a neon city at night, smooth camera movement..."></textarea>
+
+    <label class="image-label" for="videoSeconds" style="margin-top:20px">
+     ✦ Video Duration
+    </label>
+    <select id="videoSeconds" class="image-style">
+     <option value="5">5 Seconds</option>
+     <option value="8">8 Seconds</option>
+     <option value="10">10 Seconds</option>
+     <option value="12">12 Seconds</option>
+    </select>
+
+    <label class="image-label" for="videoRatio" style="margin-top:20px">
+     ✦ Video Format
+    </label>
+    <select id="videoRatio" class="image-style">
+     <option value="16:9">Landscape 16:9</option>
+     <option value="9:16">Portrait 9:16</option>
+     <option value="1:1">Square 1:1</option>
+     <option value="4:3">Classic 4:3</option>
+     <option value="3:4">Portrait 3:4</option>
+     <option value="21:9">Cinematic 21:9</option>
+    </select>
+
+    <button type="button" class="image-generate" id="generateVideo">
+     ✨ GENERATE VIDEO
+    </button>
+
+    <div id="videoStatus" class="image-status" role="status" aria-live="polite">
+     Ready to create your video.
+    </div>
+   </div>
+
+   <div>
+    <div class="preview-head">
+     <span>✦ Video Preview</span>
+     <span class="badge">AGNES VIDEO FLASH</span>
+    </div>
+
+    <div class="preview-frame" id="videoPreview">
+     <div class="preview-msg" id="videoEmpty">
+      <div class="ic">🎥</div>
+      <b>Your video will appear here</b>
+      Describe your idea and press Generate.
+     </div>
+
+     <video id="generatedVideo" controls playsinline
+      preload="metadata"
+      style="display:none;width:100%;max-height:500px;border-radius:12px">
+     </video>
+    </div>
+
+    <a id="downloadVideo" class="image-download"
+     href="#" download="trifactyse-video.mp4"
+     style="display:none;margin-top:12px">
+     ↓ Download Video
+    </a>
+   </div>
+  </div>
+
+  <p class="image-note">
+   Powered by TRI-FACTYSE AI · Agnes Video 2.5 Flash · 720P
   </p>
-  <span class="coming">VIDEO GENERATION — SETUP REQUIRED</span>
  </div>
 </section>
+ 
 
 <!-- FREE STOCK MEDIA -->
 <section class="section" id="free" role="tabpanel" aria-labelledby="tab-free">

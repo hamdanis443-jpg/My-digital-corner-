@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050816">
+<title>TRI-FACTYSE AI</title>
+<meta name="description" content="TRI-FACTYSE AI: chat, create images and videos, and find free media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050816;--b:rgba(130,170,255,.16);--blue:#42baff;--pur:#9271ff;--t:#f3f6ff;--m:#92a5c8;--g:linear-gradient(110deg,#1594f0,#7a52e6)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.6 Inter,system-ui,sans-serif;min-height:100vh;-webkit-text-size-adjust:100%}
+button,textarea,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.amb{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 400px at 0 10%,#176bff2e,transparent),radial-gradient(600px 400px at 100% 40%,#8c40ff2e,transparent)}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 5% 12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font:800 24px Orbitron,sans-serif;background:linear-gradient(135deg,#70eaff,#2364ff,#804aff);box-shadow:0 0 24px #398cff66;animation:lg 5s ease-in-out infinite}
+@keyframes lg{50%{transform:perspective(400px) rotateY(20deg)}}
+.bn{font:800 14px Orbitron,sans-serif;letter-spacing:1px}.bs{font-size:10px;color:var(--m);letter-spacing:2px}
+.back{border:1px solid var(--b);border-radius:10px;padding:9px 13px;font-size:12px;background:#ffffff0a;white-space:nowrap}
+.hero{text-align:center;padding:26px 16px 12px;max-width:760px;margin:auto}
+.hero h1{font-size:clamp(32px,7vw,56px);letter-spacing:-1.5px;line-height:1.1;margin:0 0 10px;background:linear-gradient(100deg,#69d8ff,#a38aff,#67baff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--m);margin:0 auto;max-width:540px;font-size:14px}
+.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:760px;margin:16px auto;padding:6px;border:1px solid var(--b);border-radius:16px;background:#0a1226cc;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.tab{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 6px;border:0;border-radius:11px;background:none;color:#b7c7e1;font-size:13px;font-weight:600;transition:.2s}
+.tab:hover{background:#ffffff0d}.tab.on{color:#fff;background:var(--g);box-shadow:0 0 20px #397dff55}
+.ws{max-width:960px;margin:auto;padding:0 14px 50px}
+.sec{display:none;animation:in .3s}.sec.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.card{background:rgba(16,26,48,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--b);border-radius:22px;box-shadow:0 20px 60px #0006;overflow:hidden}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--b);font-weight:700;font-size:14px}
+.ok{font-size:11px;color:#64e7b0;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--b);background:#ffffff0d;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:600;transition:.2s}
+.btn:hover:not(:disabled){border-color:var(--blue)}.btn.on{background:#ff4d6d33;border-color:#ff4d6d}
+.pri{border:0;background:var(--g);color:#fff;font-weight:700;box-shadow:0 5px 20px #397dff44}
+.pri:hover:not(:disabled){transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.msgs{height:min(480px,58vh);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+.m{max-width:85%;padding:12px 15px;border-radius:16px;overflow-wrap:anywhere;animation:in .25s}
+.mt{white-space:pre-wrap}
+.m.bot{align-self:flex-start;background:#182641aa;border:1px solid var(--b);border-bottom-left-radius:4px}
+.m.user{align-self:flex-end;background:linear-gradient(115deg,#185cae,#6241a5);border-bottom-right-radius:4px}
+.fl{font-size:11px;opacity:.8;margin-top:6px}
+.cp{display:flex;align-items:center;gap:6px;margin-top:8px;background:#ffffff14;border:0;border-radius:7px;padding:5px 9px;font-size:11px}
+.cp .i{width:13px;height:13px}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--blue);animation:bn 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bn{50%{transform:translateY(-5px);opacity:.4}}
+.comp{padding:14px;border-top:1px solid var(--b)}
+.tray{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.at{display:flex;align-items:center;gap:8px;max-width:100%;padding:6px 8px;border:1px solid var(--b);border-radius:12px;background:#ffffff0a;font-size:11px}
+.at img{width:38px;height:38px;object-fit:cover;border-radius:8px}.at audio{height:32px;max-width:200px}
+.at b{display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.at small{color:var(--m)}
+.at button{background:none;border:0;padding:2px;color:var(--m)}
+.ext{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:700;background:#ffffff12}
+textarea{width:100%;resize:none;background:#07101f99;border:1px solid #304361;border-radius:14px;padding:13px 14px;outline:none;font-size:15px;transition:.2s}
+textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #42baff22}
+#prompt{min-height:52px;max-height:160px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.sp{flex:1}
+.nt{font-size:12px;color:#ffb36b;min-height:18px;margin:6px 2px 0}
+.hint{font-size:11px;color:var(--m)}
+.stu{padding:26px}.ttl{text-align:center;margin-bottom:22px}
+.ttl h2{font-size:26px;margin:0 0 4px;background:linear-gradient(90deg,#69d8ff,#a38aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl p{color:var(--m);margin:0;font-size:13px}
+.grid{display:grid;gap:24px}
+@media(min-width:820px){.grid{grid-template-columns:1fr 1fr;align-items:start}}
+.lb{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin:0 0 8px;color:#dce8ff}
+.lk{background:none;border:0;color:#8fb6ff;font-size:11px}
+.pw{position:relative}.pw textarea{min-height:140px;padding-bottom:30px;font-size:16px}
+.cnt{position:absolute;right:12px;bottom:8px;font-size:10px;color:var(--m)}
+.ex{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 18px}
+.ex button{border:1px solid var(--b);background:#ffffff08;border-radius:30px;padding:6px 11px;font-size:11px;color:#b7c7e1}.ex button:hover{border-color:var(--blue)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-bottom:18px;border:0;padding:0;min-width:0}
+.opts legend{font-size:12px;font-weight:700;color:#dce8ff;margin-bottom:8px;padding:0}
+.opts label{position:relative}.opts input{position:absolute;opacity:0}
+.opts span{display:block;padding:10px 6px;text-align:center;font-size:12px;font-weight:600;border:1px solid #304361;border-radius:12px;background:#07101f99;cursor:pointer;transition:.2s}
+.opts input:checked+span{border-color:#65b9ff;background:linear-gradient(135deg,#123a6a,#38276e);box-shadow:0 0 16px #397dff33}
+.opts input:focus-visible+span{outline:2px solid var(--blue)}
+select{width:100%;background:#07101f99;border:1px solid #304361;border-radius:12px;padding:12px;margin-bottom:18px;outline:none}
+select option{background:#0c1428}
+.gen{width:100%;padding:15px;font-size:13px;letter-spacing:.5px}
+.spin{width:15px;height:15px;border:2px solid #fff5;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.st{min-height:22px;text-align:center;font-size:12px;margin-top:12px;color:#91baff}.st.err{color:#ff8fa3}.st.good{color:#64e7b0}
+.fr{position:relative;display:grid;place-items:center;margin:auto;width:min(100%,calc(520px * var(--r,1)));aspect-ratio:var(--r,1);border:1px dashed #34507a;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 0,#14264a,#091326 70%);transition:.3s}
+.fr.has{border-style:solid;border-color:var(--b)}
+.fr img,.fr video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.pm{text-align:center;color:var(--m);font-size:12px;padding:16px}.pm .i{width:34px;height:34px;margin-bottom:6px;color:var(--blue)}
+.sh{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:12px;color:#9fc4ff;background:linear-gradient(100deg,#0d1a33 30%,#1c3157 50%,#0d1a33 70%) 0 0/200% 100%;animation:shm 1.4s linear infinite}@keyframes shm{to{background-position:-200% 0}}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.act>*{flex:1 1 130px;padding:12px}
+.steps{display:flex;gap:6px;margin:0 0 12px;font-size:11px}
+.steps span{flex:1;text-align:center;padding:6px;border-radius:8px;border:1px solid var(--b);color:var(--m)}
+.steps .on{color:#fff;border-color:var(--blue);background:#42baff22}.steps .done{color:#64e7b0;border-color:#64e7b055}
+.note{color:var(--m);font-size:11px;text-align:center;margin:20px 0 0}
+.media{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.mc{display:block;padding:22px;border:1px solid var(--b);border-radius:18px;background:#ffffff08;transition:.25s}
+.mc:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 12px 30px #397dff33}
+.mc .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#163c70,#422c75);margin-bottom:14px}
+.mc h3{margin:0 0 4px;font-size:17px}.mc p{margin:0 0 12px;color:var(--m);font-size:13px}.mc span{font-size:12px;color:#8fb6ff}
+.ft{text-align:center;padding:26px 12px calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--b);color:var(--m);font-size:11px}
+.ft b{display:block;margin-top:4px;font:700 12px Orbitron,sans-serif;letter-spacing:2px;background:linear-gradient(90deg,#69d8ff,#a38aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:560px){.tab{flex-direction:column;gap:3px;font-size:11px}.stu{padding:16px}.m{max-width:94%}.hint{display:none}.bs{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+<symbol id="i-vid" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4z"/></symbol>
+<symbol id="i-free" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
+<symbol id="i-av" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5V8h6M15 3h6v6M10 14 21 3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-sp" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+</defs></svg>
+<div class="amb"></div>
+
+<header class="hd">
+ <div class="brand"><div class="logo">T</div><div><div class="bn">TRI-FACTYSE AI</div><div class="bs">INTELLIGENCE REIMAGINED</div></div></div>
+ <a href="/" class="back">← Back to Website</a>
+</header>
+<section class="hero"><h1>Talk. Create. Explore.</h1><p>Chat with AI, generate images and videos, and discover free media, all in one place.</p></section>
+
+<nav class="tabs" role="tablist" aria-label="TRI-FACTYSE AI tools">
+ <button type="button" class="tab on" role="tab" aria-selected="true" aria-controls="chat" data-tab="chat"><svg class="i"><use href="#i-chat"/></svg>AI Chat</button>
+ <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="images" data-tab="images"><svg class="i"><use href="#i-img"/></svg>AI Images</button>
+ <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="videos" data-tab="videos"><svg class="i"><use href="#i-vid"/></svg>AI Videos</button>
+ <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="free" data-tab="free"><svg class="i"><use href="#i-free"/></svg>Free Media</button>
+</nav>
+
+<main class="ws">
+<!-- CHAT -->
+<section class="sec on" id="chat" role="tabpanel">
+ <div class="card">
+  <div class="ch"><span>TRI-FACTYSE Assistant</span><span class="ok">● READY</span></div>
+  <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+  <div class="comp">
+   <div class="tray" id="tray"></div>
+   <textarea id="prompt" rows="1" maxlength="5000" placeholder="Message TRI-FACTYSE AI…" aria-label="Message TRI-FACTYSE AI"></textarea>
+   <div class="nt" id="cnote" role="status"></div>
+   <div class="row">
+    <button type="button" class="btn" data-acc="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" title="Attach image"><svg class="i"><use href="#i-img"/></svg></button>
+    <button type="button" class="btn" data-acc=".pdf,.doc,.docx,.txt,.md,.csv,.json" title="Attach document"><svg class="i"><use href="#i-doc"/></svg></button>
+    <button type="button" class="btn" data-acc="audio/*,video/mp4,video/webm,.mp3,.wav,.ogg,.m4a,.aac,.flac,.mp4,.webm,.mov" title="Attach audio or video"><svg class="i"><use href="#i-av"/></svg></button>
+    <button type="button" class="btn" id="mic" title="Record voice message"><svg class="i"><use href="#i-mic"/></svg></button>
+    <button type="button" class="btn" id="stt" title="Voice to text">Dictate</button>
+    <span class="sp"></span><span class="hint">Enter to send · Shift+Enter new line</span>
+    <button type="button" class="btn" id="newChat"><svg class="i"><use href="#i-plus"/></svg>New Chat</button>
+    <button type="button" class="btn pri" id="send"><svg class="i"><use href="#i-send"/></svg>Send</button>
+   </div>
+   <input type="file" id="file" multiple hidden>
+   <p class="hint" style="margin:10px 2px 0">Limits: images 10 MB, documents 10 MB, audio 25 MB, video 50 MB, up to 4 files. The chat service currently reads text only: TXT, MD, CSV and JSON files are included in your message; other files are previewed but not analysed.</p>
+  </div>
+ </div>
+</section>
+
+<!-- IMAGES -->
+<section class="sec" id="images" role="tabpanel">
+ <div class="card stu">
+  <div class="ttl"><h2>AI Image Studio</h2><p>Describe your idea and TRI-FACTYSE AI will create it.</p></div>
+  <div class="grid">
+   <div>
+    <div class="lb"><label for="ip">Describe your image</label><button type="button" class="lk" id="ipClear">Clear</button></div>
+    <div class="pw"><textarea id="ip" maxlength="2048" placeholder="A glowing futuristic city floating above the clouds at sunset"></textarea><span class="cnt" id="ipc">0 / 2048</span></div>
+    <div class="ex" id="ex"></div>
+    <fieldset class="opts"><legend>Style</legend>
+     <label><input type="radio" name="st" value="realistic" checked><span>Photorealistic</span></label>
+     <label><input type="radio" name="st" value="cinematic"><span>Cinematic</span></label>
+     <label><input type="radio" name="st" value="3d"><span>3D Art</span></label>
+     <label><input type="radio" name="st" value="anime"><span>Anime</span></label>
+     <label><input type="radio" name="st" value="fantasy"><span>Fantasy</span></label>
+     <label><input type="radio" name="st" value="digital art"><span>Digital Art</span></label>
+    </fieldset>
+    <fieldset class="opts" id="ir"><legend>Dimensions</legend>
+     <label><input type="radio" name="ir" value="16:9"><span>Landscape 16:9</span></label>
+     <label><input type="radio" name="ir" value="9:16"><span>Portrait 9:16</span></label>
+     <label><input type="radio" name="ir" value="1:1" checked><span>Square 1:1</span></label>
+     <label><input type="radio" name="ir" value="4:3"><span>Classic 4:3</span></label>
+     <label><input type="radio" name="ir" value="3:4"><span>Portrait 3:4</span></label>
+    </fieldset>
+    <button type="button" class="btn pri gen" id="ig"><span class="spin" id="igs" hidden></span><svg class="i" id="igi"><use href="#i-sp"/></svg><span id="igl">Generate Image</span></button>
+    <div class="st" id="ist" role="status" aria-live="polite"></div>
+   </div>
+   <div>
+    <div class="lb"><span>Preview</span><span class="hint">FLUX.1 Schnell</span></div>
+    <div class="fr" id="ifr">
+     <div class="pm" id="ie"><svg class="i"><use href="#i-img"/></svg><br><b>Your image will appear here</b><br>Write a description and press Generate.</div>
+     <div class="sh" id="il" hidden>Creating your image…</div>
+     <img id="iimg" alt="AI generated artwork" hidden>
+    </div>
+    <div class="act" id="ia" hidden>
+     <a class="btn pri" id="idl" href="#" download><svg class="i"><use href="#i-dl"/></svg>Download Image</a>
+     <a class="btn" id="iop" href="#" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-ext"/></svg>Open Full Size</a>
+     <button type="button" class="btn" id="iag"><svg class="i"><use href="#i-sp"/></svg>Generate Another</button>
+    </div>
+   </div>
+  </div>
+  <p class="note" id="inote"></p>
+ </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="sec" id="videos" role="tabpanel">
+ <div class="card stu">
+  <div class="ttl"><h2>AI Video Studio</h2><p>Describe a scene and create a short AI video.</p></div>
+  <div class="grid">
+   <div>
+    <div class="lb"><label for="vp">Describe your video</label><button type="button" class="lk" id="vpClear">Clear</button></div>
+    <div class="pw"><textarea id="vp" maxlength="2000" placeholder="A cinematic futuristic car driving through a neon city at night, smooth camera movement"></textarea><span class="cnt" id="vpc">0 / 2000</span></div>
+    <div class="lb" style="margin-top:18px"><label for="vs">Duration</label></div>
+    <select id="vs"><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option><option value="12">12 seconds</option></select>
+    <fieldset class="opts" id="vr"><legend>Aspect ratio</legend>
+     <label><input type="radio" name="vr" value="16:9" checked><span>Landscape 16:9</span></label>
+     <label><input type="radio" name="vr" value="9:16"><span>Portrait 9:16</span></label>
+     <label><input type="radio" name="vr" value="1:1"><span>Square 1:1</span></label>
+    </fieldset>
+    <button type="button" class="btn pri gen" id="vg"><span class="spin" id="vgs" hidden></span><svg class="i" id="vgi"><use href="#i-sp"/></svg><span id="vgl">Generate Video</span></button>
+    <div class="st" id="vst" role="status" aria-live="polite"></div>
+   </div>
+   <div>
+    <div class="lb"><span>Preview</span><span class="hint">Agnes Video 2.5 Flash</span></div>
+    <div class="steps" id="steps"><span>Queued</span><span>Processing</span><span>Completed</span></div>
+    <div class="fr" id="vfr">
+     <div class="pm" id="ve"><svg class="i"><use href="#i-vid"/></svg><br><b>Your video will appear here</b><br>Videos can take a few minutes.</div>
+     <div class="sh" id="vl" hidden>Generating your video…</div>
+     <video id="vvid" controls playsinline hidden></video>
+    </div>
+    <div class="act" id="va" hidden>
+     <a class="btn pri" id="vdl" href="#" target="_blank" rel="noopener noreferrer" download><svg class="i"><use href="#i-dl"/></svg>Download Video</a>
+     <button type="button" class="btn" id="vag"><svg class="i"><use href="#i-sp"/></svg>Generate Another</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FREE MEDIA -->
+<section class="sec" id="free" role="tabpanel">
+ <div class="card stu">
+  <div class="ttl"><h2>Free Media</h2><p>Trusted libraries of free photos, videos and graphics.</p></div>
+  <div class="media">
+   <a class="mc" href="https://unsplash.com" target="_blank" rel="noopener noreferrer"><div class="ic"><svg class="i"><use href="#i-img"/></svg></div><h3>Unsplash</h3><p>High-quality free photography.</p><span>Visit Unsplash ↗</span></a>
+   <a class="mc" href="https://pexels.com" target="_blank" rel="noopener noreferrer"><div class="ic"><svg class="i"><use href="#i-vid"/></svg></div><h3>Pexels</h3><p>Free stock photos and videos.</p><span>Visit Pexels ↗</span></a>
+   <a class="mc" href="https://pixabay.com" target="_blank" rel="noopener noreferrer"><div class="ic"><svg class="i"><use href="#i-free"/></svg></div><h3>Pixabay</h3><p>Images, videos, music and vectors.</p><span>Visit Pixabay ↗</span></a>
+  </div>
+  <p class="note">External websites have their own usage and licensing terms.</p>
+ </div>
+</section>
+</main>
+
+<footer class="ft">© 2026 TRI-FACTYSE AI<b>CREATED BY SYED ALIYAN HAMDANI</b></footer>
+
+<script>
+(() => {
+"use strict";
+const API = "https://trifactyse-ai.hamdanis443.workers.dev/chat";
+const IMAGE_API = "https://trifactyse-image.hamdanis443.workers.dev/generate";
+const VIDEO_API = "https://trifactyse-video.hamdanis443.workers.dev";
+// Keep false until the image Worker is updated to accept an aspect ratio.
+const SEND_IMAGE_RATIO = false;
+
+const $ = id => document.getElementById(id);
+const $$ = s => [...document.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const checked = n => ($$('input[name="' + n + '"]:checked')[0] || {}).value;
+const setRatio = (el, v) => { const [w, h] = v.split(":"); el.style.setProperty("--r", (w / h).toFixed(4)); };
+
+// Safe request: never throws on plain-text or HTML error replies.
+async function jf(url, opt) {
+ let r;
+ try { r = await fetch(url, opt); }
+ catch (e) { return {ok:false, s:0, d:{error: e.name === "AbortError" ? "The request took too long." : "Network problem. Please check your connection and try again."}}; }
+ let d = null;
+ try { d = JSON.parse(await r.text()); } catch {}
+ if (!d || typeof d !== "object") d = {error: r.ok ? "The server sent an unexpected reply. Please try again." : "The server is busy right now (error " + r.status + "). Please try again in a few minutes."};
+ return {ok:r.ok, s:r.status, d};
+}
+
+/* ---------- Tabs (panels are only hidden, so state is never reset) ---------- */
+const tabs = $$(".tab");
+tabs.forEach(b => b.addEventListener("click", () => {
+ tabs.forEach(t => { t.classList.toggle("on", t === b); t.setAttribute("aria-selected", String(t === b)); });
+ $$(".sec").forEach(s => s.classList.toggle("on", s.id === b.dataset.tab));
+ window.scrollTo({top: 0, behavior: "smooth"});
+}));
+
+/* ---------- Chat ---------- */
+const msgs = $("msgs"), box = $("prompt"), sendBtn = $("send"), fileIn = $("file"), tray = $("tray");
+const note = t => { $("cnote").textContent = t || ""; };
+const GREET = "Assalam o Alaikum! Welcome to TRI-FACTYSE AI.\n\nI can help with questions, learning, writing, ideas and more. Aap Urdu, Roman Urdu ya English mein baat kar sakte hain.";
+let hist = [], saved = [], atts = [];
+
+function persist() { try { localStorage.setItem("tf_chat", JSON.stringify(saved.slice(-60))); } catch {} }
+
+function bubble(role, text, files, keep) {
+ const b = document.createElement("div"); b.className = "m " + role;
+ const c = document.createElement("div"); c.className = "mt"; c.textContent = text; b.append(c);
+ (files || []).forEach(f => { const s = document.createElement("div"); s.className = "fl"; s.textContent = "Attached: " + f; b.append(s); });
+ if (role === "bot") {
+  const k = document.createElement("button"); k.type = "button"; k.className = "cp";
+  k.innerHTML = '<svg class="i"><use href="#i-copy"/></svg> Copy';
+  k.onclick = async () => {
+   try { await navigator.clipboard.writeText(text); k.lastChild.textContent = " Copied"; } catch { k.lastChild.textContent = " Unavailable"; }
+   setTimeout(() => { k.lastChild.textContent = " Copy"; }, 1800);
+  };
+  b.append(k);
+ }
+ msgs.append(b); msgs.scrollTop = msgs.scrollHeight;
+ if (keep) { saved.push({r: role, t: text, f: files}); persist(); }
+ return b;
+}
+
+function resetChat(keepSaved) {
+ msgs.replaceChildren(); hist = []; if (!keepSaved) { saved = []; persist(); }
+ clearAtts(); bubble("bot", GREET);
+}
+
+try {
+ saved = JSON.parse(localStorage.getItem("tf_chat") || "[]");
+ if (!Array.isArray(saved)) saved = [];
+} catch { saved = []; }
+if (saved.length) {
+ saved.forEach(m => bubble(m.r, m.t, m.f));
+ hist = saved.map(m => ({role: m.r === "bot" ? "assistant" : "user", content: m.t})).slice(-10);
+} else bubble("bot", GREET);
+
+/* Attachments */
+const LIM = {image:10, doc:10, audio:25, video:50};
+const KIND = {image:/\.(jpe?g|png|webp)$/i, doc:/\.(pdf|docx?|txt|md|csv|json)$/i, audio:/\.(mp3|wav|ogg|m4a|aac|flac|webm)$/i, video:/\.(mp4|mov)$/i};
+const TEXTY = /\.(txt|md|csv|json)$/i;
+const kindOf = f => Object.keys(KIND).find(k => KIND[k].test(f.name));
+const fmt = n => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toFixed(1) + " MB";
+
+async function addFiles(list) {
+ note();
+ for (const f of list) {
+  if (atts.length >= 4) { note("You can attach up to 4 files per message."); break; }
+  const k = kindOf(f);
+  if (!k) { note(f.name + ": unsupported file type."); continue; }
+  if (f.size > LIM[k] * 1048576) { note(f.name + " is too large (limit " + LIM[k] + " MB for this type)."); continue; }
+  let text = null;
+  if (TEXTY.test(f.name)) { try { text = (await f.text()).slice(0, 12000); } catch { text = null; } }
+  atts.push({file: f, k, url: URL.createObjectURL(f), text});
+ }
+ renderTray();
+}
+
+function clearAtts() { atts.forEach(a => URL.revokeObjectURL(a.url)); atts = []; renderTray(); }
+
+function renderTray() {
+ tray.replaceChildren();
+ atts.forEach((a, i) => {
+  const d = document.createElement("div"); d.className = "at";
+  let pre;
+  if (a.k === "image") { pre = document.createElement("img"); pre.src = a.url; pre.alt = ""; }
+  else if (a.k === "audio") { pre = document.createElement("audio"); pre.controls = true; pre.src = a.url; }
+  else { pre = document.createElement("div"); pre.className = "ext"; pre.textContent = (a.file.name.split(".").pop() || "file").slice(0, 4).toUpperCase(); }
+  const info = document.createElement("div");
+  info.innerHTML = "<b></b><small></small>";
+  info.firstChild.textContent = a.file.name;
+  info.lastChild.textContent = fmt(a.file.size) + (a.text !== null ? " · text will be sent" : " · preview only");
+  const x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Remove " + a.file.name);
+  x.innerHTML = '<svg class="i"><use href="#i-x"/></svg>';
+  x.onclick = () => { URL.revokeObjectURL(a.url); atts.splice(i, 1); renderTray(); };
+  d.append(pre, info, x); tray.append(d);
+ });
+}
+
+$$("[data-acc]").forEach(b => b.addEventListener("click", () => { fileIn.accept = b.dataset.acc; fileIn.click(); }));
+fileIn.addEventListener("change", () => { addFiles([...fileIn.files]); fileIn.value = ""; });
+
+/* Voice message recording */
+let rec = null, chunks = [];
+const micBtn = $("mic");
+micBtn.addEventListener("click", async () => {
+ if (rec) { rec.stop(); return; }
+ if (!navigator.mediaDevices || !window.MediaRecorder) { note("Voice recording is not supported in this browser."); return; }
+ try {
+  const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+  chunks = []; rec = new MediaRecorder(stream);
+  const type = rec.mimeType || "audio/webm";
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+   stream.getTracks().forEach(t => t.stop()); rec = null; micBtn.classList.remove("on");
+   if (chunks.length) addFiles([new File(chunks, "voice-message." + (type.includes("mp4") ? "m4a" : "webm"), {type})]);
+   note("Voice message recorded. Use the player to review it, or remove it.");
+  };
+  rec.start(); micBtn.classList.add("on"); note("Recording… tap the microphone again to stop.");
+ } catch (e) {
+  rec = null;
+  note(e.name === "NotAllowedError" ? "Microphone permission was denied. Allow it in your browser settings and try again."
+     : e.name === "NotFoundError" ? "No microphone was found on this device." : "Could not start recording: " + (e.message || e.name));
+ }
+});
+
+/* Voice to text (browser speech recognition, where supported) */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let sr = null;
+if (!SR) $("stt").hidden = true;
+else $("stt").addEventListener("click", () => {
+ if (sr) { sr.stop(); return; }
+ sr = new SR(); sr.lang = navigator.language || "en-US"; sr.continuous = true; sr.interimResults = false;
+ sr.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) box.value += (box.value ? " " : "") + e.results[i][0].transcript.trim(); grow(); };
+ sr.onerror = e => note(e.error === "not-allowed" ? "Microphone permission was denied." : "Voice typing stopped (" + e.error + ").");
+ sr.onend = () => { sr = null; $("stt").classList.remove("on"); };
+ try { sr.start(); $("stt").classList.add("on"); note("Listening… speak now."); } catch { sr = null; }
+});
+
+const grow = () => { box.style.height = "auto"; box.style.height = Math.min(box.scrollHeight, 160) + "px"; };
+box.addEventListener("input", grow);
+
+async function sendMessage() {
+ const t = box.value.trim();
+ if (sendBtn.disabled || (!t && !atts.length)) return;
+ const readable = atts.filter(a => a.text !== null);
+ if (!t && !readable.length) { note("Add a message. The chat service can't read this file type yet."); return; }
+ let body = t || "Please read the attached file(s).";
+ readable.forEach(a => { body += "\n\n[Attached file: " + a.file.name + "]\n" + a.text; });
+ const names = atts.map(a => a.file.name + (a.text === null ? " (preview only, not analysed)" : ""));
+ const userMsg = {role:"user", content: body};
+
+ bubble("user", t || "(attached file)", names, true);
+ box.value = ""; grow(); note(); clearAtts();
+ sendBtn.disabled = true;
+ const typing = bubble("bot", ""); typing.firstChild.innerHTML = '<span class="dots"><span></span><span></span><span></span></span>';
+ typing.querySelector(".cp").remove();
+
+ const r = await jf(API, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({messages: [...hist, userMsg].slice(-10)})});
+ typing.remove();
+ const ans = r.d && r.d.answer;
+ if (r.ok && typeof ans === "string" && ans.trim()) {
+  hist.push(userMsg, {role:"assistant", content: ans}); hist = hist.slice(-10);
+  bubble("bot", ans, null, true);
+ } else {
+  bubble("bot", "Sorry! " + (r.ok ? "The AI returned an empty response." : (r.d.error || "AI service unavailable.")) + "\nPlease try again in a moment.");
+ }
+ sendBtn.disabled = false; box.focus();
+}
+sendBtn.addEventListener("click", sendMessage);
+box.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendMessage(); } });
+$("newChat").addEventListener("click", () => { resetChat(false); box.value = ""; grow(); note(); });
+
+/* ---------- Images ---------- */
+const ip = $("ip"), ig = $("ig"), ist = $("ist"), ifr = $("ifr"), iimg = $("iimg");
+let blobUrl = null, iBusy = false;
+const EXT = {"image/jpeg":"jpg", "image/png":"png", "image/webp":"webp"};
+const isay = (t, k) => { ist.textContent = t; ist.className = "st" + (k ? " " + k : ""); };
+const iview = s => {
+ $("ie").hidden = s !== "empty"; $("il").hidden = s !== "load"; iimg.hidden = s !== "ready"; $("ia").hidden = s !== "ready";
+ ifr.classList.toggle("has", s === "ready");
+};
+const icount = () => { $("ipc").textContent = ip.value.length + " / 2048"; };
+const EXAMPLES = ["A glowing futuristic city floating above the clouds at sunset", "A friendly robot reading a book in a cozy library", "Snow-capped mountains reflected in a calm turquoise lake at dawn", "A majestic dragon flying over an ancient castle"];
+EXAMPLES.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t.split(" ").slice(0, 4).join(" ") + "…"; b.title = t; b.onclick = () => { ip.value = t; icount(); ip.focus(); }; $("ex").append(b); });
+ip.addEventListener("input", icount);
+$("ipClear").addEventListener("click", () => { ip.value = ""; icount(); ip.focus(); });
+$$('input[name="ir"]').forEach(r => r.addEventListener("change", () => setRatio(ifr, r.value)));
+setRatio(ifr, "1:1");
+if (!SEND_IMAGE_RATIO) $("inote").textContent = "Dimension choice shapes the preview. The image generator currently decides the final output size.";
+ip.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); ig.click(); } });
+
+function dataUrlToBlob(u) {
+ const c = u.indexOf(","), bin = atob(u.slice(c + 1)), a = new Uint8Array(bin.length);
+ for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+ return new Blob([a], {type: u.slice(5, c).split(";")[0]});
+}
+
+ig.addEventListener("click", async () => {
+ if (iBusy) return;
+ const p = ip.value.trim();
+ if (!p) { isay("Please enter an image description.", "err"); ip.focus(); return; }
+ iBusy = true; ig.disabled = true; $("igl").textContent = "Generating…"; $("igs").hidden = false; $("igi").style.display = "none";
+ isay("Creating your image. This can take up to a minute…"); iview("load");
+ const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 120000);
+ try {
+  const payload = {prompt: p + ", " + checked("st") + " style, detailed artwork"};
+  if (SEND_IMAGE_RATIO) payload.aspect_ratio = checked("ir");
+  const r = await jf(IMAGE_API, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(payload), signal: ctl.signal});
+  const d = r.d;
+  if (!r.ok || !d.success || !d.image) throw new Error(d.error || "Generation failed.");
+  const m = /^data:(image\/(?:jpeg|png|webp));base64,/.exec(d.image);
+  if (!m) throw new Error("Invalid image format.");
+  let url = d.image, isBlob = false;
+  try { url = URL.createObjectURL(dataUrlToBlob(d.image)); isBlob = true; } catch {}
+  await new Promise((res, rej) => { iimg.onload = res; iimg.onerror = () => rej(new Error("The image could not be displayed.")); iimg.src = url; });
+  if (blobUrl) URL.revokeObjectURL(blobUrl);
+  blobUrl = isBlob ? url : null;
+  $("idl").href = url; $("idl").download = "trifactyse-ai-image-" + Date.now() + "." + EXT[m[1]]; $("iop").href = url;
+  iview("ready"); isay("Your image is ready!", "good");
+ } catch (e) {
+  iview("empty"); isay("Error: " + (e.name === "AbortError" ? "The request took too long." : e.message), "err");
+ } finally {
+  clearTimeout(timer); iBusy = false; ig.disabled = false; $("igl").textContent = "Generate Image"; $("igs").hidden = true; $("igi").style.display = "";
+ }
+});
+$("iag").addEventListener("click", () => { iview("empty"); isay(""); ip.focus(); });
+iview("empty"); icount();
+
+/* ---------- Videos ---------- */
+const vp = $("vp"), vg = $("vg"), vst = $("vst"), vfr = $("vfr"), vvid = $("vvid");
+const FAILED = /fail|error|cancel|reject|expire|time.?out/i, DONE = /complet|succe|finish|done/i, QUEUED = /queue|pend|wait|submit/i;
+const FIRST_WAIT = 8000, MAX_WAIT = 20000, MAX_TOTAL = 15 * 60 * 1000, MAX_TEMP = 3;
+let vBusy = false;
+const vsay = (t, k) => { vst.textContent = t; vst.className = "st" + (k ? " " + k : ""); };
+const vstep = n => $$("#steps span").forEach((s, i) => { s.className = i < n ? "done" : i === n ? "on" : ""; });
+const vview = s => {
+ $("ve").hidden = s !== "empty"; $("vl").hidden = s !== "load"; vvid.hidden = s !== "ready"; $("va").hidden = s !== "ready";
+ vfr.classList.toggle("has", s === "ready");
+};
+const vcount = () => { $("vpc").textContent = vp.value.length + " / 2000"; };
+vp.addEventListener("input", vcount);
+$("vpClear").addEventListener("click", () => { vp.value = ""; vcount(); vp.focus(); });
+$$('input[name="vr"]').forEach(r => r.addEventListener("change", () => setRatio(vfr, r.value)));
+setRatio(vfr, "16:9");
+
+function busyMsg(r) {
+ const e = String((r.d && r.d.error) || "");
+ if (r.s === 429 || r.s === 503 || /queue|busy|full|capacity|overload|too many|rate/i.test(e + (r.d.error_code || "")))
+  return "The video queue is full or the provider is busy right now. Please wait a few minutes and try again.";
+ return e || "Could not submit the video.";
+}
+
+vg.addEventListener("click", async () => {
+ if (vBusy) return;
+ const text = vp.value.trim();
+ if (!text) { vsay("Please describe your video first.", "err"); vp.focus(); return; }
+ vBusy = true; vg.disabled = true; $("vgl").textContent = "Generating…"; $("vgs").hidden = false; $("vgi").style.display = "none";
+ vvid.removeAttribute("src"); vvid.load(); vview("load"); vstep(0); vsay("Submitting your video request…");
+ try {
+  const start = await jf(VIDEO_API + "/generate", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({prompt: text, seconds: $("vs").value, aspect_ratio: checked("vr")})});
+  const task = start.d;
+  if (!start.ok || !task.success || !task.video_id) throw new Error(busyMsg(start));
+  vsay("Your video is in the queue…");
+  const t0 = Date.now(); let wait = FIRST_WAIT, temp = 0, done = false;
+  while (Date.now() - t0 < MAX_TOTAL) {
+   await sleep(wait);
+   if (document.hidden) continue; // don't poll while the tab is hidden
+   const c = await jf(VIDEO_API + "/status?video_id=" + encodeURIComponent(task.video_id)), d = c.d;
+   if (!c.ok || !d.success) {
+    if (c.s === 429 || d.error_code === "RATE_LIMITED") throw new Error(d.error || "Too many requests. Please try again later.");
+    if (++temp >= MAX_TEMP) throw new Error(d.error || "Could not check the video status.");
+    wait = Math.min(wait * 2, 30000); vsay("Having trouble checking progress. Trying again shortly…"); continue;
+   }
+   temp = 0;
+   const state = String(d.status || "");
+   if (FAILED.test(state)) throw new Error(d.error || "Video generation failed.");
+   if (d.video_url && DONE.test(state)) {
+    if (!/^https:\/\//i.test(d.video_url)) throw new Error("Invalid video URL.");
+    vvid.src = d.video_url; $("vdl").href = d.video_url;
+    vview("ready"); vstep(3); vsay("Your video is ready!", "good"); done = true; break;
+   }
+   const q = QUEUED.test(state);
+   vstep(q ? 0 : 1);
+   vsay((q ? "Waiting in the queue" : "Processing your video") + "… " + Math.round((Date.now() - t0) / 1000) + "s elapsed");
+   wait = Math.min(Math.round(wait * 1.25), MAX_WAIT);
+  }
+  if (!done) throw new Error("Generation is taking longer than expected. Please try again later.");
+ } catch (e) {
+  vview("empty"); vstep(-1); vsay("Error: " + e.message, "err");
+ } finally {
+  vBusy = false; vg.disabled = false; $("vgl").textContent = "Generate Video"; $("vgs").hidden = true; $("vgi").style.display = "";
+ }
+});
+$("vag").addEventListener("click", () => { vvid.pause(); vview("empty"); vstep(-1); vsay(""); vp.focus(); });
+vview("empty"); vstep(-1); vcount();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050816">
+<title>TRI-FACTYSE | Digital Universe</title>
+<meta name="description" content="Welcome to TRI-FACTYSE, your digital universe. Explore interactive games, access private files, watch videos and discover a new digital experience.">
+
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<link rel="canonical" href="https://trifactyse.pages.dev/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRI-FACTYSE">
+<meta property="og:title" content="TRI-FACTYSE | Digital Universe">
+<meta property="og:description" content="Explore your digital universe, play Dino Runner and access your digital files securely.">
+<meta property="og:url" content="https://trifactyse.pages.dev/">
+<meta property="og:image" content="https://trifactyse.pages.dev/logo.png">
+<link rel="icon" type="image/png" href="/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#050816;color:white;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+:root{--blue:#42baff;--purple:#9271ff;--muted:#9baac1}
+body:before{
+content:"";position:fixed;inset:0;z-index:-2;
+background:radial-gradient(ellipse at 15% 5%,#154b813c,transparent 45%),radial-gradient(ellipse at 90% 65%,#6230a02b,transparent 45%),#050816
+}
+body:after{
+content:"";position:fixed;inset:0;z-index:-1;opacity:.13;pointer-events:none;
+background-image:radial-gradient(#75bfff 1px,transparent 1px);background-size:35px 35px
+}
+header{
+height:76px;padding:0 6%;display:flex;justify-content:space-between;align-items:center;
+position:sticky;top:0;z-index:20;background:#070b1bdc;backdrop-filter:blur(18px);
+border-bottom:1px solid #ffffff16
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-icon{
+width:43px;height:43px;border-radius:13px;display:grid;place-items:center;
+background:linear-gradient(135deg,#70eaff,#2364ff,#804aff);
+box-shadow:0 0 25px #35aaff66;font-size:24px;font-weight:900;
+animation:logoMove 2s ease-in-out infinite
+}
+@keyframes logoMove{0%,100%{transform:rotateY(0) rotate(-5deg)}50%{transform:rotateY(180deg) rotate(5deg)}}
+.brand-name{font-family:Orbitron,sans-serif;font-size:18px;font-weight:900;letter-spacing:1px}
+.brand-name span{color:#57bfff}
+nav{display:flex;gap:23px}
+nav a{color:#bdc9dd;text-decoration:none;font-size:12px}
+nav a:hover{color:#5acaff}
+.nav-btn{padding:10px 16px;border-radius:8px;background:#153b66;border:1px solid #388dff88;color:white;text-decoration:none;font-size:12px}
+.hero{
+padding:65px 6% 55px;max-width:1250px;margin:auto;
+display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px
+}
+.eyebrow{display:inline-block;padding:9px 14px;border-radius:30px;background:#12375a55;border:1px solid #3b9dff66;color:#72ceff;font-size:10px;letter-spacing:2px}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(36px,5vw,65px);line-height:1.2;margin:24px 0}
+.gradient{background:linear-gradient(90deg,#54caff,#a48aff,#fff);color:transparent;background-clip:text}
+.hero p{color:var(--muted);font-size:14px;line-height:1.9}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{padding:14px 20px;border-radius:9px;text-decoration:none;font-size:12px;font-weight:800;display:inline-block;cursor:pointer;border:0}
+.primary{background:linear-gradient(100deg,#1478f6,#4dcaff);color:white}
+.secondary{border:1px solid #526581;color:white;background:#ffffff08}
+.visual{height:190px;position:relative;display:grid;place-items:center;margin-top:20px}
+.holo{
+width:105px;height:105px;border-radius:50%;
+background:radial-gradient(circle at 30% 25%,#c4f7ff,#36aaff 35%,#2634b5 70%,#10142c);
+box-shadow:0 0 35px #168aff88,0 0 90px #168aff45;
+animation:floatOrb 3s ease-in-out infinite
+}
+.ring{position:absolute;width:160px;height:65px;border:2px solid #65caff99;border-radius:50%;transform:rotate(-25deg);animation:orbit 5s linear infinite}
+.ring.two{width:180px;height:85px;border-color:#9775ff77;transform:rotate(45deg);animation:orbit2 7s linear infinite}
+@keyframes floatOrb{50%{transform:translateY(-15px) scale(1.06)}}
+@keyframes orbit{to{transform:rotate(335deg)}}
+@keyframes orbit2{to{transform:rotate(405deg)}}
+
+/* PREMIUM DINO GAME */
+.game-card{
+padding:18px;border-radius:20px;
+background:linear-gradient(145deg,#152b49,#0a1429);
+border:1px solid #398bdc66;
+box-shadow:0 20px 70px #0008,0 0 35px #168bff19;
+overflow:hidden;
+transition:box-shadow .25s,border-color .25s
+}
+.game-card.is-playing{
+border-color:#54caff99;
+box-shadow:0 22px 75px #0009,0 0 42px #36aaff33
+}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+.game-top strong{font-family:Orbitron;font-size:13px}
+.game-top-right{display:flex;align-items:center;gap:8px}
+.live{font-size:10px;color:#65e6b3;letter-spacing:1px;white-space:nowrap}
+.sound-btn{
+padding:4px 9px;border-radius:7px;border:1px solid #4878ab88;
+background:#0d1e36;color:#bfe7ff;font-size:10px;font-weight:700;
+cursor:pointer;line-height:1.2;transition:border-color .2s,background .2s
+}
+.sound-btn:hover{border-color:#6bd0ff;background:#153156}
+.game-screen{
+position:relative;height:205px;border-radius:12px;overflow:hidden;
+background:#101c2d;border:1px solid #416a9955;touch-action:none;user-select:none;-webkit-user-select:none
+}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.game-controls{display:flex;gap:9px;margin-top:13px;align-items:center}
+.play-btn,.jump-btn{
+padding:14px 10px;border:0;border-radius:9px;color:white;font-weight:900;
+cursor:pointer;background:linear-gradient(100deg,#1478f6,#40c8ff);
+touch-action:manipulation;user-select:none;-webkit-user-select:none;
+transition:transform .12s,filter .2s
+}
+.play-btn:active,.jump-btn:active{transform:scale(.97)}
+.play-btn{flex:1;font-size:12px;letter-spacing:.6px}
+.jump-btn{width:108px;font-size:12px;letter-spacing:.6px;background:linear-gradient(100deg,#7452d9,#a078ff)}
+.score{font-family:Orbitron;font-size:11px;color:#8cd9ff;white-space:nowrap;text-align:right;min-width:56px}
+.score span{font-size:13px;color:#e6f6ff}
+.game-hint{text-align:center;color:#8195b3;font-size:10px;margin-top:12px;min-height:14px}
+.section{padding:75px 6%;max-width:1150px;margin:auto}
+.heading{text-align:center;margin-bottom:32px}
+.heading small{color:#5bbcff;letter-spacing:3px;font-size:10px}
+.heading h2{font-family:Orbitron;font-size:clamp(23px,4vw,35px);margin:12px 0}
+.heading p{color:var(--muted);font-size:13px}
+.glass{background:linear-gradient(145deg,#152541,#0b1427);border:1px solid #ffffff19;border-radius:19px;padding:30px;max-width:650px;margin:auto;box-shadow:0 20px 55px #0005}
+.glass h3{font-size:22px;margin-bottom:8px}
+.glass p{font-size:13px;color:var(--muted);margin-bottom:15px}
+input{width:100%;padding:15px;margin:8px 0;background:#071123;border:1px solid #354b6b;border-radius:9px;color:white;font-size:14px;outline:none}
+input:focus{border-color:#4abaff}
+.action{width:100%;padding:15px;margin-top:12px;border:0;border-radius:9px;background:linear-gradient(100deg,#1975f2,#42c4ff);color:white;font-weight:800;cursor:pointer}
+.message{font-size:12px;color:#7dd4ff;margin-top:12px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.feature{padding:23px;border:1px solid #ffffff15;background:#111e34;border-radius:15px;transition:.3s}
+.feature:hover{transform:translateY(-7px);border-color:#40b8ff}
+.feature .ico{font-size:30px}
+.feature h3{font-size:14px;margin:14px 0 7px}
+.feature p{color:#94a6c0;font-size:11px;line-height:1.7}
+footer{padding:38px 20px;text-align:center;border-top:1px solid #ffffff16;background:#080e1d}
+footer strong{color:#5bc7ff;letter-spacing:4px}
+footer p{font-size:11px;color:#8394ae;margin-top:10px}
+
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;padding-top:45px}
+.visual{height:145px}
+.features{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+header{padding:0 4%;height:68px}
+.brand-name{font-size:14px}
+.logo-icon{width:36px;height:36px}
+nav{gap:11px}
+nav a{font-size:10px}
+.nav-btn{display:none}
+.hero{padding:40px 5% 20px}
+.game-card{padding:14px;border-radius:16px}
+.game-screen{height:185px}
+.section{padding:55px 5%}
+.glass{padding:22px}
+.features{gap:10px}
+.feature{padding:17px}
+.jump-btn{width:88px}
+}
+.ai-invitation{
+  margin:16px auto;
+  max-width:1100px;
+  padding:20px 16px;
+  text-align:center;
+  border:1px solid #397bff;
+  border-radius:16px;
+  background:linear-gradient(120deg,#101d3b,#20143e);
+  box-shadow:0 0 22px #347dff25;
+}
+.ai-invitation .eyebrow{
+  color:#76d4ff;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+.ai-invitation h2{
+  color:white;
+  font-size:clamp(25px,5vw,37px);
+  margin:13px 0 8px;
+}
+.ai-invitation p{
+  color:#b9c9e4;
+  font-size:14px;
+  line-height:1.7;
+}
+.ai-invitation .ai-cta{
+  display:inline-block;
+  margin-top:12px;
+  padding:14px 24px;
+  border-radius:11px;
+  color:white;
+  text-decoration:none;
+  font-weight:800;
+  font-size:13px;
+  background:linear-gradient(110deg,#168be8,#7951db);
+  box-shadow:0 0 22px #397dff55;
+}
+
+/* PLAY MORE GAMES */
+.game-col{min-width:0}
+.more-games{position:relative;margin-top:16px;padding:22px 20px;border-radius:20px;overflow:hidden;border:1px solid #7b61ff66;background:linear-gradient(135deg,#0f2a55,#2a1659 60%,#0a1429);box-shadow:0 18px 50px #0007,0 0 30px #7a52e633;transition:.3s}
+.more-games:hover{transform:translateY(-4px);border-color:#a48aff;box-shadow:0 22px 60px #0008,0 0 42px #7a52e655}
+.more-games:before{content:"";position:absolute;width:220px;height:220px;right:-70px;top:-90px;border-radius:50%;background:radial-gradient(circle,#4dcaff55,transparent 70%);animation:mgGlow 4s ease-in-out infinite;pointer-events:none}
+@keyframes mgGlow{50%{transform:scale(1.25);opacity:.6}}
+.mg-in{position:relative;display:flex;align-items:center;gap:16px}
+.mg-ico,.ai-ico{display:grid;place-items:center;flex:none}
+.mg-ico{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#1478f6,#7452d9);box-shadow:0 0 22px #5a7dff77}
+.mg-ico svg,.ai-ico svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mg-tag{font-size:10px;letter-spacing:3px;color:#72ceff;font-weight:700}
+.more-games h3{font-family:Orbitron,sans-serif;font-size:clamp(17px,3.4vw,22px);margin:4px 0;background:linear-gradient(90deg,#54caff,#a48aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.more-games p{font-size:12px;line-height:1.7;color:#b4c3dc}
+.mg-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:15px 20px;border-radius:11px;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:1px;background:linear-gradient(100deg,#1478f6,#7452d9 60%,#a078ff);box-shadow:0 0 24px #5a7dff55;transition:.25s}
+.mg-btn:hover{transform:translateY(-2px);box-shadow:0 0 34px #7a8dff99}
+.mg-btn span{transition:transform .25s}.mg-btn:hover span{transform:translateX(5px)}
+
+/* COMPACT AI TOOLS */
+.ai-invitation{margin:10px auto;padding:10px 14px}
+.ai-logos{display:flex;justify-content:center;align-items:flex-start;gap:clamp(18px,5vw,42px);margin-bottom:9px}
+.ai-tool{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:62px;color:#dceaff;text-decoration:none;font-size:9px;font-weight:800;letter-spacing:.8px;transition:transform .2s,color .2s}
+.ai-tool:hover{transform:translateY(-3px);color:#70d4ff}
+.ai-ico{--c1:#1478f6;--c2:#40c8ff;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 14px #4a8bff55;animation:aiFloat 3s ease-in-out infinite}
+.ai-tool:nth-child(2) .ai-ico{--c1:#7452d9;--c2:#c07cff;animation-delay:.4s}
+.ai-tool:nth-child(3) .ai-ico{--c1:#0fb5d6;--c2:#6f7bff;animation-delay:.8s}
+.ai-tool:nth-child(4) .ai-ico{--c1:#2a6bff;--c2:#9271ff;animation-delay:1.2s}
+@keyframes aiFloat{50%{transform:translateY(-3px)}}
+.ai-ico svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ai-cta-stack{display:flex;flex-direction:column;align-items:center;gap:9px}
+.ai-invitation .ai-cta{margin-top:0;padding:9px 16px;font-size:11px;border-radius:9px;transition:transform .2s,box-shadow .2s}
+.ai-invitation .ai-cta:hover{transform:translateY(-2px);box-shadow:0 0 28px #397dff88}
+.ai-invitation .ai-cta:active{transform:scale(.97)}
+.ai-voice-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 20px;border-radius:10px;color:#eaf4ff;text-decoration:none;font-family:Orbitron,Inter,sans-serif;font-weight:700;font-size:11px;letter-spacing:1px;background:linear-gradient(120deg,#0f2347,#2d185d 60%,#122b58);border:1px solid #6b7dffaa;box-shadow:0 0 18px #7a52e640,inset 0 1px 0 #ffffff22;transition:transform .2s,box-shadow .25s,border-color .2s,background .25s}
+.ai-voice-cta:hover{transform:translateY(-2px);border-color:#72ceff;background:linear-gradient(120deg,#15356b,#45228c 60%,#1a3f7e);box-shadow:0 0 26px #42baff66,0 0 40px #9271ff44}
+.ai-voice-cta:active{transform:scale(.97)}
+.ai-voice-cta:focus-visible{outline:2px solid #42baff;outline-offset:2px}
+@media(max-width:550px){.more-games{padding:18px 16px}.mg-ico{width:46px;height:46px}.mg-ico svg{width:24px;height:24px}.ai-logos{flex-wrap:wrap;gap:14px}.ai-tool{min-width:56px;font-size:8px}.ai-voice-cta{width:100%;max-width:260px;padding:11px 16px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.more-games:before{animation:none}.ai-ico{animation:none}.more-games,.mg-btn,.ai-tool,.ai-invitation .ai-cta,.ai-voice-cta{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<div class="logo-icon">T</div>
+<div class="brand-name">TRI-<span>FACTYSE</span></div>
+</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#game">Game</a>
+<a href="#files">Files</a>
+</nav>
+<a href="#files" class="nav-btn">GET ACCESS ↗</a>
+</header>
+<section class="ai-invitation" id="ai" aria-label="AI tools">
+  <div class="ai-logos">
+    <a class="ai-tool" href="ai.html#chat" aria-label="Open AI Chat">
+      <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <span>AI CHAT</span>
+    </a>
+    <a class="ai-tool" href="ai.html#images" aria-label="Open AI Image">
+      <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+      <span>AI IMAGE</span>
+    </a>
+    <a class="ai-tool" href="ai.html#videos" aria-label="Open AI Video">
+      <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4z"/></svg></span>
+      <span>AI VIDEO</span>
+    </a>
+    <a class="ai-tool" href="ai.html#free" aria-label="Open AI Media">
+      <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5M8 17h8"/></svg></span>
+      <span>AI MEDIA</span>
+    </a>
+  </div>
+  <div class="ai-cta-stack">
+    <a class="ai-cta" href="ai.html#chat">✦ CHAT WITH AI — TRY IT FREE ↗</a>
+    <a class="ai-voice-cta" href="ai.html#voice" aria-label="Open AI Voice Generator">🎙 AI VOICE GENERATOR</a>
+  </div>
+</section>
+<main>
+<section class="hero" id="home">
+<div>
+<div class="eyebrow">✦ NEXT GENERATION DIGITAL PLATFORM</div>
+<h1>BEYOND<br><span class="gradient">ORDINARY.</span></h1>
+<p>Discover your own digital universe. Explore, play and unlock your digital content in one extraordinary place.</p>
+<div class="hero-buttons">
+<a href="#game" class="btn primary">PLAY DINO GAME ↓</a>
+<a href="#files" class="btn secondary">UNLOCK FILES ↗</a>
+</div>
+<div class="visual">
+<div class="ring"></div>
+<div class="ring two"></div>
+<div class="holo"></div>
+</div>
+</div>
+
+<div class="game-col">
+<div class="game-card" id="game">
+<div class="game-top">
+<strong>🦖 DINO RUNNER</strong>
+<div class="game-top-right">
+<button type="button" class="sound-btn" id="soundBtn" aria-label="Toggle game sound" aria-pressed="false">🔊 SFX ON</button>
+<span class="live" id="gameStatus">● PLAYABLE GAME</span>
+</div>
+</div>
+<div class="game-screen">
+<canvas id="gameCanvas"></canvas>
+</div>
+<div class="game-controls">
+<button type="button" class="play-btn" id="playBtn">▶ PLAY NOW</button>
+<button type="button" class="jump-btn" id="jumpBtn">↑ JUMP</button>
+<span class="score">SCORE<br><span id="score">0000</span></span>
+</div>
+<div class="game-hint" id="gameHint">Press PLAY NOW or SPACE • Tap JUMP or screen to fly</div>
+</div>
+
+<div class="more-games" id="more-games">
+<div class="mg-in">
+<div class="mg-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="3"/></svg></div>
+<div>
+<div class="mg-tag">GAME HUB</div>
+<h3>PLAY MORE GAMES</h3>
+<p>Enjoyed Dino Runner? Visit the TRI-FACTYSE games page and find more games to play.</p>
+</div>
+</div>
+<a class="mg-btn" href="game.html" aria-label="Open TRI-FACTYSE Games Hub">EXPLORE GAMES <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+
+<section class="section" id="files">
+<div class="heading">
+<small>EXCLUSIVE DIGITAL ACCESS</small>
+<h2>Unlock Your File</h2>
+<p>One code. Your private content.</p>
+</div>
+<div class="glass">
+<div style="font-size:34px">🔐</div>
+<h3>Private Access Portal</h3>
+<p>Enter your unique code to access your assigned file.</p>
+<form id="unlockForm">
+<input id="secretCode" placeholder="Enter your secret code" required>
+<button class="action">UNLOCK YOUR FILE →</button>
+</form>
+<div class="message" id="unlockMessage"></div>
+</div>
+</section>
+
+<section class="section">
+<div class="heading">
+<small>YOUR DIGITAL UNIVERSE</small>
+<h2>One Platform. Everything.</h2>
+<p>A place for your digital world.</p>
+</div>
+<div class="features">
+<div class="feature"><div class="ico">📄</div><h3>Documents</h3><p>PDF and document access.</p></div>
+<div class="feature"><div class="ico">🎬</div><h3>Videos</h3><p>Private video library.</p></div>
+<div class="feature"><div class="ico">🖼️</div><h3>Images</h3><p>Photo and image access.</p></div>
+<div class="feature"><div class="ico">🔒</div><h3>Privacy</h3><p>Individual access codes.</p></div>
+</div>
+</section>
+
+<section class="section" id="admin">
+<div class="heading">
+<small>ADMINISTRATION</small>
+<h2>File Management</h2>
+<p>Administrator access only.</p>
+</div>
+<div class="glass">
+<h3>📂 Upload New File</h3>
+<p>PDF, DOC, DOCX, JPG, PNG, MP4 and more.</p>
+<form id="uploadForm">
+<input id="adminKey" type="password" placeholder="Admin authentication key" required>
+<input id="fileInput" type="file" required>
+<input id="newCode" placeholder="Create unique access code" required>
+<button class="action">UPLOAD FILE</button>
+</form>
+<div id="uploadMessage" class="message"></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="brand" style="justify-content:center">
+<div class="logo-icon">T</div>
+<div class="brand-name">TRI-<span>FACTYSE</span></div>
+</div>
+<p>YOUR DIGITAL WORLD. YOUR PRIVATE SPACE.</p>
+<p>DESIGNED & CREATED BY</p>
+<strong>✦ HAMDANIG ✦</strong>
+<p>© 2026 TRI-FACTYSE. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+// ========================================
+// TRI-FACTYSE ENHANCED DINO RUNNER ENGINE
+// Isolated, responsive, and error-safe
+// ========================================
+(() => {
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas ? canvas.getContext("2d") : null;
+  const gameCard = document.getElementById("game");
+  const playBtn = document.getElementById("playBtn");
+  const jumpBtn = document.getElementById("jumpBtn");
+  const soundBtn = document.getElementById("soundBtn");
+  const statusEl = document.getElementById("gameStatus");
+  const scoreEl = document.getElementById("score");
+  const hint = document.getElementById("gameHint");
+
+  if (!canvas || !ctx) {
+    if (playBtn) playBtn.disabled = true;
+    if (jumpBtn) jumpBtn.disabled = true;
+    if (hint) hint.textContent = "Canvas is not supported in this browser.";
+    return;
+  }
+
+  let W = 0, H = 0, dpr = 1;
+  let state = "idle"; // "idle" | "playing" | "gameover"
+  let lastTime = 0, elapsed = 0, score = 0, best = 0;
+  let milestoneFlash = 0, nextMilestone = 100;
+  let spawnTimer = 0, raf = 0, shakeTime = 0;
+  let dino = null, obstacles = [], clouds = [], stars = [], particles = [], popups = [];
+  let groundOffset = 0, midOffset = 0, jumpCount = 0;
+  let soundEnabled = true, audioCtx = null;
+
+  const rand = (a, b) => Math.random() * (b - a) + a;
+  const ground = () => Math.max(85, H - 26);
+
+  try {
+    best = Number(localStorage.getItem("trifactyse_dino_best")) || 0;
+    const savedSound = localStorage.getItem("trifactyse_dino_sfx");
+    if (savedSound !== null) soundEnabled = savedSound === "1";
+  } catch (_) {}
+
+  function syncSoundUI() {
+    if (!soundBtn) return;
+    soundBtn.textContent = soundEnabled ? "🔊 SFX ON" : "🔇 SFX OFF";
+    soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+  }
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === "jump1") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(590, now + 0.11);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } else if (type === "jump2") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.12);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      } else if (type === "score") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.setValueAtTime(880, now + 0.07);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      } else if (type === "hit") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(62, now + 0.24);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      }
+    } catch (_) {}
+  }
+
+  function resetDino() {
+    const g = ground();
+    dino = {
+      x: Math.max(24, Math.min(68, W * 0.09)),
+      y: g - 44,
+      w: 44,
+      h: 44,
+      vy: 0,
+      frame: 0,
+      tilt: 0
+    };
+    jumpCount = 0;
+  }
+
+  function initScenery() {
+    stars = [];
+    for (let i = 0; i < 24; i++) {
+      stars.push({
+        x: rand(8, Math.max(W - 8, 20)),
+        y: rand(8, Math.max(H * 0.52, 24)),
+        r: rand(1, 2.2),
+        phase: rand(0, Math.PI * 2),
+        speed: rand(1.5, 4)
+      });
+    }
+    clouds = [];
+    for (let i = 0; i < 6; i++) {
+      clouds.push({
+        x: rand(0, Math.max(W, 200)),
+        y: rand(18, Math.max(H * 0.42, 40)),
+        scale: rand(0.65, 1.25),
+        speed: rand(12, 26)
+      });
+    }
+  }
+
+  function resetEntities() {
+    obstacles = [];
+    particles = [];
+    popups = [];
+    spawnTimer = 1.15;
+    groundOffset = 0;
+    midOffset = 0;
+    milestoneFlash = 0;
+    nextMilestone = 100;
+    shakeTime = 0;
+  }
+
+  function resize() {
+    if (!canvas || !ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    const nextW = Math.floor(rect.width);
+    const nextH = Math.floor(rect.height);
+    if (nextW <= 0 || nextH <= 0) return;
+
+    W = nextW;
+    H = nextH;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (!stars.length || !clouds.length) initScenery();
+    if (!dino) {
+      resetDino();
+    } else {
+      dino.x = Math.max(24, Math.min(68, W * 0.09));
+      const g = ground();
+      if (state !== "playing" || dino.y > g - dino.h) {
+        dino.y = g - dino.h;
+        dino.vy = 0;
+      }
+    }
+    draw();
+  }
+
+  function rect(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
+  }
+
+  function rounded(x, y, w, h, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(x, y, w, h, r);
+    } else {
+      const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+    ctx.fill();
+  }
+
+  function addParticles(x, y, color, count = 8, spreadV = 150) {
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x,
+        y,
+        vx: rand(-140, 140),
+        vy: rand(-spreadV, 25),
+        life: rand(0.25, 0.65),
+        max: 0.65,
+        color,
+        size: rand(2, 4.5)
+      });
+    }
+  }
+
+  function addPopup(x, y, text, color = "#7ef0c2") {
+    popups.push({ x, y, text, color, life: 0.75, max: 0.75 });
+  }
+
+  function drawBackground() {
+    const g = ground();
+    // Subtle dynamic tint as score climbs, staying within TRI-FACTYSE's deep space theme
+    const cycle = Math.sin((score / 350) * Math.PI * 2);
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, cycle > 0.35 ? "#16294a" : "#0e1d33");
+    sky.addColorStop(0.62, cycle > 0.35 ? "#263f63" : "#1d354c");
+    sky.addColorStop(1, "#334b61");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Moon / celestial orb with soft glow
+    ctx.save();
+    ctx.shadowColor = "#7ec8ff";
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = "#e6f4ff";
+    ctx.beginPath();
+    ctx.arc(Math.max(36, W - 44), 30, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Twinkling stars
+    stars.forEach(s => {
+      const alpha = 0.22 + 0.45 * (0.5 + 0.5 * Math.sin(elapsed * s.speed + s.phase));
+      ctx.globalAlpha = alpha;
+      rect(s.x % Math.max(W, 1), s.y % Math.max(g - 20, 1), s.r, s.r, "#dff3ff");
+    });
+    ctx.globalAlpha = 1;
+
+    // Parallax clouds
+    clouds.forEach(c => {
+      const x = c.x, y = c.y, s = c.scale;
+      ctx.save();
+      ctx.globalAlpha = 0.58;
+      ctx.fillStyle = "#a7c7e4";
+      ctx.beginPath();
+      ctx.arc(x, y, 8.5 * s, 0, Math.PI * 2);
+      ctx.arc(x + 11 * s, y - 4.5 * s, 11.5 * s, 0, Math.PI * 2);
+      ctx.arc(x + 24 * s, y, 8.5 * s, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Distant ridge & mid-ground peaks
+    ctx.fillStyle = "#1c3147";
+    ctx.beginPath();
+    ctx.moveTo(0, g);
+    for (let x = 0; x <= W + 24; x += 24) {
+      const peak = Math.sin((x + midOffset * 0.45) * 0.014) * 14 + Math.cos((x + midOffset * 0.25) * 0.03) * 6;
+      ctx.lineTo(x, g - 26 - Math.abs(peak));
+    }
+    ctx.lineTo(W, g);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#264259";
+    ctx.beginPath();
+    ctx.moveTo(0, g);
+    for (let x = 0; x <= W + 32; x += 32) {
+      const wave = Math.sin((x + midOffset) * 0.022) * 9;
+      ctx.lineTo(x, g - 14 + wave);
+    }
+    ctx.lineTo(W, g);
+    ctx.closePath();
+    ctx.fill();
+
+    // Horizon line & scrolling ground
+    rect(0, g, W, 3, milestoneFlash > 0 ? "#7cf5c4" : "#d8f1ff");
+    rect(0, g + 3, W, H - g, "#122538");
+
+    const step1 = 52;
+    for (let x = -(groundOffset % step1); x < W + step1; x += step1) {
+      rect(x, g + 9, 14, 2, "#7ca0b8");
+    }
+    const step2 = 96;
+    for (let x = -((groundOffset * 0.65) % step2); x < W + step2; x += step2) {
+      rect(x + 18, g + 16, 5, 2, "#437796");
+    }
+  }
+
+  function drawDino() {
+    if (!dino) return;
+    const x = dino.x, y = dino.y;
+    const g = ground();
+    const isAirborne = y < g - dino.h - 1;
+    const runFrame = Math.floor(dino.frame) % 2;
+    const bodyFill = state === "gameover" ? "#ffc2b5" : "#e6f5ff";
+    const shadeFill = state === "gameover" ? "#e07a67" : "#89c7ea";
+
+    ctx.save();
+
+    // Dynamic ground shadow scaled by jump height
+    const heightAbove = Math.max(0, (g - dino.h) - y);
+    const shadowScale = Math.max(0.35, 1 - heightAbove / 110);
+    ctx.globalAlpha = 0.28 * shadowScale;
+    ctx.fillStyle = "#000";
+    ctx.beginPath();
+    ctx.ellipse(x + 22, g + 2, 22 * shadowScale, 3.6 * shadowScale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // Slight pitch tilt during jump
+    const targetTilt = isAirborne ? Math.max(-0.18, Math.min(0.16, dino.vy / 2600)) : 0;
+    dino.tilt += (targetTilt - dino.tilt) * 0.25;
+    ctx.translate(x + 22, y + 22);
+    ctx.rotate(dino.tilt);
+    ctx.translate(-(x + 22), -(y + 22));
+
+    // Tail
+    ctx.fillStyle = shadeFill;
+    ctx.beginPath();
+    ctx.moveTo(x + 8, y + 23);
+    ctx.lineTo(x - 7, y + 17);
+    ctx.lineTo(x - 5, y + 28);
+    ctx.lineTo(x + 9, y + 32);
+    ctx.closePath();
+    ctx.fill();
+
+    // Torso & head
+    rounded(x + 7, y + 16, 26, 23, 7, bodyFill);
+    rounded(x + 21, y + 2, 23, 23, 6, bodyFill);
+    rect(x + 27, y + 5, 13, 3, "#bce6ff");
+    rect(x + 33, y + 13, 11, 3, shadeFill);
+    rect(x + 29, y + 23, 10, 4, shadeFill);
+
+    // Eye (X when game over)
+    if (state === "gameover") {
+      ctx.strokeStyle = "#1b0d14";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x + 36, y + 6);
+      ctx.lineTo(x + 41, y + 11);
+      ctx.moveTo(x + 41, y + 6);
+      ctx.lineTo(x + 36, y + 11);
+      ctx.stroke();
+    } else {
+      rect(x + 37, y + 7, 4, 4, "#071426");
+      rect(x + 38, y + 7, 1.5, 1.5, "#ffffff");
+    }
+
+    // Animated legs
+    if (isAirborne) {
+      rect(x + 11, y + 36, 6, 7, bodyFill);
+      rect(x + 27, y + 35, 6, 7, bodyFill);
+    } else if (runFrame === 0) {
+      rect(x + 10, y + 37, 7, 6, bodyFill);
+      rect(x + 27, y + 36, 7, 4, shadeFill);
+      rect(x + 7, y + 42, 11, 2.5, bodyFill);
+    } else {
+      rect(x + 10, y + 36, 7, 4, shadeFill);
+      rect(x + 27, y + 37, 7, 6, bodyFill);
+      rect(x + 26, y + 42, 11, 2.5, bodyFill);
+    }
+
+    ctx.restore();
+  }
+
+  function drawCactus(o) {
+    const g = ground();
+    const x = o.x, y = g - o.h;
+    const main = "#8ee7a7";
+    const highlight = "#c4ffda";
+    const dark = "#3da674";
+
+    // Ground shadow
+    ctx.save();
+    ctx.globalAlpha = 0.24;
+    ctx.fillStyle = "#000";
+    ctx.beginPath();
+    ctx.ellipse(x + 15, g + 2, 14, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Main trunk
+    rounded(x + 10, y, 10, o.h, 3, main);
+    rect(x + 12, y + 4, 3, Math.max(4, o.h - 8), highlight);
+
+    // Left arm
+    if (o.variant !== 2) {
+      rounded(x + 1, y + 12, 9, 6, 3, main);
+      rounded(x + 1, y + 12, 5, 13, 2.5, main);
+      rect(x + 2, y + 14, 2, 8, highlight);
+    }
+    // Right arm
+    if (o.variant !== 1) {
+      rounded(x + 20, y + 19, 9, 6, 3, main);
+      rounded(x + 24, y + 14, 5, 13, 2.5, main);
+    }
+    rect(x + 10, g - 4, 10, 4, dark);
+  }
+
+  function drawBird(o) {
+    const flap = Math.sin(elapsed * 15 + o.phase) * 9;
+    ctx.save();
+    ctx.translate(o.x, o.y);
+
+    // Body
+    ctx.fillStyle = "#f5d7a3";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 14, 6.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Beak
+    ctx.fillStyle = "#ff9d5c";
+    ctx.beginPath();
+    ctx.moveTo(12, -2);
+    ctx.lineTo(20, 1);
+    ctx.lineTo(12, 4);
+    ctx.closePath();
+    ctx.fill();
+
+    // Eye
+    ctx.fillStyle = "#142236";
+    ctx.fillRect(8, -3, 3, 3);
+
+    // Wing
+    ctx.fillStyle = "#ffbe73";
+    ctx.beginPath();
+    ctx.moveTo(-4, -1);
+    ctx.lineTo(-11, -flap);
+    ctx.lineTo(5, -3);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawEffects() {
+    particles.forEach(p => {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life / p.max));
+      rect(p.x, p.y, p.size, p.size, p.color);
+      ctx.restore();
+    });
+
+    popups.forEach(t => {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, t.life / t.max));
+      ctx.font = "bold 10px Orbitron, Arial";
+      ctx.fillStyle = t.color;
+      ctx.textAlign = "center";
+      ctx.fillText(t.text, t.x, t.y);
+      ctx.restore();
+    });
+  }
+
+  function drawHUD() {
+    ctx.save();
+    ctx.textAlign = "right";
+    ctx.font = "bold 11px Orbitron, Arial";
+    ctx.fillStyle = milestoneFlash > 0 ? "#7cf5c4" : "#b4e3ff";
+    ctx.fillText("BEST " + String(best).padStart(4, "0"), Math.max(70, W - 12), 18);
+    ctx.restore();
+  }
+
+  function drawOverlay() {
+    if (state === "playing") return;
+    ctx.save();
+    ctx.fillStyle = "#06122299";
+    ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 17px Orbitron, Arial";
+    ctx.fillText(state === "gameover" ? "GAME OVER" : "DINO RUNNER", W / 2, H / 2 - 10);
+    ctx.font = "11px Inter, Arial";
+    ctx.fillStyle = "#b5deff";
+    ctx.fillText(
+      state === "gameover"
+        ? "SCORE: " + String(Math.floor(score)).padStart(4, "0") + "  •  BEST: " + String(best).padStart(4, "0")
+        : "PRESS PLAY NOW OR SPACE TO START",
+      W / 2,
+      H / 2 + 13
+    );
+    ctx.restore();
+  }
+
+  function draw() {
+    if (!ctx || !W || !H) return;
+    ctx.save();
+    ctx.clearRect(0, 0, W, H);
+
+    if (shakeTime > 0) {
+      const mag = (shakeTime / 0.22) * 5;
+      ctx.translate(rand(-mag, mag), rand(-mag, mag));
+    }
+
+    drawBackground();
+    obstacles.forEach(o => {
+      if (o.type === "bird") drawBird(o);
+      else drawCactus(o);
+    });
+    drawDino();
+    drawEffects();
+    drawHUD();
+    drawOverlay();
+    ctx.restore();
+  }
+
+  function jump() {
+    if (state !== "playing" || !dino || jumpCount >= 2) return;
+    const isSecond = jumpCount === 1;
+    dino.vy = isSecond ? -490 : -565;
+    jumpCount++;
+    playTone(isSecond ? "jump2" : "jump1");
+    addParticles(dino.x + 14, ground() - 3, isSecond ? "#b89bff" : "#8adfff", isSecond ? 9 : 6, 120);
+  }
+
+  function spawnObstacle() {
+    const r = Math.random();
+    if (r > 0.74 && score >= 150) {
+      const alt = Math.random() > 0.5;
+      obstacles.push({
+        type: "bird",
+        x: W + 28,
+        y: ground() - (alt ? rand(62, 86) : rand(34, 48)),
+        w: 30,
+        h: 18,
+        phase: rand(0, Math.PI * 2)
+      });
+    } else {
+      const variant = r > 0.36 ? 1 : 2;
+      const height = Math.round(rand(28, 46));
+      obstacles.push({
+        type: "cactus",
+        variant,
+        x: W + 28,
+        y: ground() - height,
+        w: 30,
+        h: height
+      });
+    }
+  }
+
+  function collides(a, b) {
+    return (
+      a.x + 7 < b.x + b.w - 5 &&
+      a.x + a.w - 6 > b.x + 5 &&
+      a.y + 7 < b.y + b.h - 4 &&
+      a.y + a.h - 5 > b.y + 4
+    );
+  }
+
+  function finishGame() {
+    state = "gameover";
+    shakeTime = 0.22;
+    const finalScore = Math.floor(score);
+    if (finalScore > best) {
+      best = finalScore;
+      try {
+        localStorage.setItem("trifactyse_dino_best", String(best));
+      } catch (_) {}
+    }
+    playTone("hit");
+    if (dino) {
+      addParticles(dino.x + 22, dino.y + 20, "#ff9b82", 18, 170);
+    }
+    if (gameCard) gameCard.classList.remove("is-playing");
+    if (statusEl) {
+      statusEl.textContent = "● GAME OVER";
+      statusEl.style.color = "#ff9b82";
+    }
+    if (playBtn) playBtn.textContent = "↻ PLAY AGAIN";
+    if (hint) hint.textContent = "GAME OVER • Tap PLAY AGAIN or press SPACE to retry";
+    if (scoreEl) scoreEl.textContent = String(finalScore).padStart(4, "0");
+    draw();
+  }
+
+  function update(dt) {
+    elapsed += dt;
+    score += dt * 11;
+    if (milestoneFlash > 0) milestoneFlash = Math.max(0, milestoneFlash - dt);
+    if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+
+    const intScore = Math.floor(score);
+    if (intScore >= nextMilestone) {
+      milestoneFlash = 0.55;
+      playTone("score");
+      if (dino) addPopup(dino.x + 22, dino.y - 8, "+" + nextMilestone + "!", "#7cf5c4");
+      nextMilestone += 100;
+    }
+
+    const g = ground();
+    const speed = 340 + Math.min(score * 1.15, 270);
+
+    // Dino physics
+    dino.y += dino.vy * dt;
+    dino.vy += 1460 * dt;
+    dino.frame += dt * (13 + Math.min(score / 120, 6));
+
+    if (dino.y >= g - dino.h) {
+      if (dino.vy > 180) {
+        addParticles(dino.x + 16, g - 2, "#87bce0", 4, 65);
+      }
+      dino.y = g - dino.h;
+      dino.vy = 0;
+      jumpCount = 0;
+    }
+
+    // Parallax movement
+    groundOffset = (groundOffset + speed * dt) % Math.max(W, 1);
+    midOffset = (midOffset + speed * 0.25 * dt) % Math.max(W * 2, 100);
+    clouds.forEach(c => {
+      c.x -= c.speed * dt;
+      if (c.x < -60) {
+        c.x = W + 36;
+        c.y = rand(18, Math.max(H * 0.42, 40));
+      }
+    });
+
+    // Obstacles
+    spawnTimer -= dt;
+    if (spawnTimer <= 0) {
+      spawnObstacle();
+      const paceFactor = Math.max(0.64, 1 - score / 2600);
+      spawnTimer = rand(1.02, 1.58) * paceFactor;
+    }
+    obstacles.forEach(o => {
+      o.x -= speed * dt;
+    });
+    obstacles = obstacles.filter(o => o.x > -65);
+
+    // Particles & popups
+    particles.forEach(p => {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 360 * dt;
+      p.life -= dt;
+    });
+    particles = particles.filter(p => p.life > 0);
+
+    popups.forEach(t => {
+      t.y -= 28 * dt;
+      t.life -= dt;
+    });
+    popups = popups.filter(t => t.life > 0);
+
+    // Collision check
+    const playerBox = { x: dino.x, y: dino.y, w: dino.w, h: dino.h };
+    for (const o of obstacles) {
+      const obsBox = o.type === "bird"
+        ? { x: o.x - 13, y: o.y - 7, w: 28, h: 15 }
+        : { x: o.x, y: g - o.h, w: o.w, h: o.h };
+      if (collides(playerBox, obsBox)) {
+        finishGame();
+        return;
+      }
+    }
+
+    if (scoreEl) scoreEl.textContent = String(intScore).padStart(4, "0");
+  }
+
+  function loop(time) {
+    if (state !== "playing") return;
+    const dt = Math.min(Math.max((time - lastTime) / 1000, 0), 0.035);
+    lastTime = time;
+    update(dt);
+    draw();
+    if (state === "playing") {
+      raf = requestAnimationFrame(loop);
+    }
+  }
+
+  function startGame() {
+    cancelAnimationFrame(raf);
+    resize();
+    score = 0;
+    elapsed = 0;
+    state = "playing";
+    lastTime = performance.now();
+    resetDino();
+    resetEntities();
+    if (gameCard) gameCard.classList.add("is-playing");
+    if (statusEl) {
+      statusEl.textContent = "● LIVE";
+      statusEl.style.color = "#65e6b3";
+    }
+    if (playBtn) playBtn.textContent = "↻ RESTART";
+    if (hint) hint.textContent = "SPACE / ↑ / JUMP / TAP to jump (double jump enabled)";
+    if (scoreEl) scoreEl.textContent = "0000";
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+
+  syncSoundUI();
+
+  if (soundBtn) {
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      syncSoundUI();
+      try {
+        localStorage.setItem("trifactyse_dino_sfx", soundEnabled ? "1" : "0");
+      } catch (_) {}
+      if (soundEnabled) playTone("jump1");
+    });
+  }
+
+  if (playBtn) {
+    playBtn.addEventListener("click", startGame);
+  }
+
+  if (jumpBtn) {
+    jumpBtn.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      if (state === "playing") {
+        jump();
+      } else {
+        startGame();
+      }
+    });
+    jumpBtn.addEventListener("keydown", e => {
+      if (e.code === "Enter" || e.code === "Space") {
+        e.preventDefault();
+        if (state === "playing") jump();
+        else startGame();
+      }
+    });
+  }
+
+  canvas.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    if (state === "playing") {
+      jump();
+    } else {
+      startGame();
+    }
+  });
+
+  document.addEventListener("keydown", e => {
+    const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
+
+    if (e.code === "Space" || e.code === "ArrowUp") {
+      const inGameArea = gameCard && (gameCard.contains(document.activeElement) || state === "playing");
+      if (state === "playing") {
+        e.preventDefault();
+        jump();
+      } else if (inGameArea) {
+        e.preventDefault();
+        startGame();
+      }
+    }
+  });
+
+  window.addEventListener("resize", resize);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(resize).catch(() => {});
+  }
+  resize();
+})();
+
+// ========================================
+// FILE ACCESS API
+// Requires a configured secure backend
+// ========================================
+
+
+const API = "https://trifactyse-upload-api.hamdanis443.workers.dev";
+
+// UNLOCK FILE
+document.getElementById("unlockForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const msg = document.getElementById("unlockMessage");
+  msg.textContent = "Checking access code...";
+
+  try {
+    const r = await fetch(API + "/unlock", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        code: document.getElementById("secretCode").value
+      })
+    });
+
+    const d = await r.json();
+    if (!r.ok) throw Error(d.error || "Access denied");
+
+    msg.textContent = "";
+    const a = document.createElement("a");
+    a.href = d.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open your file ↗";
+    msg.append(a);
+
+  } catch (err) {
+    msg.textContent = err.message;
+  }
+});
+
+// UPLOAD FILE
+document.getElementById("uploadForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const msg = document.getElementById("uploadMessage");
+  const file = document.getElementById("fileInput").files[0];
+  const code = document.getElementById("newCode").value.trim();
+  const adminKey = document.getElementById("adminKey").value;
+
+  if (!file || !code) return;
+
+  try {
+    msg.textContent = "Getting authentication...";
+
+    const authResponse = await fetch(API + "/auth", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + adminKey
+      },
+      body: JSON.stringify({})
+    });
+
+    const auth = await authResponse.json();
+    if (!authResponse.ok) {
+      throw Error(auth.error || "Authentication failed");
+    }
+
+    msg.textContent = "Uploading to ImageKit...";
+
+    const form = new FormData();
+    form.append("file", file);
+    form.append("fileName", file.name);
+    form.append("publicKey", auth.publicKey);
+    form.append("token", auth.token);
+    form.append("signature", auth.signature);
+    form.append("expire", auth.expire);
+
+    const uploadResponse = await fetch(
+      "https://upload.imagekit.io/api/v1/files/upload",
+      {method: "POST", body: form}
+    );
+
+    const uploaded = await uploadResponse.json();
+
+    if (!uploadResponse.ok) {
+      throw Error(uploaded.message || "ImageKit upload failed");
+    }
+
+    msg.textContent = "Saving file information...";
+
+    const saveResponse = await fetch(API + "/save", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + adminKey
+      },
+      body: JSON.stringify({
+        code: code,
+        fileId: uploaded.fileId,
+        fileName: uploaded.name,
+        fileUrl: uploaded.url
+      })
+    });
+
+    const saved = await saveResponse.json();
+
+    if (!saveResponse.ok) {
+      throw Error(saved.error || "Saving failed");
+    }
+
+    msg.textContent = "Upload successful!";
+    e.target.reset();
+
+  } catch (err) {
+    msg.textContent = "ERROR: " + err.message;
+  }
+});
+</script>
+</body>
+</html>

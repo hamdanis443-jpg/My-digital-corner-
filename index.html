@@ -1,0 +1,3125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050816">
+<meta name="google-site-verification" content="1CnmRTaEtixRZKou7Zg8vErucbtRP9cOo7tJqYXP4j0" />
+<title>TRI-FACTYSE | Digital Universe</title>
+<meta name="description" content="Welcome to TRI-FACTYSE, your digital universe. Explore interactive games, access private files, watch videos and discover a new digital experience.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://trifactyse.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRI-FACTYSE">
+<meta property="og:title" content="TRI-FACTYSE | Digital Universe">
+<meta property="og:description" content="Explore your digital universe, play Dino Runner and access your digital files securely.">
+<meta property="og:url" content="https://trifactyse.pages.dev/">
+<meta property="og:image" content="https://trifactyse.pages.dev/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="prefetch" href="ai.html">
+<link rel="prefetch" href="game.html">
+<link rel="icon" type="image/png" href="/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#040714;
+  --surface:rgba(13,22,46,.88);
+  --surface-2:rgba(19,14,48,.86);
+  --blue:#42baff;
+  --cyan:#6ce5ff;
+  --purple:#9271ff;
+  --violet:#b68cff;
+  --text:#f4f8ff;
+  --muted:#9ab0d0;
+  --border:rgba(116,178,255,.22);
+  --border-hi:rgba(104,205,255,.65);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+a,button,.brand,.logo-icon,.ai-tool,.ai-ico,.more-games,.feature{
+  -webkit-tap-highlight-color:transparent;
+}
+nav a,.nav-btn,.btn,.action,.sound-btn,.play-btn,.jump-btn,.mg-btn,.ai-tool,.ai-cta,.ai-voice-cta,.logo-icon{
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:manipulation;
+}
+
+/* ============ 120FPS GPU COSMIC BACKGROUND ============ */
+body:before{
+  content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(520px 380px at 14% 12%,rgba(20,120,246,.25),transparent 62%),
+    radial-gradient(580px 440px at 86% 32%,rgba(146,113,255,.22),transparent 64%),
+    radial-gradient(520px 400px at 48% 92%,rgba(66,186,255,.15),transparent 66%),
+    #040714;
+  transform:translate3d(0,0,0);
+  animation:tfAurora 18s ease-in-out infinite;
+}
+body:after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;
+  background-image:
+    linear-gradient(rgba(96,178,255,.14) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(146,113,255,.11) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 24%,#000 32%,transparent 82%);
+  mask-image:radial-gradient(ellipse at 50% 24%,#000 32%,transparent 82%);
+}
+@keyframes tfAurora{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(2%,-1.8%,0) scale(1.05)}
+}
+
+/* Top Scroll Progress HUD Line (pure GPU scaleX) */
+#tf-progress{
+  position:fixed;top:0;left:0;right:0;height:2.5px;z-index:60;
+  background:linear-gradient(90deg,#42baff,#9271ff,#6ce5ff);
+  transform-origin:0 50%;
+  transform:scaleX(0);
+  pointer-events:none;
+}
+
+/* ============ STICKY CYBER HEADER ============ */
+header{
+  height:74px;padding:0 5.5%;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(180deg,rgba(5,9,24,.95),rgba(5,9,24,.88));
+  border-bottom:1px solid rgba(110,185,255,.16);
+  contain:layout style;
+}
+header:after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent 4%,#42baff 30%,#9271ff 70%,transparent 96%);
+  opacity:.82;
+}
+.brand{display:flex;align-items:center;gap:12px}
+
+/* PRESERVED T LOGO ANIMATION — UNTOUCHED */
+.logo-icon{
+width:43px;height:43px;border-radius:13px;display:grid;place-items:center;
+background:linear-gradient(135deg,#70eaff,#2364ff,#804aff);
+box-shadow:0 0 25px #35aaff66;font-size:24px;font-weight:900;
+animation:logoMove 2s ease-in-out infinite
+}
+@keyframes logoMove{0%,100%{transform:rotateY(0) rotate(-5deg)}50%{transform:rotateY(180deg) rotate(5deg)}}
+
+.brand-name{font-family:Orbitron,sans-serif;font-size:18px;font-weight:900;letter-spacing:1.6px}
+.brand-name span{
+  background:linear-gradient(90deg,#54caff,#b290ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+nav{display:flex;gap:22px;align-items:center}
+nav a{
+  position:relative;color:#c6d5ec;text-decoration:none;font-size:12px;font-weight:600;
+  padding:6px 2px;letter-spacing:.4px;
+  transition:color .14s ease,transform .14s var(--ease-out);
+}
+nav a:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#42baff,#9271ff);
+  transform:scaleX(0);transform-origin:center;
+  transition:transform .18s var(--ease-out);
+}
+nav a:hover{color:#fff}
+nav a:hover:after{transform:scaleX(1)}
+nav a:active{transform:scale(.93);color:#8be2ff}
+.nav-btn{
+  position:relative;overflow:hidden;
+  padding:10px 18px;border-radius:10px;
+  background:linear-gradient(120deg,#123770,#412286);
+  border:1px solid rgba(102,196,255,.55);
+  color:#fff;text-decoration:none;font-size:11.5px;font-weight:800;letter-spacing:.7px;
+  transition:transform .14s var(--ease-out),border-color .16s ease,opacity .14s ease;
+}
+.nav-btn:hover{transform:translateY(-2px);border-color:#8ee4ff}
+.nav-btn:active{transform:scale(.94)}
+
+/* Shared GPU Light-Sweep Sheen (no background-position repaint!) */
+.btn-sheen{position:relative;overflow:hidden;isolation:isolate}
+.btn-sheen:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.28) 50%,transparent 75%);
+  transform:translate3d(-120%,0,0);
+  transition:transform .48s var(--ease-out);
+}
+.btn-sheen:hover:after{transform:translate3d(120%,0,0)}
+
+/* ============ AI COMMAND DECK ============ */
+.ai-invitation{
+  position:relative;overflow:hidden;
+  margin:14px auto 6px;max-width:1120px;width:calc(100% - 24px);
+  padding:16px 16px 15px;text-align:center;border-radius:22px;
+  border:1px solid rgba(104,174,255,.38);
+  background:linear-gradient(135deg,rgba(11,22,50,.94),rgba(30,15,64,.9) 52%,rgba(9,19,42,.94));
+  box-shadow:0 18px 46px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.12);
+  contain:layout style paint;
+}
+.ai-invitation:before{
+  content:"";position:absolute;top:0;left:0;width:45%;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#42baff,#b08cff,transparent);
+  transform:translate3d(-100%,0,0);
+  animation:tfLaser 4.2s linear infinite;
+}
+@keyframes tfLaser{
+  0%{transform:translate3d(-100%,0,0)}
+  100%{transform:translate3d(260%,0,0)}
+}
+.ai-logos{
+  display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;
+  gap:clamp(10px,2.4vw,20px);margin-bottom:13px;
+}
+.ai-tool{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  min-width:78px;padding:10px 12px 9px;border-radius:15px;
+  color:#e4efff;text-decoration:none;font-size:9.5px;font-weight:800;letter-spacing:.9px;
+  border:1px solid rgba(130,175,255,.18);
+  background:rgba(255,255,255,.04);
+  transition:transform .16s var(--ease-out),border-color .16s ease,color .16s ease;
+}
+.ai-tool:hover{
+  transform:translate3d(0,-4px,0);
+  border-color:var(--border-hi);
+  color:#9ce8ff;
+}
+.ai-tool:active{transform:scale(.93)}
+.ai-ico{
+  --c1:#1478f6;--c2:#40c8ff;
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  border:1px solid rgba(255,255,255,.22);
+  animation:aiFloat 3.2s ease-in-out infinite;
+}
+.ai-tool:nth-child(2) .ai-ico{--c1:#7452d9;--c2:#c07cff;animation-delay:.4s}
+.ai-tool:nth-child(3) .ai-ico{--c1:#0fb5d6;--c2:#6f7bff;animation-delay:.8s}
+.ai-tool:nth-child(4) .ai-ico{--c1:#2a6bff;--c2:#9271ff;animation-delay:1.2s}
+.ai-tool:nth-child(5) .ai-ico{--c1:#6c4de6;--c2:#42baff;animation-delay:1.6s}
+.ai-tool:nth-child(6) .ai-ico{--c1:#9271ff;--c2:#6ce5ff;animation-delay:2s}
+.ai-tool span:last-child{text-align:center;line-height:1.25}
+@keyframes aiFloat{50%{transform:translate3d(0,-3.5px,0)}}
+.ai-ico svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ai-cta-stack{display:flex;flex-direction:column;align-items:center;gap:9px}
+.ai-invitation .ai-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 24px;border-radius:12px;color:#fff;text-decoration:none;
+  font-weight:800;font-size:11.5px;letter-spacing:.8px;
+  background:linear-gradient(105deg,#1478f6,#5e6dff 52%,#8b5cf6);
+  border:1px solid rgba(190,235,255,.32);
+  transition:transform .14s var(--ease-out),opacity .14s ease;
+}
+.ai-invitation .ai-cta:hover{transform:translate3d(0,-2px,0)}
+.ai-invitation .ai-cta:active{transform:scale(.95)}
+.ai-voice-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 24px;border-radius:12px;color:#eef6ff;text-decoration:none;
+  font-family:Orbitron,Inter,sans-serif;font-weight:700;font-size:11px;letter-spacing:1.1px;
+  background:linear-gradient(120deg,#0d2047,#361970 56%,#112c60);
+  border:1px solid rgba(146,125,255,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .14s var(--ease-out),border-color .16s ease;
+}
+.ai-voice-cta:hover{transform:translate3d(0,-2px,0);border-color:#7ce2ff}
+.ai-voice-cta:active{transform:scale(.95)}
+.ai-voice-cta:focus-visible{outline:2px solid #42baff;outline-offset:2px}
+
+/* ============ HERO SECTION ============ */
+.hero{
+  padding:46px 5.5% 48px;max-width:1240px;margin:auto;
+  display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:34px;
+}
+.hero-copy{animation:tfHeroIn .6s var(--ease-out) both}
+@keyframes tfHeroIn{
+  from{opacity:0;transform:translate3d(0,18px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 15px;border-radius:30px;
+  background:linear-gradient(110deg,rgba(18,62,110,.62),rgba(78,36,140,.48));
+  border:1px solid rgba(98,196,255,.52);
+  color:#86dbff;font-size:10px;font-weight:800;letter-spacing:2px;
+}
+.eyebrow-dot{
+  width:7px;height:7px;border-radius:50%;background:#65e6b3;
+  animation:tfDotPulse 1.6s ease-in-out infinite;
+}
+.hero h1{
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(38px,5.4vw,68px);
+  line-height:1.12;letter-spacing:-.5px;margin:20px 0 18px;
+}
+.gradient{
+  background:linear-gradient(95deg,#54caff,#b695ff 55%,#ffffff);
+  color:transparent;-webkit-background-clip:text;background-clip:text;
+}
+.hero p{color:var(--muted);font-size:14.5px;line-height:1.85;max-width:500px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:14px 22px;border-radius:12px;text-decoration:none;
+  font-size:12px;font-weight:800;letter-spacing:.7px;cursor:pointer;border:0;
+  transition:transform .14s var(--ease-out),border-color .16s ease,opacity .14s ease;
+}
+.btn:hover{transform:translate3d(0,-2.5px,0)}
+.btn:active{transform:scale(.95)}
+.primary{
+  background:linear-gradient(105deg,#1478f6,#3dc7ff 55%,#7c62ff);
+  color:#fff;border:1px solid rgba(195,238,255,.32);
+}
+.secondary{
+  border:1px solid rgba(130,175,255,.42);color:#fff;background:rgba(16,32,62,.55);
+}
+.secondary:hover{border-color:#78d2ff}
+
+/* Triple-Ring Quantum Holo Orb (pure GPU transform) */
+.visual{height:200px;position:relative;display:grid;place-items:center;margin-top:16px;contain:layout style}
+.holo{
+  width:104px;height:104px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#d8f9ff,#39adff 34%,#2634b5 72%,#0d122c);
+  box-shadow:0 0 38px rgba(22,138,255,.65),0 0 84px rgba(146,113,255,.32);
+  animation:floatOrb 3.2s ease-in-out infinite;
+}
+.ring{
+  position:absolute;width:166px;height:66px;border:2px solid rgba(101,202,255,.78);
+  border-radius:50%;transform:rotate(-25deg);
+  animation:orbit 4.8s linear infinite;
+}
+.ring.two{
+  width:190px;height:86px;border-color:rgba(166,125,255,.62);
+  transform:rotate(45deg);animation:orbit2 6.8s linear infinite;
+}
+.ring.three{
+  width:142px;height:142px;border:1px dashed rgba(114,206,255,.4);
+  animation:tfSpin 12s linear infinite;
+}
+@keyframes floatOrb{50%{transform:translate3d(0,-14px,0) scale(1.06)}}
+@keyframes orbit{to{transform:rotate(335deg)}}
+@keyframes orbit2{to{transform:rotate(405deg)}}
+
+/* ============ DINO RUNNER ARCADE UNIT ============ */
+.game-col{min-width:0;animation:tfHeroIn .65s .08s var(--ease-out) both}
+.game-card{
+  position:relative;overflow:hidden;
+  padding:18px;border-radius:22px;
+  background:linear-gradient(155deg,#12294b,#081124 62%,#141136);
+  border:1px solid rgba(84,180,255,.44);
+  box-shadow:0 22px 60px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:border-color .2s ease;
+  contain:layout style paint;
+}
+.game-card:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#42baff,#9271ff,transparent);
+}
+.game-card.is-playing{border-color:#68d4ff}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+.game-top strong{font-family:Orbitron,sans-serif;font-size:13px;letter-spacing:1.2px}
+.game-top-right{display:flex;align-items:center;gap:8px}
+.live{font-size:10px;color:#65e6b3;letter-spacing:1px;white-space:nowrap;animation:tfDotPulse 1.8s ease-in-out infinite}
+.sound-btn{
+  padding:5px 10px;border-radius:8px;border:1px solid rgba(90,170,255,.45);
+  background:linear-gradient(135deg,#0d2140,#1c1946);color:#c8ecff;
+  font-size:10px;font-weight:700;cursor:pointer;line-height:1.2;
+  transition:transform .12s var(--ease-out),border-color .16s ease;
+}
+.sound-btn:hover{border-color:#78d4ff}
+.sound-btn:active{transform:scale(.93)}
+.game-screen{
+  position:relative;height:205px;border-radius:14px;overflow:hidden;
+  background:#101c2d;border:1px solid rgba(92,175,255,.38);
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.game-controls{display:flex;gap:9px;margin-top:13px;align-items:center}
+.play-btn,.jump-btn{
+  padding:14px 10px;border-radius:11px;color:#fff;font-weight:900;cursor:pointer;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  transition:transform .11s var(--ease-out),opacity .11s ease;
+}
+.play-btn:active,.jump-btn:active{transform:scale(.94)}
+.play-btn{
+  flex:1;font-size:12px;letter-spacing:.7px;
+  background:linear-gradient(100deg,#1478f6,#40c8ff);
+  border:1px solid rgba(190,238,255,.3);
+}
+.jump-btn{
+  width:110px;font-size:12px;letter-spacing:.7px;
+  background:linear-gradient(100deg,#7452d9,#a078ff);
+  border:1px solid rgba(220,196,255,.3);
+}
+.score{
+  font-family:Orbitron,sans-serif;font-size:10px;color:#8cd9ff;
+  white-space:nowrap;text-align:right;min-width:64px;
+  padding:7px 10px;border-radius:10px;
+  background:rgba(5,14,30,.72);border:1px solid rgba(92,175,255,.3);
+}
+.score span{font-size:13.5px;color:#eaf8ff}
+.game-hint{text-align:center;color:#8ba1c0;font-size:10px;margin-top:11px;min-height:14px}
+
+/* ============ GAMES HUB CARD ============ */
+.more-games{
+  position:relative;margin-top:16px;padding:22px 20px;border-radius:22px;overflow:hidden;
+  border:1px solid rgba(146,113,255,.52);
+  background:linear-gradient(135deg,#0e2854,#2c1460 56%,#091226);
+  box-shadow:0 20px 52px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .2s var(--ease-out),border-color .2s ease;
+  contain:layout style paint;
+}
+.more-games:hover{transform:translate3d(0,-4px,0);border-color:#b292ff}
+.more-games:active{transform:scale(.98)}
+.more-games:before{
+  content:"";position:absolute;width:220px;height:220px;right:-70px;top:-90px;border-radius:50%;
+  background:radial-gradient(circle,rgba(77,202,255,.35),transparent 70%);
+  pointer-events:none;
+  animation:mgGlow 4.2s ease-in-out infinite;
+}
+.more-games:after{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#54caff,#a48aff,transparent);
+}
+@keyframes mgGlow{50%{transform:scale(1.22);opacity:.55}}
+.mg-in{position:relative;display:flex;align-items:center;gap:16px}
+.mg-ico{
+  width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(135deg,#1478f6,#7452d9);
+  border:1px solid rgba(255,255,255,.22);
+}
+.mg-ico svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mg-tag{font-size:10px;letter-spacing:3px;color:#72ceff;font-weight:700}
+.more-games h3{
+  font-family:Orbitron,sans-serif;font-size:clamp(17px,3.4vw,22px);margin:4px 0;
+  background:linear-gradient(90deg,#54caff,#b494ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.more-games p{font-size:12px;line-height:1.7;color:#bac9e2}
+.mg-btn{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:16px;padding:15px 20px;border-radius:12px;color:#fff;text-decoration:none;
+  font-weight:800;font-size:13px;letter-spacing:1.1px;
+  background:linear-gradient(100deg,#1478f6,#7452d9 58%,#a078ff);
+  border:1px solid rgba(205,228,255,.3);
+  transition:transform .14s var(--ease-out);
+}
+.mg-btn:hover{transform:translate3d(0,-2px,0)}
+.mg-btn:active{transform:scale(.96)}
+.mg-btn span{transition:transform .2s var(--ease-out)}
+.mg-btn:hover span{transform:translate3d(5px,0,0)}
+
+/* ============ SECTIONS, GLASS CARDS & FEATURES ============ */
+.section{
+  padding:68px 5.5%;max-width:1160px;margin:auto;
+  content-visibility:auto;contain-intrinsic-size:auto 420px;
+}
+.heading{text-align:center;margin-bottom:32px}
+.heading small{color:#68cbff;letter-spacing:3.2px;font-size:10px;font-weight:800}
+.heading h2{
+  font-family:Orbitron,sans-serif;font-size:clamp(24px,4vw,36px);margin:12px 0;
+  background:linear-gradient(90deg,#fff,#8ad8ff,#bc9eff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.heading p{color:var(--muted);font-size:13.5px}
+.glass{
+  position:relative;overflow:hidden;
+  background:linear-gradient(155deg,rgba(18,33,62,.92),rgba(8,16,34,.95) 68%,rgba(22,14,48,.92));
+  border:1px solid rgba(112,178,255,.28);
+  border-radius:22px;padding:30px;max-width:650px;margin:auto;
+  box-shadow:0 22px 58px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.1);
+  contain:layout style paint;
+}
+.glass:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#42baff,#9271ff,transparent);
+}
+.glass h3{font-size:22px;margin:6px 0 8px}
+.glass p{font-size:13px;color:var(--muted);margin-bottom:15px}
+input{
+  width:100%;padding:15px;margin:8px 0;
+  background:rgba(4,10,22,.88);border:1px solid rgba(86,125,180,.5);
+  border-radius:11px;color:#fff;font-size:14px;outline:none;
+  transition:border-color .16s ease;
+}
+input:focus{border-color:#58ccff}
+.action{
+  width:100%;padding:15px;margin-top:12px;border:1px solid rgba(190,235,255,.28);
+  border-radius:12px;
+  background:linear-gradient(100deg,#1478f6,#42c4ff 55%,#7c62ff);
+  color:#fff;font-weight:800;letter-spacing:.8px;cursor:pointer;
+  transition:transform .14s var(--ease-out);
+}
+.action:hover{transform:translate3d(0,-2px,0)}
+.action:active{transform:scale(.96)}
+.message{font-size:12.5px;color:#82d8ff;margin-top:12px}
+.message a{color:#9ce8ff;font-weight:700}
+
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.feature{
+  position:relative;overflow:hidden;
+  padding:24px 22px;border-radius:18px;
+  border:1px solid rgba(110,165,255,.22);
+  background:linear-gradient(155deg,rgba(18,33,62,.9),rgba(9,16,34,.94));
+  box-shadow:0 14px 34px rgba(0,0,0,.38);
+  transition:transform .18s var(--ease-out),border-color .18s ease;
+  contain:layout style paint;
+}
+.feature:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,#42baff,#9271ff);
+  opacity:0;transition:opacity .18s ease;
+}
+.feature:hover{transform:translate3d(0,-7px,0);border-color:rgba(100,195,255,.65)}
+.feature:hover:before{opacity:1}
+.feature:active{transform:scale(.965)}
+.feature .ico{
+  width:52px;height:52px;display:grid;place-items:center;border-radius:14px;font-size:26px;
+  background:linear-gradient(135deg,rgba(20,120,246,.22),rgba(146,113,255,.22));
+  border:1px solid rgba(110,180,255,.28);
+}
+.feature h3{font-size:14.5px;margin:15px 0 7px}
+.feature p{color:#96aac8;font-size:11.5px;line-height:1.7}
+
+/* ============ 120FPS SCROLL REVEAL ============ */
+.tf-reveal{
+  opacity:0;
+  transform:translate3d(0,22px,0) scale(.985);
+  transition:opacity .48s var(--ease-out),transform .48s var(--ease-out);
+}
+.tf-reveal.in{
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+}
+
+/* ============ FOOTER ============ */
+footer{
+  position:relative;padding:40px 20px calc(36px + env(safe-area-inset-bottom));
+  text-align:center;border-top:1px solid rgba(110,180,255,.18);
+  background:linear-gradient(180deg,#060b1a,#03060f);
+}
+footer:before{
+  content:"";position:absolute;top:-1px;left:0;right:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent 8%,#42baff 38%,#9271ff 62%,transparent 92%);
+}
+footer strong{
+  background:linear-gradient(90deg,#54caff,#b292ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:4px;
+}
+footer p{font-size:11px;color:#8598b6;margin-top:10px}
+
+/* ============ MOBILE RESPONSIVE POLISH ============ */
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:34px;gap:28px}
+  .visual{height:150px}
+  .features{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+  header{padding:0 4%;height:66px}
+  .brand-name{font-size:14px}
+  .logo-icon{width:36px;height:36px}
+  nav{gap:11px}
+  nav a{font-size:10.5px}
+  .nav-btn{display:none}
+  .ai-invitation{margin:10px auto 4px;padding:13px 10px 12px;border-radius:18px;width:calc(100% - 18px)}
+  .ai-logos{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:11px}
+  .ai-tool{min-width:0;padding:8px 4px 7px;font-size:8px;border-radius:12px}
+  .ai-ico{width:33px;height:33px;border-radius:10px}
+  .ai-voice-cta,.ai-invitation .ai-cta{width:100%;max-width:290px;padding:11px 14px;font-size:10.5px}
+  .hero{padding:26px 5% 22px}
+  .game-card{padding:14px;border-radius:18px}
+  .game-screen{height:185px}
+  .more-games{padding:18px 16px;border-radius:18px}
+  .mg-ico{width:46px;height:46px}
+  .mg-ico svg{width:24px;height:24px}
+  .section{padding:50px 5%}
+  .glass{padding:22px;border-radius:18px}
+  .features{gap:10px}
+  .feature{padding:18px 15px;border-radius:15px}
+  .jump-btn{width:88px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:before,.ai-invitation:before,.ai-ico,.holo,.ring,.eyebrow-dot,.live,.more-games:before{animation:none!important}
+  .tf-reveal{opacity:1!important;transform:none!important;transition:none!important}
+  #tf-progress{display:none!important}
+}
+
+/* ============ CRAZY 120FPS LAYER UPGRADE ============ */
+#tf-stars{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  contain:strict;
+}
+.tf-star{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#6ce5ff 55%,transparent 100%);
+  opacity:.55;
+  animation:tfStarDrift var(--d,14s) linear infinite;
+}
+.tf-star.p{
+  background:radial-gradient(circle,#fff 0%,#b68cff 55%,transparent 100%);
+}
+@keyframes tfStarDrift{
+  0%{transform:translate3d(0,18px,0) scale(.75);opacity:0}
+  15%{opacity:.7}
+  85%{opacity:.65}
+  100%{transform:translate3d(0,-140px,0) scale(1.1);opacity:0}
+}
+
+/* Quantum orb satellite dot + inner beacon */
+.holo-core-ring{
+  position:absolute;width:196px;height:196px;border-radius:50%;
+  border:1px solid rgba(108,229,255,.18);
+  pointer-events:none;
+  animation:tfBeacon 3.4s ease-out infinite;
+}
+.holo-sat-track{
+  position:absolute;width:176px;height:176px;border-radius:50%;
+  pointer-events:none;
+  animation:tfSpin 5.5s linear infinite;
+}
+.holo-sat{
+  position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;
+  border-radius:50%;
+  background:#8ee8ff;
+  box-shadow:0 0 14px #42baff,0 0 24px #9271ff;
+}
+.holo-sat-track.two{
+  width:136px;height:136px;
+  animation-direction:reverse;animation-duration:4s;
+}
+.holo-sat-track.two .holo-sat{
+  background:#d2b5ff;width:8px;height:8px;margin-left:-4px;top:-4px;
+}
+@keyframes tfBeacon{
+  0%{transform:scale(.62);opacity:.7}
+  100%{transform:scale(1.28);opacity:0}
+}
+
+/* Sci-Fi HUD Corner Brackets on Game Card & Games Hub */
+.hud-corners{
+  position:absolute;inset:8px;pointer-events:none;z-index:2;
+}
+.hud-corners i{
+  position:absolute;width:14px;height:14px;border:2px solid rgba(108,229,255,.55);
+}
+.hud-corners i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-radius:5px 0 0 0}
+.hud-corners i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-radius:0 5px 0 0;border-color:rgba(182,140,255,.6)}
+.hud-corners i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 5px;border-color:rgba(182,140,255,.6)}
+.hud-corners i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 5px 0}
+
+/* Fun energetic pulse on PLAY NOW button when game is idle */
+.game-card:not(.is-playing) .play-btn{
+  animation:tfPlayNudge 2.4s ease-in-out infinite;
+}
+@keyframes tfPlayNudge{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.03)}
+}
+
+/* Smooth staggered entrance for Feature cards */
+.features .feature{
+  opacity:0;transform:translate3d(0,18px,0) scale(.97);
+  transition:opacity .44s var(--ease-out),transform .44s var(--ease-out),border-color .18s ease;
+}
+.tf-reveal.in .features .feature{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.tf-reveal.in .features .feature:nth-child(1){transition-delay:.02s}
+.tf-reveal.in .features .feature:nth-child(2){transition-delay:.09s}
+.tf-reveal.in .features .feature:nth-child(3){transition-delay:.16s}
+.tf-reveal.in .features .feature:nth-child(4){transition-delay:.23s}
+.tf-reveal.in .features .feature:hover{transform:translate3d(0,-7px,0);transition-delay:0s}
+
+/* Extra-sleek AI Voice pulsing mic glow */
+@keyframes tfVoiceBob{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-2px,0)}
+}
+.ai-voice-cta{animation:tfVoiceBob 3.2s ease-in-out infinite}
+.ai-voice-cta:hover,.ai-voice-cta:active{animation-play-state:paused}
+
+@media(prefers-reduced-motion:reduce){
+  #tf-stars,.holo-core-ring,.holo-sat-track,.game-card:not(.is-playing) .play-btn,.ai-voice-cta{animation:none!important}
+  #tf-stars{display:none!important}
+  .features .feature{opacity:1!important;transform:none!important}
+}
+
+/* ============ HEAVY CRAZY 120FPS SCI-FI FX ============ */
+
+/* 3D Infinite Cyber Horizon Grid Floor */
+#tf-grid-wrap{
+  position:fixed;left:0;right:0;bottom:0;height:38vh;z-index:-1;
+  overflow:hidden;pointer-events:none;perspective:420px;
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.55),transparent 92%);
+  mask-image:linear-gradient(to top,rgba(0,0,0,.55),transparent 92%);
+}
+#tf-grid-plane{
+  position:absolute;left:-25%;right:-25%;bottom:-40%;height:220%;
+  background-image:
+    linear-gradient(rgba(66,186,255,.22) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(146,113,255,.22) 1px,transparent 1px);
+  background-size:48px 48px;
+  transform-origin:50% 100%;
+  animation:tfGridRun 3.2s linear infinite;
+}
+@keyframes tfGridRun{
+  from{transform:rotateX(72deg) translate3d(0,0,0)}
+  to{transform:rotateX(72deg) translate3d(0,48px,0)}
+}
+
+/* Shooting Cyber Meteors / Energy Streaks */
+#tf-meteors{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;
+}
+.tf-meteor{
+  position:absolute;top:-40px;width:140px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#6ce5ff,#ffffff);
+  opacity:0;
+  animation:tfMeteor var(--md,7s) linear infinite var(--delay,0s);
+}
+.tf-meteor.p{
+  background:linear-gradient(90deg,transparent,#b68cff,#ffffff);
+}
+@keyframes tfMeteor{
+  0%{transform:translate3d(-160px,-40px,0) rotate(28deg);opacity:0}
+  6%{opacity:.85}
+  26%{transform:translate3d(115vw,64vh,0) rotate(28deg);opacity:0}
+  100%{transform:translate3d(115vw,64vh,0) rotate(28deg);opacity:0}
+}
+
+/* Sweeping Sci-Fi Scanline on Dino Screen (pointer-events:none!) */
+.game-screen:after{
+  content:"";position:absolute;left:0;right:0;top:0;height:26%;
+  pointer-events:none;z-index:2;
+  background:linear-gradient(to bottom,transparent,rgba(84,202,255,.14),transparent);
+  animation:tfScan 3.6s linear infinite;
+}
+@keyframes tfScan{
+  0%{transform:translate3d(0,-100%,0)}
+  100%{transform:translate3d(0,480%,0)}
+}
+
+/* Hero Plasma Halo behind Quantum Orb */
+.holo-plasma{
+  position:absolute;width:196px;height:196px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,rgba(66,186,255,.42),rgba(146,113,255,.04) 24%,rgba(182,140,255,.46) 50%,rgba(66,186,255,.04) 74%,rgba(66,186,255,.42));
+  -webkit-mask-image:radial-gradient(circle,transparent 48%,#000 58%,transparent 73%);
+  mask-image:radial-gradient(circle,transparent 48%,#000 58%,transparent 73%);
+  animation:tfSpin 8s linear infinite;
+}
+
+/* Extra-sleek sweeping sheen inside AI Command Deck & Games Hub */
+.ai-invitation:after,.more-games .mg-sweep{
+  content:"";position:absolute;top:-50%;left:-60%;width:45%;height:200%;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(120,210,255,.07),rgba(180,140,255,.09),transparent);
+  transform:rotate(24deg) translate3d(-120%,0,0);
+  animation:tfDeckSweep 7.5s ease-in-out infinite;
+}
+@keyframes tfDeckSweep{
+  0%,58%{transform:rotate(24deg) translate3d(-120%,0,0)}
+  100%{transform:rotate(24deg) translate3d(420%,0,0)}
+}
+
+/* Hero Headline Breathing Glow */
+.hero h1 .gradient{
+  display:inline-block;
+  animation:tfWordFloat 4.2s ease-in-out infinite;
+}
+@keyframes tfWordFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-4px,0)}
+}
+
+@media(max-width:550px){
+  #tf-grid-wrap{height:28vh}
+  #tf-grid-plane{background-size:40px 40px}
+}
+@media(prefers-reduced-motion:reduce){
+  #tf-grid-plane,.tf-meteor,.game-screen:after,.holo-plasma,.ai-invitation:after,.more-games .mg-sweep,.tf-p-warp,.hero h1 .gradient{animation:none!important}
+  #tf-grid-wrap,#tf-meteors{display:none!important}
+}
+
+/* ============ FINAL POLISH: DINO PROPORTIONS & BUDGET-PHONE 120FPS ============ */
+.game-col{width:100%;max-width:560px;margin:0 auto}
+.game-card{padding:16px 16px 15px}
+.game-card .hud-corners{inset:6px}
+.game-screen{height:clamp(190px,24vw,224px)}
+.game-controls{display:flex;align-items:stretch;gap:8px;margin-top:12px}
+.play-btn,.jump-btn{
+  display:flex;align-items:center;justify-content:center;
+  min-height:46px;padding:12px 10px;white-space:nowrap;
+}
+.play-btn{flex:1 1 auto;min-width:118px}
+.jump-btn{flex:0 0 106px;width:106px}
+.score{
+  flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;
+  min-width:68px;padding:6px 10px;line-height:1.15;
+}
+
+/* Zero-lag GPU breathing energy rails under Header & above Footer */
+header:after{
+  transform-origin:center;
+  animation:tfRailPulse 4.5s ease-in-out infinite;
+}
+footer:before{
+  transform-origin:center;
+  animation:tfRailPulse 4.5s ease-in-out infinite reverse;
+}
+@keyframes tfRailPulse{
+  0%,100%{transform:scaleX(.72);opacity:.55}
+  50%{transform:scaleX(1);opacity:1}
+}
+
+/* Extra counter-rotating thin sci-fi arc inside Hero visual (zero blur, pure border+transform) */
+.holo-arc{
+  position:absolute;width:214px;height:214px;border-radius:50%;pointer-events:none;
+  border:1.5px solid transparent;
+  border-top-color:rgba(108,229,255,.55);
+  border-bottom-color:rgba(182,140,255,.55);
+  animation:tfSpin 7s linear infinite reverse;
+}
+
+/* Tighten grid wrap containment for weak GPUs */
+#tf-grid-wrap{contain:layout style paint}
+#tf-grid-plane{left:-18%;right:-18%;height:195%}
+
+/* Smooth responsive Hero Orb scaling */
+@media(max-width:860px){
+  .visual{height:175px;transform:scale(.92)}
+}
+@media(max-width:550px){
+  .game-card{padding:14px 12px 13px}
+  .game-screen{height:clamp(168px,46vw,192px)}
+  .play-btn,.jump-btn{min-height:44px;font-size:11px}
+  .play-btn{min-width:0}
+  .jump-btn{flex:0 0 90px;width:90px}
+  .score{min-width:58px;padding:5px 8px;font-size:9px}
+  .score span{font-size:12.5px}
+  .visual{height:152px;transform:scale(.82)}
+}
+@media(prefers-reduced-motion:reduce){
+  header:after,footer:before,.holo-arc{animation:none!important}
+}
+
+/* ============ SMOOTH ZERO-SPINNER PAGE FADE + EXTRA MOTION BOOST ============ */
+body{transition:opacity .15s ease,transform .15s ease}
+body.tf-leaving{opacity:0;transform:scale(1.01)}
+
+/* Faster, livelier 120fps cyber motion */
+#tf-grid-plane{animation-duration:2.2s}
+.ai-invitation:before{animation-duration:3.2s}
+.holo{animation-duration:2.6s}
+.ring{animation-duration:3.8s}
+.ring.two{animation-duration:5.2s}
+.holo-arc{animation-duration:5.2s}
+.holo-plasma{animation-duration:6s}
+.holo-sat-track{animation-duration:4.2s}
+.holo-sat-track.two{animation-duration:3.1s}
+.eyebrow-dot,.live{animation-duration:1.3s}
+
+/* Subtle breathing scale on primary CTA buttons (pure transform) */
+@keyframes tfCtaBreathe{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.025)}
+}
+.ai-invitation .ai-cta{animation:tfCtaBreathe 2.8s ease-in-out infinite}
+.mg-btn{animation:tfCtaBreathe 3.2s ease-in-out infinite}
+.ai-invitation .ai-cta:hover,.ai-invitation .ai-cta:active,.mg-btn:hover,.mg-btn:active{animation-play-state:paused}
+
+@media(prefers-reduced-motion:reduce){
+  body{transition:none}
+  .ai-invitation .ai-cta,.mg-btn{animation:none!important}
+}
+
+
+/* ============ HEAVY 3D HOLOGRAPHIC QUANTUM CUBE REACTOR (120FPS, ZERO BLUR) ============ */
+.visual{
+  height:248px;position:relative;display:grid;place-items:center;
+  margin-top:14px;contain:layout style;
+}
+.tf-reactor{
+  position:relative;width:300px;height:230px;
+  display:flex;align-items:center;justify-content:center;gap:26px;
+}
+
+/* Center 3D Perspective Stage */
+.rx-stage{
+  position:relative;width:128px;height:128px;
+  display:grid;place-items:center;
+  perspective:680px;
+  transform:translate3d(0,-14px,0);
+  animation:rxFloat 3.4s ease-in-out infinite;
+}
+@keyframes rxFloat{
+  0%,100%{transform:translate3d(0,-10px,0)}
+  50%{transform:translate3d(0,-24px,0)}
+}
+
+/* Outer & Inner 3D Cubes */
+.rx-cube{
+  position:absolute;transform-style:preserve-3d;
+}
+.rx-outer{
+  width:96px;height:96px;
+  animation:rxSpinOuter 7.5s linear infinite;
+}
+.rx-inner{
+  width:52px;height:52px;
+  animation:rxSpinInner 4.2s linear infinite;
+}
+@keyframes rxSpinOuter{
+  0%{transform:rotateX(-22deg) rotateY(0deg) rotateZ(0deg)}
+  100%{transform:rotateX(338deg) rotateY(360deg) rotateZ(0deg)}
+}
+@keyframes rxSpinInner{
+  0%{transform:rotateX(30deg) rotateY(360deg) rotateZ(45deg)}
+  100%{transform:rotateX(-330deg) rotateY(0deg) rotateZ(45deg)}
+}
+
+.rx-face{
+  position:absolute;inset:0;
+  backface-visibility:visible;
+}
+.rx-outer .rx-face{
+  border:2px solid rgba(92,216,255,.85);
+  background:linear-gradient(135deg,rgba(20,120,246,.2),rgba(146,113,255,.22));
+  box-shadow:inset 0 0 18px rgba(84,202,255,.32);
+  border-radius:6px;
+}
+.rx-outer .f-front {transform:translateZ(48px)}
+.rx-outer .f-back  {transform:rotateY(180deg) translateZ(48px);border-color:rgba(182,140,255,.85)}
+.rx-outer .f-right {transform:rotateY(90deg) translateZ(48px)}
+.rx-outer .f-left  {transform:rotateY(-90deg) translateZ(48px);border-color:rgba(182,140,255,.85)}
+.rx-outer .f-top   {transform:rotateX(90deg) translateZ(48px);background:rgba(108,229,255,.24)}
+.rx-outer .f-bottom{transform:rotateX(-90deg) translateZ(48px);background:rgba(146,113,255,.28)}
+
+.rx-inner .rx-face{
+  border:1.5px solid rgba(255,255,255,.85);
+  background:linear-gradient(135deg,rgba(108,229,255,.55),rgba(182,140,255,.55));
+  box-shadow:0 0 14px rgba(108,229,255,.45);
+  border-radius:4px;
+}
+.rx-inner .f-front {transform:translateZ(26px)}
+.rx-inner .f-back  {transform:rotateY(180deg) translateZ(26px)}
+.rx-inner .f-right {transform:rotateY(90deg) translateZ(26px)}
+.rx-inner .f-left  {transform:rotateY(-90deg) translateZ(26px)}
+.rx-inner .f-top   {transform:rotateX(90deg) translateZ(26px)}
+.rx-inner .f-bottom{transform:rotateX(-90deg) translateZ(26px)}
+
+/* Bright central plasma spark */
+.rx-spark{
+  position:absolute;width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle,#ffffff 0%,#6ce5ff 42%,rgba(146,113,255,0) 76%);
+  animation:rxSpark 1.4s ease-in-out infinite alternate;
+}
+@keyframes rxSpark{
+  from{transform:scale(.78);opacity:.65}
+  to{transform:scale(1.42);opacity:1}
+}
+
+/* Live Side Energy Equalizer / Waveform Bars (pure GPU scaleY) */
+.rx-eq{
+  display:flex;align-items:center;gap:5px;height:86px;
+  transform:translate3d(0,-14px,0);
+}
+.rx-eq i{
+  display:block;width:5px;height:100%;border-radius:4px;
+  background:linear-gradient(to top,#1478f6,#6ce5ff 48%,#b68cff);
+  transform-origin:center;
+  animation:rxBar var(--d,.8s) ease-in-out infinite alternate var(--dl,0s);
+}
+.rx-eq.right i{
+  background:linear-gradient(to top,#7452d9,#b68cff 52%,#6ce5ff);
+}
+@keyframes rxBar{
+  0%{transform:scaleY(.16)}
+  100%{transform:scaleY(var(--h,1))}
+}
+
+/* Holographic Diamond Projection Pedestal */
+.rx-base{
+  position:absolute;bottom:26px;left:50%;width:168px;height:52px;
+  margin-left:-84px;display:grid;place-items:center;pointer-events:none;
+  perspective:360px;
+}
+.rx-plate{
+  position:absolute;width:118px;height:118px;border-radius:14px;
+  border:2px solid rgba(92,216,255,.72);
+  background:radial-gradient(circle,rgba(66,186,255,.26),rgba(146,113,255,.08) 65%,transparent 75%);
+  transform:rotateX(72deg) rotateZ(45deg);
+  animation:rxPlate 2.4s ease-in-out infinite;
+}
+.rx-plate.p2{
+  width:84px;height:84px;border-color:rgba(182,140,255,.85);
+  animation-delay:-1.2s;
+}
+@keyframes rxPlate{
+  0%,100%{transform:rotateX(72deg) rotateZ(45deg) scale(.92);opacity:.55}
+  50%{transform:rotateX(72deg) rotateZ(45deg) scale(1.1);opacity:1}
+}
+
+.rx-hud-tag{
+  position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+  font-family:Orbitron,sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:2.4px;color:#8ad8ff;white-space:nowrap;
+  padding:4px 12px;border-radius:20px;
+  border:1px solid rgba(92,200,255,.35);
+  background:rgba(7,16,38,.78);
+  animation:rxTag 2s ease-in-out infinite alternate;
+}
+@keyframes rxTag{
+  from{opacity:.68}
+  to{opacity:1;border-color:rgba(140,225,255,.7)}
+}
+
+/* Smooth GPU hints */
+header,.ai-invitation,.game-card,.more-games,.glass,.feature{transform:translateZ(0)}
+
+@media(max-width:860px){
+  .visual{height:224px}
+  .tf-reactor{transform:scale(.92)}
+}
+@media(max-width:550px){
+  .visual{height:198px;margin-top:8px}
+  .tf-reactor{transform:scale(.82)}
+}
+@media(prefers-reduced-motion:reduce){
+  .rx-stage,.rx-cube,.rx-spark,.rx-eq i,.rx-plate,.rx-hud-tag{animation:none!important}
+}
+
+
+/* ============ TRI-FACTYSE INDEX v5.0 — POWER TOOLS & CRAZY 120FPS POLISH ============ */
+.hdr-act{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.hdr-pill{
+  height:36px;padding:0 11px;border-radius:999px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+  font:700 11px Orbitron,Inter,sans-serif;letter-spacing:.5px;color:#dbeafe;
+  border:1px solid rgba(110,185,255,.35);background:rgba(10,22,50,.88);
+  transition:transform .14s var(--ease-out),border-color .16s ease,background .16s ease;
+}
+.hdr-pill:hover{border-color:#7dd3fc;background:rgba(24,52,102,.94);transform:translateY(-1px)}
+.hdr-pill:active{transform:scale(.94)}
+.fx-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
+.hdr-pill[aria-pressed="false"] .fx-dot{background:#64748b;box-shadow:none}
+.hdr-pill[aria-pressed="false"]{opacity:.7}
+body.fx-minimal #tf-grid-wrap,body.fx-minimal #tf-meteors,body.fx-minimal #tf-stars{display:none!important}
+body.fx-minimal .rx-cube,body.fx-minimal .rx-halo,body.fx-minimal .ai-invitation:before{animation:none!important}
+
+/* Extra Reactor Reticle Halo */
+.rx-halo{
+  position:absolute;width:210px;height:210px;border-radius:50%;pointer-events:none;
+  border:1.5px dashed rgba(108,229,255,.32);
+  animation:rxHaloSpin 14s linear infinite reverse;
+}
+@keyframes rxHaloSpin{to{transform:rotate(360deg)}}
+
+/* Dino Live Telemetry Strip */
+.dino-stats{
+  display:flex;justify-content:center;gap:10px;margin-top:9px;
+  font:700 10px Orbitron,sans-serif;letter-spacing:1px;color:#8ad8ff;
+}
+.dino-stats span{
+  padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(92,175,255,.28);background:rgba(5,14,30,.72);
+}
+
+/* Input Row + Mini Action Buttons */
+.in-row{display:flex;align-items:center;gap:8px;margin:8px 0}
+.in-row input{margin:0;flex:1;min-width:0}
+.in-mini{
+  flex:0 0 auto;height:48px;padding:0 15px;border-radius:11px;cursor:pointer;
+  border:1px solid rgba(110,185,255,.4);background:rgba(16,38,78,.78);
+  color:#e0f2fe;font-size:12px;font-weight:700;white-space:nowrap;
+  transition:transform .14s var(--ease-out),border-color .16s ease,background .16s ease;
+}
+.in-mini:hover{border-color:#7dd3fc;background:rgba(2,132,199,.38);color:#fff}
+.in-mini:active{transform:scale(.94)}
+
+/* ============ POWER TOOLS DECK ============ */
+.pt-deck{max-width:740px;padding:24px}
+.pt-tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:18px;
+  padding:5px;border-radius:14px;border:1px solid rgba(110,178,255,.22);
+  background:rgba(4,10,24,.88);
+}
+.pt-tab{
+  padding:10px 6px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:#94a3b8;font-size:11.5px;font-weight:700;cursor:pointer;
+  white-space:nowrap;
+  transition:transform .14s var(--ease-out),background .16s ease,color .16s ease,border-color .16s ease;
+}
+.pt-tab:hover{color:#fff;background:rgba(255,255,255,.05)}
+.pt-tab.on{
+  color:#fff;border-color:rgba(125,211,252,.45);
+  background:linear-gradient(115deg,#0284c7,#6366f1 55%,#9333ea);
+  box-shadow:0 4px 16px rgba(79,70,229,.35);
+}
+.pt-panel{display:none}
+.pt-panel.on{display:block;animation:tfPtIn .26s var(--ease-out) both}
+@keyframes tfPtIn{
+  from{opacity:0;transform:translate3d(0,10px,0) scale(.985)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+.pt-out-row{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.pt-out-row input{
+  margin:0;flex:1;min-width:0;font-family:Orbitron,monospace;font-size:13.5px;
+  letter-spacing:.8px;color:#7dd3fc;text-align:center;
+}
+.pt-meter{height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}
+.pt-meter span{display:block;height:100%;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,#34d399,#38bdf8,#a855f7);transition:transform .28s var(--ease-out)}
+.pt-row{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:12.5px;color:#cbd5e1}
+.pt-row input[type="range"]{flex:1;accent-color:#38bdf8;margin:0;padding:0;background:transparent;border:0}
+.pt-checks{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:14px;font-size:12px;color:#dbeafe}
+.pt-checks label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.pt-checks input{width:16px;height:16px;accent-color:#38bdf8;margin:0}
+.pt-str{margin-left:auto;font:800 9.5px Orbitron,sans-serif;letter-spacing:1px;color:#34d399}
+.pt-panel textarea{
+  width:100%;resize:vertical;padding:14px;border-radius:12px;
+  border:1px solid rgba(86,125,180,.5);background:rgba(4,10,22,.9);
+  color:#f4f8ff;font:14px/1.6 Inter,sans-serif;outline:none;
+}
+.pt-panel textarea:focus{border-color:#58ccff}
+.pt-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;
+}
+.pt-stats div{
+  padding:10px 6px;border-radius:12px;text-align:center;
+  border:1px solid rgba(110,178,255,.22);background:rgba(7,16,38,.78);
+}
+.pt-stats b{display:block;font:800 18px Orbitron,sans-serif;color:#7dd3fc}
+.pt-stats span{font-size:10px;color:#94a3b8;letter-spacing:.4px}
+.pt-mini-acts{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px}
+.pt-chip{
+  border:1px solid rgba(110,178,255,.3);background:rgba(12,26,56,.78);
+  color:#dbeafe;border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:700;cursor:pointer;
+  transition:transform .14s var(--ease-out),border-color .15s ease,background .15s ease;
+}
+.pt-chip:hover{border-color:#7dd3fc;color:#fff;transform:translateY(-1px)}
+.pt-chip:active{transform:scale(.94)}
+.pri-chip{
+  background:linear-gradient(115deg,#0284c7,#6366f1);border-color:rgba(190,235,255,.35);color:#fff;
+}
+.pt-saved{font-size:11px;color:#6ee7b7;margin-right:auto;font-weight:600}
+.pt-desc{font-size:12.5px;color:#9ab0d0;margin-bottom:12px;text-align:center}
+
+/* ============ COLLAPSIBLE ADMIN DRAWER ============ */
+.tf-drawer{padding:0!important;overflow:hidden}
+.tf-drawer summary{
+  list-style:none;cursor:pointer;padding:22px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:18px;font-weight:700;color:#fff;user-select:none;
+}
+.tf-drawer summary::-webkit-details-marker{display:none}
+.tf-drawer summary small{display:block;font-size:11.5px;font-weight:500;color:#94a3b8;margin-top:3px}
+.drw-arr{font-size:20px;color:#7dd3fc;transition:transform .22s var(--ease-out)}
+.tf-drawer[open] .drw-arr{transform:rotate(180deg)}
+.drw-inner{padding:0 26px 26px;border-top:1px solid rgba(112,178,255,.16);animation:tfPtIn .26s var(--ease-out) both}
+.drw-inner p{margin-top:14px}
+
+/* ============ COMMAND PALETTE, TOAST & BACK-TO-TOP ============ */
+.cmd-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:start center;padding:min(12vh,92px) 14px 14px}
+.cmd-modal[hidden]{display:none!important}
+.cmd-backdrop{position:absolute;inset:0;background:rgba(2,5,14,.84)}
+.cmd-box{
+  position:relative;z-index:2;width:min(560px,100%);border-radius:20px;overflow:hidden;
+  border:1px solid rgba(125,211,252,.42);
+  background:linear-gradient(160deg,rgba(10,20,46,.98),rgba(6,10,26,.99));
+  box-shadow:0 32px 80px rgba(0,0,0,.78);
+  animation:tfPtIn .22s var(--ease-out) both;
+}
+.cmd-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(120,178,255,.2)}
+.cmd-ico{font-size:18px;color:#38bdf8;font-weight:800}
+.cmd-head input{flex:1;margin:0;border:0;background:transparent;padding:6px 0;font-size:14px;color:#f8fafc}
+.cmd-esc{border:1px solid rgba(125,211,252,.28);background:rgba(255,255,255,.06);color:#94a3b8;border-radius:7px;padding:4px 8px;font:700 10px Orbitron,sans-serif;cursor:pointer}
+.cmd-list{max-height:min(340px,52vh);overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:4px}
+.cmd-item{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:12px;border:1px solid transparent;
+  background:transparent;color:#e2e8f0;font-size:13px;font-weight:600;text-align:left;cursor:pointer;
+}
+.cmd-item:hover,.cmd-item.on{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.34);color:#fff}
+.cmd-item small{font:700 9px Orbitron,sans-serif;letter-spacing:.7px;color:#7dd3fc;padding:3px 7px;border-radius:6px;background:rgba(56,189,248,.12)}
+.cmd-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:9px 14px;border-top:1px solid rgba(120,178,255,.16);font-size:10.5px;color:#7e93b4;background:rgba(3,7,18,.75)}
+
+#tf-top{
+  position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(224,242,254,.45);
+  display:grid;place-items:center;font-size:18px;font-weight:800;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,#0284c7,#6366f1 60%,#9333ea);
+  box-shadow:0 8px 24px rgba(79,70,229,.45);
+  opacity:0;pointer-events:none;transform:translate3d(0,16px,0) scale(.88);
+  transition:opacity .2s ease,transform .22s var(--ease-out);
+}
+#tf-top.show{opacity:1;pointer-events:auto;transform:translate3d(0,0,0) scale(1)}
+#tf-toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:130;
+  padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:700;color:#f0f9ff;
+  background:linear-gradient(125deg,rgba(8,22,52,.97),rgba(38,18,74,.97));
+  border:1px solid rgba(125,211,252,.52);
+  box-shadow:0 12px 32px rgba(0,0,0,.55);
+  opacity:0;pointer-events:none;transform:translate3d(-50%,16px,0) scale(.94);
+  transition:opacity .2s ease,transform .22s var(--ease-out);
+  white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;
+}
+#tf-toast.show{opacity:1;transform:translate3d(-50%,0,0) scale(1)}
+
+/* Desktop subtle 3D tilt on cards */
+@media(hover:hover) and (pointer:fine){
+  .feature,.game-card,.more-games,.glass{transform-style:preserve-3d}
+}
+
+@media(max-width:600px){
+  .hdr-ptxt{display:none}
+  .hdr-pill{height:32px;padding:0 9px;font-size:10px}
+  .pt-deck{padding:16px 12px}
+  .pt-tabs{grid-template-columns:repeat(2,1fr)}
+  .pt-stats{grid-template-columns:repeat(2,1fr)}
+  .tf-drawer summary{padding:18px 18px;font-size:16px}
+  .drw-inner{padding:0 18px 20px}
+}
+@media(max-width:390px){
+  .hdr-cmd{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .rx-halo,.pt-panel.on,.drw-inner,.cmd-box{animation:none!important}
+}
+
+
+
+/* ============ v5.5 ULTRA CRAZY ENHANCEMENTS ============ */
+#tf-fx-net{
+  position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+}
+body.fx-minimal #tf-fx-net{display:none!important}
+
+/* Seamless GPU Cyber Telemetry Ticker */
+.tf-ticker{
+  max-width:1120px;width:calc(100% - 24px);margin:4px auto 0;overflow:hidden;
+  border-radius:999px;padding:7px 0;
+  border:1px solid rgba(92,185,255,.24);
+  background:linear-gradient(90deg,rgba(6,13,30,.92),rgba(24,14,52,.92),rgba(6,13,30,.92));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.tf-ticker-track{
+  display:flex;align-items:center;gap:22px;width:max-content;
+  font:700 10px Orbitron,sans-serif;letter-spacing:1.5px;color:#93c5fd;
+  animation:tfTickerScroll 28s linear infinite;
+}
+.tf-ticker:hover .tf-ticker-track{animation-play-state:paused}
+.tf-ticker-track i{font-style:normal;color:#a855f7;font-size:8px}
+@keyframes tfTickerScroll{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+
+/* Active Scroll Nav Highlight */
+nav a.active{color:#fff}
+nav a.active:after{transform:scaleX(1)}
+
+/* 6-Tab Power Tools Deck layout */
+.pt-tabs{grid-template-columns:repeat(6,1fr)!important}
+@media(max-width:740px){.pt-tabs{grid-template-columns:repeat(3,1fr)!important}}
+@media(max-width:440px){.pt-tabs{grid-template-columns:repeat(2,1fr)!important}}
+
+/* Focus Timer Ring */
+.tm-wrap{text-align:center;padding:8px 0 4px}
+.tm-ring{
+  width:154px;height:154px;border-radius:50%;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:3px solid rgba(56,189,248,.45);
+  background:radial-gradient(circle,rgba(14,34,72,.82),rgba(6,12,28,.96));
+  box-shadow:0 0 28px rgba(56,189,248,.22),inset 0 0 18px rgba(146,113,255,.18);
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.tm-ring.running{
+  border-color:#34d399;
+  box-shadow:0 0 34px rgba(52,211,153,.35),inset 0 0 20px rgba(56,189,248,.24);
+  animation:tfTmPulse 1.8s ease-in-out infinite;
+}
+@keyframes tfTmPulse{50%{transform:scale(1.03)}}
+.tm-ring b{font:900 32px Orbitron,sans-serif;color:#f0f9ff;letter-spacing:1.5px}
+.tm-ring small{font:700 8.5px Orbitron,sans-serif;letter-spacing:1.6px;color:#7dd3fc;margin-top:4px}
+.tm-pre.on{
+  background:linear-gradient(115deg,#0284c7,#6366f1);color:#fff;border-color:rgba(190,235,255,.4);
+}
+
+/* QR Stage */
+.qr-stage{
+  text-align:center;padding:16px;border-radius:14px;margin-top:10px;
+  border:1px solid rgba(110,185,255,.28);background:rgba(4,10,24,.88);
+}
+.qr-stage img{
+  border-radius:12px;background:#fff;padding:10px;display:inline-block;
+  box-shadow:0 12px 32px rgba(0,0,0,.45);
+}
+
+@media(prefers-reduced-motion:reduce){
+  .tf-ticker-track,.tm-ring.running{animation:none!important}
+  #tf-fx-net{display:none!important}
+}
+
+
+
+/* ============ FINAL 120FPS SMOOTHNESS & POLISH ============ */
+#tf-progress,#tf-fx-net,.tf-ticker-track{will-change:transform}
+html,body{overscroll-behavior-y:none}
+.section{scroll-margin-top:86px}
+#game{scroll-margin-top:92px}
+/* Crisp GPU-smooth focus & tap states */
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid #42baff;outline-offset:2px;
+}
+/* Pause heavy background animations cleanly off-screen / minimal */
+@media(max-width:640px){
+  .tf-meteor{animation-duration:10s!important}
+  .section{padding:46px 4.5%}
+}
+/* Subtle crisp section divider glow */
+.section + .section{position:relative}
+.section + .section:before{
+  content:"";position:absolute;top:0;left:18%;right:18%;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(84,202,255,.24),rgba(146,113,255,.24),transparent);
+}
+
+</style>
+</head>
+<body>
+<div id="tf-progress" aria-hidden="true"></div>
+<canvas id="tf-fx-net" aria-hidden="true"></canvas>
+<div id="tf-grid-wrap" aria-hidden="true"><div id="tf-grid-plane"></div></div>
+<div id="tf-meteors" aria-hidden="true">
+  <span class="tf-meteor" style="left:0;top:12%;--md:6.5s;--delay:0s"></span>
+  <span class="tf-meteor p" style="left:18%;top:4%;--md:8.5s;--delay:-3.2s"></span>
+  <span class="tf-meteor" style="left:40%;top:18%;--md:9.5s;--delay:-6.1s"></span>
+  <span class="tf-meteor p" style="left:60%;top:9%;--md:7.8s;--delay:-2.4s"></span>
+  <span class="tf-meteor" style="left:8%;top:28%;--md:5.8s;--delay:-4.2s"></span>
+  <span class="tf-meteor p" style="left:78%;top:16%;--md:6.9s;--delay:-1.5s"></span>
+</div>
+<div id="tf-stars" aria-hidden="true">
+  <span class="tf-star" style="left:8%;top:22%;width:3px;height:3px;--d:11s;animation-delay:-2s"></span>
+  <span class="tf-star p" style="left:19%;top:64%;width:4px;height:4px;--d:15s;animation-delay:-7s"></span>
+  <span class="tf-star" style="left:31%;top:38%;width:2.5px;height:2.5px;--d:13s;animation-delay:-4s"></span>
+  <span class="tf-star p" style="left:44%;top:80%;width:3.5px;height:3.5px;--d:16s;animation-delay:-9s"></span>
+  <span class="tf-star" style="left:58%;top:18%;width:3px;height:3px;--d:12s;animation-delay:-1s"></span>
+  <span class="tf-star p" style="left:70%;top:55%;width:4px;height:4px;--d:17s;animation-delay:-5s"></span>
+  <span class="tf-star" style="left:83%;top:30%;width:2.5px;height:2.5px;--d:14s;animation-delay:-8s"></span>
+  <span class="tf-star p" style="left:92%;top:72%;width:3.5px;height:3.5px;--d:13s;animation-delay:-3s"></span>
+  <span class="tf-star" style="left:25%;top:90%;width:2.5px;height:2.5px;--d:18s;animation-delay:-11s"></span>
+  <span class="tf-star" style="left:76%;top:88%;width:3px;height:3px;--d:15s;animation-delay:-6s"></span>
+</div>
+
+
+<header>
+  <div class="brand">
+    <div class="logo-icon">T</div>
+    <div class="brand-name">TRI-<span>FACTYSE</span></div>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#game">Game</a>
+    <a href="#tools">Tools</a>
+    <a href="#files">Files</a>
+  </nav>
+  <div class="hdr-act">
+    <button type="button" class="hdr-pill" id="fxToggle" title="Toggle Ultra / Minimal FX" aria-pressed="true"><span class="fx-dot"></span><span class="hdr-ptxt">FX</span></button>
+    <button type="button" class="hdr-pill hdr-cmd" id="cmdOpen" title="Command Palette (Ctrl+K)" aria-label="Open Command Palette">⌘K</button>
+    <a href="#files" class="nav-btn btn-sheen">GET ACCESS ↗</a>
+  </div>
+</header>
+
+<section class="ai-invitation" id="ai" aria-label="AI tools">
+  <div class="ai-logos">
+    <a class="ai-tool" href="ai.html#chat" aria-label="Open AI Chat">
+      <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <span>AI CHAT</span>
+    </a>
+    <a class="ai-tool" href="ai.html#images" aria-label="Open AI Image">
+      <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
+      <span>AI IMAGE</span>
+    </a>
+    <a class="ai-tool" href="ai.html#videos" aria-label="Open AI Video">
+      <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4z"/></svg></span>
+      <span>AI VIDEO</span>
+    </a>
+    <a class="ai-tool" href="ai.html#free" aria-label="Open AI Media">
+      <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5M8 17h8"/></svg></span>
+      <span>AI MEDIA</span>
+    </a>
+    <a class="ai-tool" href="ai.html#cutout" aria-label="Open AI Background Remover">
+      <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></span>
+      <span>BG REMOVER</span>
+    </a>
+    <a class="ai-tool" href="ai.html#enhance" aria-label="Open AI Photo Enhancer">
+      <span class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z"/><path d="M19 15l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z"/></svg></span>
+      <span>PHOTO ENHANCER</span>
+    </a>
+  </div>
+  <div class="ai-cta-stack">
+    <a class="ai-cta btn-sheen" href="ai.html" aria-label="Open TRI-FACTYSE AI Studio">✦ AI STUDIO ↗</a>
+    <a class="ai-voice-cta btn-sheen" href="ai.html#voice" aria-label="Open AI Voice Generator">🎙 AI VOICE GENERATOR</a>
+  </div>
+</section>
+<div class="tf-ticker" aria-hidden="true">
+  <div class="tf-ticker-track">
+    <span>✦ TRI-FACTYSE v5.5</span><i>◆</i>
+    <span>⚡ 120FPS ZERO-BLUR ENGINE</span><i>◆</i>
+    <span>🤖 5 AI STUDIOS</span><i>◆</i>
+    <span>🛠️ 6 BUILT-IN POWER TOOLS</span><i>◆</i>
+    <span>🦖 DINO RUNNER ARCADE</span><i>◆</i>
+    <span>🔒 PRIVATE ACCESS PORTAL</span><i>◆</i>
+    <span>✦ TRI-FACTYSE v5.5</span><i>◆</i>
+    <span>⚡ 120FPS ZERO-BLUR ENGINE</span><i>◆</i>
+    <span>🤖 5 AI STUDIOS</span><i>◆</i>
+    <span>🛠️ 6 BUILT-IN POWER TOOLS</span><i>◆</i>
+    <span>🦖 DINO RUNNER ARCADE</span><i>◆</i>
+    <span>🔒 PRIVATE ACCESS PORTAL</span><i>◆</i>
+  </div>
+</div>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>✦ NEXT GENERATION DIGITAL PLATFORM</div>
+    <h1>BEYOND<br><span class="gradient">ORDINARY.</span></h1>
+    <p>Discover your own digital universe. Explore, play and unlock your digital content in one extraordinary place.</p>
+    <div class="hero-buttons">
+      <a href="#game" class="btn primary btn-sheen">PLAY DINO GAME ↓</a>
+      <a href="#files" class="btn secondary btn-sheen">UNLOCK FILES ↗</a>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="tf-reactor">
+        <div class="rx-eq left">
+          <i style="--h:1;--d:.7s;--dl:-.1s"></i>
+          <i style="--h:.6;--d:.95s;--dl:-.4s"></i>
+          <i style="--h:.9;--d:.62s;--dl:-.2s"></i>
+          <i style="--h:.45;--d:1.05s;--dl:-.6s"></i>
+          <i style="--h:.75;--d:.78s;--dl:-.3s"></i>
+        </div>
+
+        <div class="rx-stage">
+          <div class="rx-cube rx-outer">
+            <span class="rx-face f-front"></span>
+            <span class="rx-face f-back"></span>
+            <span class="rx-face f-right"></span>
+            <span class="rx-face f-left"></span>
+            <span class="rx-face f-top"></span>
+            <span class="rx-face f-bottom"></span>
+          </div>
+          <div class="rx-cube rx-inner">
+            <span class="rx-face f-front"></span>
+            <span class="rx-face f-back"></span>
+            <span class="rx-face f-right"></span>
+            <span class="rx-face f-left"></span>
+            <span class="rx-face f-top"></span>
+            <span class="rx-face f-bottom"></span>
+          </div>
+          <div class="rx-spark"></div>
+        </div>
+
+        <div class="rx-eq right">
+          <i style="--h:.75;--d:.78s;--dl:-.5s"></i>
+          <i style="--h:.45;--d:1.05s;--dl:-.2s"></i>
+          <i style="--h:.9;--d:.62s;--dl:-.45s"></i>
+          <i style="--h:.6;--d:.95s;--dl:-.15s"></i>
+          <i style="--h:1;--d:.7s;--dl:-.35s"></i>
+        </div>
+
+        <div class="rx-base">
+          <span class="rx-plate"></span>
+          <span class="rx-plate p2"></span>
+        </div>
+        <span class="rx-halo" aria-hidden="true"></span>
+        <div class="rx-hud-tag">TRI-CORE // v5.5 ULTRA</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-col">
+    <div class="game-card" id="game">
+      <div class="hud-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="game-top">
+        <strong>🦖 DINO RUNNER</strong>
+        <div class="game-top-right">
+          <button type="button" class="sound-btn" id="soundBtn" aria-label="Toggle game sound" aria-pressed="false">🔊 SFX ON</button>
+          <span class="live" id="gameStatus">● PLAYABLE GAME</span>
+        </div>
+      </div>
+      <div class="game-screen">
+        <canvas id="gameCanvas"></canvas>
+      </div>
+      <div class="game-controls">
+        <button type="button" class="play-btn btn-sheen" id="playBtn">▶ PLAY NOW</button>
+        <button type="button" class="jump-btn btn-sheen" id="jumpBtn">↑ JUMP</button>
+        <span class="score">SCORE<br><span id="score">0000</span></span>
+      </div>
+      <div class="dino-stats"><span id="dinoBestBadge">BEST 0000</span><span id="dinoSpeedBadge">SPEED 1.0×</span></div>
+      <div class="game-hint" id="gameHint">Press PLAY NOW to start • Then tap screen or JUMP</div>
+    </div>
+
+    <div class="more-games" id="more-games">
+      <div class="hud-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="mg-sweep" aria-hidden="true"></div>
+      <div class="mg-in">
+        <div class="mg-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="3"/></svg></div>
+        <div>
+          <div class="mg-tag">GAME HUB</div>
+          <h3>PLAY MORE GAMES</h3>
+          <p>Enjoyed Dino Runner? Visit the TRI-FACTYSE games page and find more games to play.</p>
+        </div>
+      </div>
+      <a class="mg-btn btn-sheen" href="game.html" aria-label="Open TRI-FACTYSE Games Hub">EXPLORE GAMES <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section tf-reveal" id="files">
+  <div class="heading">
+    <small>EXCLUSIVE DIGITAL ACCESS</small>
+    <h2>Unlock Your File</h2>
+    <p>One code. Your private content.</p>
+  </div>
+  <div class="glass">
+    <div style="font-size:34px">🔐</div>
+    <h3>Private Access Portal</h3>
+    <p>Enter your unique code to access your assigned file.</p>
+    <form id="unlockForm">
+      <div class="in-row">
+        <input id="secretCode" placeholder="Enter your secret code" required>
+        <button type="button" class="in-mini" id="pasteCodeBtn" title="Paste code from clipboard">Paste</button>
+      </div>
+      <button class="action btn-sheen">UNLOCK YOUR FILE →</button>
+    </form>
+    <div class="message" id="unlockMessage"></div>
+  </div>
+</section>
+
+<section class="section tf-reveal">
+  <div class="heading">
+    <small>YOUR DIGITAL UNIVERSE</small>
+    <h2>One Platform. Everything.</h2>
+    <p>A place for your digital world.</p>
+  </div>
+  <div class="features">
+    <div class="feature"><div class="ico">📄</div><h3>Documents</h3><p>PDF and document access.</p></div>
+    <div class="feature"><div class="ico">🎬</div><h3>Videos</h3><p>Private video library.</p></div>
+    <div class="feature"><div class="ico">🖼️</div><h3>Images</h3><p>Photo and image access.</p></div>
+    <div class="feature"><div class="ico">🔒</div><h3>Privacy</h3><p>Individual access codes.</p></div>
+  </div>
+</section>
+
+
+<section class="section tf-reveal" id="tools">
+  <div class="heading">
+    <small>BUILT-IN UTILITIES</small>
+    <h2>Power Tools Deck</h2>
+    <p>Fast, private, zero-signup tools built right into TRI-FACTYSE.</p>
+  </div>
+  <div class="glass pt-deck">
+    <div class="hud-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="pt-tabs" id="ptTabs" role="tablist" aria-label="Power Tools">
+      <button type="button" class="pt-tab on" role="tab" data-pt="pass">🔐 Password</button>
+      <button type="button" class="pt-tab" role="tab" data-pt="text">📝 Text Counter</button>
+      <button type="button" class="pt-tab" role="tab" data-pt="notes">⚡ Quick Notes</button>
+      <button type="button" class="pt-tab" role="tab" data-pt="code">🎫 Access Code</button>
+      <button type="button" class="pt-tab" role="tab" data-pt="timer">⏱️ Focus Timer</button>
+      <button type="button" class="pt-tab" role="tab" data-pt="qr">📱 QR Maker</button>
+    </div>
+
+    <!-- Tool 1: Password Generator -->
+    <div class="pt-panel on" id="pt-pass">
+      <div class="pt-out-row">
+        <input type="text" id="pgOut" readonly aria-label="Generated password">
+        <button type="button" class="in-mini" id="pgCopy">Copy</button>
+      </div>
+      <div class="pt-meter"><span id="pgBar"></span></div>
+      <div class="pt-row">
+        <label for="pgLen">Length: <b id="pgLenVal">16</b></label>
+        <input type="range" id="pgLen" min="8" max="32" value="16">
+      </div>
+      <div class="pt-checks">
+        <label><input type="checkbox" id="pgUpper" checked> ABC</label>
+        <label><input type="checkbox" id="pgNum" checked> 123</label>
+        <label><input type="checkbox" id="pgSym" checked> @#$</label>
+        <span class="pt-str" id="pgStr">ULTRA STRONG</span>
+      </div>
+      <button type="button" class="action btn-sheen" id="pgGen">⚡ GENERATE PASSWORD</button>
+    </div>
+
+    <!-- Tool 2: Text & Word Counter -->
+    <div class="pt-panel" id="pt-text">
+      <textarea id="tcInput" rows="4" placeholder="Paste or type any text to count words, characters & reading time…"></textarea>
+      <div class="pt-stats">
+        <div><b id="tcWords">0</b><span>Words</span></div>
+        <div><b id="tcChars">0</b><span>Chars</span></div>
+        <div><b id="tcLines">0</b><span>Lines</span></div>
+        <div><b id="tcRead">0s</b><span>Read Time</span></div>
+      </div>
+      <div class="pt-mini-acts">
+        <button type="button" class="pt-chip" id="tcUp">UPPERCASE</button>
+        <button type="button" class="pt-chip" id="tcLow">lowercase</button>
+        <button type="button" class="pt-chip" id="tcTrim">Trim Spaces</button>
+        <button type="button" class="pt-chip" id="tcCopy">Copy</button>
+        <button type="button" class="pt-chip" id="tcClear">Clear</button>
+      </div>
+    </div>
+
+    <!-- Tool 3: Auto-Saved Quick Notes -->
+    <div class="pt-panel" id="pt-notes">
+      <textarea id="qnInput" rows="5" placeholder="Write private notes here — saved automatically in your browser…"></textarea>
+      <div class="pt-mini-acts">
+        <span class="pt-saved" id="qnStatus">Auto-saved locally</span>
+        <button type="button" class="pt-chip" id="qnCopy">Copy</button>
+        <button type="button" class="pt-chip" id="qnClear">Clear</button>
+      </div>
+    </div>
+
+    <!-- Tool 4: Unique Access Code Generator -->
+    <div class="pt-panel" id="pt-code">
+      <p class="pt-desc">Generate a unique code for your Private File Portal in one tap.</p>
+      <div class="pt-out-row">
+        <input type="text" id="acOut" readonly aria-label="Generated access code">
+        <button type="button" class="in-mini" id="acCopy">Copy</button>
+      </div>
+      <div class="pt-mini-acts">
+        <button type="button" class="pt-chip" id="acGen">↻ New Code</button>
+        <button type="button" class="pt-chip pri-chip" id="acUse">Use in Admin Upload →</button>
+      </div>
+    </div>
+
+    <!-- Tool 5: Studio Focus Timer (Pomodoro) -->
+    <div class="pt-panel" id="pt-timer">
+      <div class="tm-wrap">
+        <div class="tm-ring">
+          <b id="tmDisplay">25:00</b>
+          <small id="tmLabel">FOCUS SESSION</small>
+        </div>
+        <div class="pt-mini-acts" style="justify-content:center;margin-top:12px">
+          <button type="button" class="pt-chip tm-pre on" data-min="25" data-lbl="FOCUS SESSION">25m Focus</button>
+          <button type="button" class="pt-chip tm-pre" data-min="5" data-lbl="SHORT BREAK">5m Break</button>
+          <button type="button" class="pt-chip tm-pre" data-min="15" data-lbl="LONG BREAK">15m Break</button>
+        </div>
+        <div class="pt-mini-acts" style="justify-content:center;margin-top:12px">
+          <button type="button" class="action btn-sheen" id="tmStart" style="width:auto;padding:12px 28px;margin:0">▶ START</button>
+          <button type="button" class="pt-chip" id="tmReset" style="padding:11px 18px">↻ Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tool 6: Instant QR Code Generator -->
+    <div class="pt-panel" id="pt-qr">
+      <p class="pt-desc">Turn any URL, text, or access code into an instant scannable QR code.</p>
+      <div class="pt-out-row">
+        <input type="text" id="qrInput" placeholder="https://trifactyse.pages.dev/" aria-label="Text or URL for QR code" style="font-family:Inter,sans-serif;text-align:left">
+        <button type="button" class="in-mini" id="qrGen">Create</button>
+      </div>
+      <div class="qr-stage" id="qrStage" hidden>
+        <img id="qrImg" alt="Generated QR code" width="180" height="180">
+        <div class="pt-mini-acts" style="justify-content:center;margin-top:10px">
+          <a class="pt-chip pri-chip" id="qrOpen" href="#" target="_blank" rel="noopener noreferrer">Open / Save QR ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tf-reveal" id="admin">
+  <div class="heading">
+    <small>ADMINISTRATION</small>
+    <h2>File Management</h2>
+    <p>Administrator access only.</p>
+  </div>
+  <details class="glass tf-drawer" id="adminDrawer">
+    <summary>
+      <span>📂 Upload New File <small>Tap to expand admin panel</small></span>
+      <span class="drw-arr">▾</span>
+    </summary>
+    <div class="drw-inner">
+      <p>PDF, DOC, DOCX, JPG, PNG, MP4 and more.</p>
+      <form id="uploadForm">
+        <div class="in-row">
+          <input id="adminKey" type="password" placeholder="Admin authentication key" required>
+          <button type="button" class="in-mini" id="toggleKeyBtn" title="Show/Hide key">Show</button>
+        </div>
+        <input id="fileInput" type="file" required>
+        <div class="in-row">
+          <input id="newCode" placeholder="Create unique access code" required>
+          <button type="button" class="in-mini" id="fillCodeBtn" title="Generate random code">Random</button>
+        </div>
+        <button class="action btn-sheen">UPLOAD FILE</button>
+      </form>
+      <div id="uploadMessage" class="message"></div>
+    </div>
+  </details>
+</section>
+</main>
+
+<footer>
+  <div class="brand" style="justify-content:center">
+    <div class="logo-icon">T</div>
+    <div class="brand-name">TRI-<span>FACTYSE</span></div>
+  </div>
+  <p>YOUR DIGITAL WORLD. YOUR PRIVATE SPACE.</p>
+  <p>DESIGNED &amp; CREATED BY</p>
+  <strong>✦ HAMDANIG ✦</strong>
+  <p>© 2026 TRI-FACTYSE. ALL RIGHTS RESERVED.</p>
+</footer>
+
+
+<div id="cmdModal" class="cmd-modal" hidden role="dialog" aria-modal="true" aria-label="Command Palette">
+  <div class="cmd-backdrop" id="cmdBackdrop"></div>
+  <div class="cmd-box">
+    <div class="cmd-head">
+      <span class="cmd-ico">⌘</span>
+      <input type="search" id="cmdInput" placeholder="Jump to section, AI studio, or Power Tool…" autocomplete="off">
+      <button type="button" class="cmd-esc" id="cmdClose">ESC</button>
+    </div>
+    <div class="cmd-list" id="cmdList" role="listbox"></div>
+    <div class="cmd-foot"><span>↑↓ Navigate</span><span>↵ Launch</span><span>Ctrl+K anywhere</span></div>
+  </div>
+</div>
+<button type="button" id="tf-top" aria-label="Back to top" title="Back to top">↑</button>
+<div id="tf-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+// ========================================
+// TRI-FACTYSE ENHANCED DINO RUNNER ENGINE
+// Isolated, responsive, and error-safe
+// ========================================
+(() => {
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas ? canvas.getContext("2d") : null;
+  const gameCard = document.getElementById("game");
+  const playBtn = document.getElementById("playBtn");
+  const jumpBtn = document.getElementById("jumpBtn");
+  const soundBtn = document.getElementById("soundBtn");
+  const statusEl = document.getElementById("gameStatus");
+  const scoreEl = document.getElementById("score");
+  const hint = document.getElementById("gameHint");
+
+  if (!canvas || !ctx) {
+    if (playBtn) playBtn.disabled = true;
+    if (jumpBtn) jumpBtn.disabled = true;
+    if (hint) hint.textContent = "Canvas is not supported in this browser.";
+    return;
+  }
+
+  let W = 0, H = 0, dpr = 1;
+  let state = "idle"; // "idle" | "playing" | "gameover"
+  let lastTime = 0, elapsed = 0, score = 0, best = 0;
+  let milestoneFlash = 0, nextMilestone = 100;
+  let spawnTimer = 0, raf = 0, shakeTime = 0;
+  let dino = null, obstacles = [], clouds = [], stars = [], particles = [], popups = [];
+  let groundOffset = 0, midOffset = 0, jumpCount = 0;
+  let soundEnabled = true, audioCtx = null;
+
+  const rand = (a, b) => Math.random() * (b - a) + a;
+  const ground = () => Math.max(85, H - 26);
+
+  try {
+    best = Number(localStorage.getItem("trifactyse_dino_best")) || 0;
+    const savedSound = localStorage.getItem("trifactyse_dino_sfx");
+    if (savedSound !== null) soundEnabled = savedSound === "1";
+  } catch (_) {}
+
+  function syncSoundUI() {
+    if (!soundBtn) return;
+    soundBtn.textContent = soundEnabled ? "🔊 SFX ON" : "🔇 SFX OFF";
+    soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+  }
+
+  function ensureAudio() {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function toneNote(ctxA, wave, fStart, fEnd, delay, dur, vol) {
+    const t0 = ctxA.currentTime + delay;
+    const osc = ctxA.createOscillator();
+    const gain = ctxA.createGain();
+    osc.type = wave;
+    osc.frequency.setValueAtTime(fStart, t0);
+    if (fEnd && fEnd !== fStart) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, fEnd), t0 + dur);
+    }
+    gain.gain.setValueAtTime(vol, t0);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    osc.connect(gain);
+    gain.connect(ctxA.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.01);
+  }
+
+  function noiseBurst(ctxA, delay, dur, vol, freq) {
+    const sampleCount = Math.max(1, Math.floor(ctxA.sampleRate * dur));
+    const buf = ctxA.createBuffer(1, sampleCount, ctxA.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < sampleCount; i++) {
+      data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
+    }
+    const src = ctxA.createBufferSource();
+    src.buffer = buf;
+    const filter = ctxA.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(freq, ctxA.currentTime + delay);
+    const gain = ctxA.createGain();
+    gain.gain.setValueAtTime(vol, ctxA.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctxA.currentTime + delay + dur);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctxA.destination);
+    src.start(ctxA.currentTime + delay);
+  }
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    const ctxA = ensureAudio();
+    if (!ctxA) return;
+    try {
+      if (type === "start") {
+        toneNote(ctxA, "triangle", 330, 440, 0, 0.08, 0.1);
+        toneNote(ctxA, "triangle", 440, 660, 0.06, 0.09, 0.11);
+        toneNote(ctxA, "sine", 660, 880, 0.12, 0.14, 0.12);
+      } else if (type === "jump1") {
+        toneNote(ctxA, "triangle", 250, 640, 0, 0.12, 0.11);
+        toneNote(ctxA, "sine", 500, 920, 0, 0.08, 0.06);
+      } else if (type === "jump2") {
+        toneNote(ctxA, "sine", 460, 980, 0, 0.12, 0.11);
+        toneNote(ctxA, "triangle", 690, 1280, 0.02, 0.1, 0.07);
+      } else if (type === "land") {
+        toneNote(ctxA, "sine", 140, 65, 0, 0.06, 0.055);
+      } else if (type === "score") {
+        toneNote(ctxA, "triangle", 587, 587, 0, 0.07, 0.1);
+        toneNote(ctxA, "triangle", 784, 784, 0.06, 0.07, 0.1);
+        toneNote(ctxA, "sine", 1046, 1175, 0.12, 0.16, 0.11);
+      } else if (type === "newbest") {
+        toneNote(ctxA, "triangle", 523, 523, 0, 0.07, 0.11);
+        toneNote(ctxA, "triangle", 659, 659, 0.06, 0.07, 0.11);
+        toneNote(ctxA, "triangle", 784, 784, 0.12, 0.08, 0.11);
+        toneNote(ctxA, "sine", 1046, 1318, 0.18, 0.24, 0.13);
+      } else if (type === "hit") {
+        noiseBurst(ctxA, 0, 0.22, 0.16, 1200);
+        toneNote(ctxA, "sawtooth", 210, 52, 0, 0.26, 0.12);
+        toneNote(ctxA, "square", 120, 42, 0.05, 0.24, 0.06);
+      } else if (type === "toggle") {
+        toneNote(ctxA, "sine", 620, 820, 0, 0.06, 0.08);
+      }
+    } catch (_) {}
+  }
+
+  function resetDino() {
+    const g = ground();
+    dino = {
+      x: Math.max(24, Math.min(68, W * 0.09)),
+      y: g - 44,
+      w: 44,
+      h: 44,
+      vy: 0,
+      frame: 0,
+      tilt: 0
+    };
+    jumpCount = 0;
+  }
+
+  function initScenery() {
+    stars = [];
+    for (let i = 0; i < 24; i++) {
+      stars.push({
+        x: rand(8, Math.max(W - 8, 20)),
+        y: rand(8, Math.max(H * 0.52, 24)),
+        r: rand(1, 2.2),
+        phase: rand(0, Math.PI * 2),
+        speed: rand(1.5, 4)
+      });
+    }
+    clouds = [];
+    for (let i = 0; i < 6; i++) {
+      clouds.push({
+        x: rand(0, Math.max(W, 200)),
+        y: rand(18, Math.max(H * 0.42, 40)),
+        scale: rand(0.65, 1.25),
+        speed: rand(12, 26)
+      });
+    }
+  }
+
+  function resetEntities() {
+    obstacles = [];
+    particles = [];
+    popups = [];
+    spawnTimer = 1.15;
+    groundOffset = 0;
+    midOffset = 0;
+    milestoneFlash = 0;
+    nextMilestone = 100;
+    shakeTime = 0;
+  }
+
+  function resize() {
+    if (!canvas || !ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    const nextW = Math.floor(rect.width);
+    const nextH = Math.floor(rect.height);
+    if (nextW <= 0 || nextH <= 0) return;
+
+    W = nextW;
+    H = nextH;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (!stars.length || !clouds.length) initScenery();
+    if (!dino) {
+      resetDino();
+    } else {
+      dino.x = Math.max(24, Math.min(68, W * 0.09));
+      const g = ground();
+      if (state !== "playing" || dino.y > g - dino.h) {
+        dino.y = g - dino.h;
+        dino.vy = 0;
+      }
+    }
+    draw();
+  }
+
+  function rect(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h)));
+  }
+
+  function rounded(x, y, w, h, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(x, y, w, h, r);
+    } else {
+      const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+    ctx.fill();
+  }
+
+  function addParticles(x, y, color, count = 8, spreadV = 150) {
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x,
+        y,
+        vx: rand(-140, 140),
+        vy: rand(-spreadV, 25),
+        life: rand(0.25, 0.65),
+        max: 0.65,
+        color,
+        size: rand(2, 4.5)
+      });
+    }
+  }
+
+  function addPopup(x, y, text, color = "#7ef0c2") {
+    popups.push({ x, y, text, color, life: 0.75, max: 0.75 });
+  }
+
+  function drawBackground() {
+    const g = ground();
+    // Subtle dynamic tint as score climbs, staying within TRI-FACTYSE's deep space theme
+    const cycle = Math.sin((score / 350) * Math.PI * 2);
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, cycle > 0.35 ? "#16294a" : "#0e1d33");
+    sky.addColorStop(0.62, cycle > 0.35 ? "#263f63" : "#1d354c");
+    sky.addColorStop(1, "#334b61");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Moon / celestial orb with soft glow
+    ctx.save();
+    ctx.shadowColor = "#7ec8ff";
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = "#e6f4ff";
+    ctx.beginPath();
+    ctx.arc(Math.max(36, W - 44), 30, 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Twinkling stars
+    stars.forEach(s => {
+      const alpha = 0.22 + 0.45 * (0.5 + 0.5 * Math.sin(elapsed * s.speed + s.phase));
+      ctx.globalAlpha = alpha;
+      rect(s.x % Math.max(W, 1), s.y % Math.max(g - 20, 1), s.r, s.r, "#dff3ff");
+    });
+    ctx.globalAlpha = 1;
+
+    // Parallax clouds
+    clouds.forEach(c => {
+      const x = c.x, y = c.y, s = c.scale;
+      ctx.save();
+      ctx.globalAlpha = 0.58;
+      ctx.fillStyle = "#a7c7e4";
+      ctx.beginPath();
+      ctx.arc(x, y, 8.5 * s, 0, Math.PI * 2);
+      ctx.arc(x + 11 * s, y - 4.5 * s, 11.5 * s, 0, Math.PI * 2);
+      ctx.arc(x + 24 * s, y, 8.5 * s, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Distant ridge & mid-ground peaks
+    ctx.fillStyle = "#1c3147";
+    ctx.beginPath();
+    ctx.moveTo(0, g);
+    for (let x = 0; x <= W + 24; x += 24) {
+      const peak = Math.sin((x + midOffset * 0.45) * 0.014) * 14 + Math.cos((x + midOffset * 0.25) * 0.03) * 6;
+      ctx.lineTo(x, g - 26 - Math.abs(peak));
+    }
+    ctx.lineTo(W, g);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#264259";
+    ctx.beginPath();
+    ctx.moveTo(0, g);
+    for (let x = 0; x <= W + 32; x += 32) {
+      const wave = Math.sin((x + midOffset) * 0.022) * 9;
+      ctx.lineTo(x, g - 14 + wave);
+    }
+    ctx.lineTo(W, g);
+    ctx.closePath();
+    ctx.fill();
+
+    // Horizon line & scrolling ground
+    rect(0, g, W, 3, milestoneFlash > 0 ? "#7cf5c4" : "#d8f1ff");
+    rect(0, g + 3, W, H - g, "#122538");
+
+    const step1 = 52;
+    for (let x = -(groundOffset % step1); x < W + step1; x += step1) {
+      rect(x, g + 9, 14, 2, "#7ca0b8");
+    }
+    const step2 = 96;
+    for (let x = -((groundOffset * 0.65) % step2); x < W + step2; x += step2) {
+      rect(x + 18, g + 16, 5, 2, "#437796");
+    }
+  }
+
+  function drawDino() {
+    if (!dino) return;
+    const x = dino.x, y = dino.y;
+    const g = ground();
+    const isAirborne = y < g - dino.h - 1;
+    const runFrame = Math.floor(dino.frame) % 2;
+    const bodyFill = state === "gameover" ? "#ffc2b5" : "#e6f5ff";
+    const shadeFill = state === "gameover" ? "#e07a67" : "#89c7ea";
+
+    ctx.save();
+
+    // Dynamic ground shadow scaled by jump height
+    const heightAbove = Math.max(0, (g - dino.h) - y);
+    const shadowScale = Math.max(0.35, 1 - heightAbove / 110);
+    ctx.globalAlpha = 0.28 * shadowScale;
+    ctx.fillStyle = "#000";
+    ctx.beginPath();
+    ctx.ellipse(x + 22, g + 2, 22 * shadowScale, 3.6 * shadowScale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // Slight pitch tilt during jump
+    const targetTilt = isAirborne ? Math.max(-0.18, Math.min(0.16, dino.vy / 2600)) : 0;
+    dino.tilt += (targetTilt - dino.tilt) * 0.25;
+    ctx.translate(x + 22, y + 22);
+    ctx.rotate(dino.tilt);
+    ctx.translate(-(x + 22), -(y + 22));
+
+    // Tail
+    ctx.fillStyle = shadeFill;
+    ctx.beginPath();
+    ctx.moveTo(x + 8, y + 23);
+    ctx.lineTo(x - 7, y + 17);
+    ctx.lineTo(x - 5, y + 28);
+    ctx.lineTo(x + 9, y + 32);
+    ctx.closePath();
+    ctx.fill();
+
+    // Torso & head
+    rounded(x + 7, y + 16, 26, 23, 7, bodyFill);
+    rounded(x + 21, y + 2, 23, 23, 6, bodyFill);
+    rect(x + 27, y + 5, 13, 3, "#bce6ff");
+    rect(x + 33, y + 13, 11, 3, shadeFill);
+    rect(x + 29, y + 23, 10, 4, shadeFill);
+
+    // Eye (X when game over)
+    if (state === "gameover") {
+      ctx.strokeStyle = "#1b0d14";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x + 36, y + 6);
+      ctx.lineTo(x + 41, y + 11);
+      ctx.moveTo(x + 41, y + 6);
+      ctx.lineTo(x + 36, y + 11);
+      ctx.stroke();
+    } else {
+      rect(x + 37, y + 7, 4, 4, "#071426");
+      rect(x + 38, y + 7, 1.5, 1.5, "#ffffff");
+    }
+
+    // Animated legs
+    if (isAirborne) {
+      rect(x + 11, y + 36, 6, 7, bodyFill);
+      rect(x + 27, y + 35, 6, 7, bodyFill);
+    } else if (runFrame === 0) {
+      rect(x + 10, y + 37, 7, 6, bodyFill);
+      rect(x + 27, y + 36, 7, 4, shadeFill);
+      rect(x + 7, y + 42, 11, 2.5, bodyFill);
+    } else {
+      rect(x + 10, y + 36, 7, 4, shadeFill);
+      rect(x + 27, y + 37, 7, 6, bodyFill);
+      rect(x + 26, y + 42, 11, 2.5, bodyFill);
+    }
+
+    ctx.restore();
+  }
+
+  function drawCactus(o) {
+    const g = ground();
+    const x = o.x, y = g - o.h;
+    const main = "#8ee7a7";
+    const highlight = "#c4ffda";
+    const dark = "#3da674";
+
+    // Ground shadow
+    ctx.save();
+    ctx.globalAlpha = 0.24;
+    ctx.fillStyle = "#000";
+    ctx.beginPath();
+    ctx.ellipse(x + 15, g + 2, 14, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Main trunk
+    rounded(x + 10, y, 10, o.h, 3, main);
+    rect(x + 12, y + 4, 3, Math.max(4, o.h - 8), highlight);
+
+    // Left arm
+    if (o.variant !== 2) {
+      rounded(x + 1, y + 12, 9, 6, 3, main);
+      rounded(x + 1, y + 12, 5, 13, 2.5, main);
+      rect(x + 2, y + 14, 2, 8, highlight);
+    }
+    // Right arm
+    if (o.variant !== 1) {
+      rounded(x + 20, y + 19, 9, 6, 3, main);
+      rounded(x + 24, y + 14, 5, 13, 2.5, main);
+    }
+    rect(x + 10, g - 4, 10, 4, dark);
+  }
+
+  function drawBird(o) {
+    const flap = Math.sin(elapsed * 15 + o.phase) * 9;
+    ctx.save();
+    ctx.translate(o.x, o.y);
+
+    // Body
+    ctx.fillStyle = "#f5d7a3";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 14, 6.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Beak
+    ctx.fillStyle = "#ff9d5c";
+    ctx.beginPath();
+    ctx.moveTo(12, -2);
+    ctx.lineTo(20, 1);
+    ctx.lineTo(12, 4);
+    ctx.closePath();
+    ctx.fill();
+
+    // Eye
+    ctx.fillStyle = "#142236";
+    ctx.fillRect(8, -3, 3, 3);
+
+    // Wing
+    ctx.fillStyle = "#ffbe73";
+    ctx.beginPath();
+    ctx.moveTo(-4, -1);
+    ctx.lineTo(-11, -flap);
+    ctx.lineTo(5, -3);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawEffects() {
+    particles.forEach(p => {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life / p.max));
+      rect(p.x, p.y, p.size, p.size, p.color);
+      ctx.restore();
+    });
+
+    popups.forEach(t => {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, t.life / t.max));
+      ctx.font = "bold 10px Orbitron, Arial";
+      ctx.fillStyle = t.color;
+      ctx.textAlign = "center";
+      ctx.fillText(t.text, t.x, t.y);
+      ctx.restore();
+    });
+  }
+
+  function drawHUD() {
+    ctx.save();
+    ctx.textAlign = "right";
+    ctx.font = "bold 11px Orbitron, Arial";
+    ctx.fillStyle = milestoneFlash > 0 ? "#7cf5c4" : "#b4e3ff";
+    ctx.fillText("BEST " + String(best).padStart(4, "0"), Math.max(70, W - 12), 18);
+    ctx.restore();
+  }
+
+  function drawOverlay() {
+    if (state === "playing") return;
+    ctx.save();
+    ctx.fillStyle = "#06122299";
+    ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 17px Orbitron, Arial";
+    ctx.fillText(state === "gameover" ? "GAME OVER" : "DINO RUNNER", W / 2, H / 2 - 10);
+    ctx.font = "11px Inter, Arial";
+    ctx.fillStyle = "#b5deff";
+    ctx.fillText(
+      state === "gameover"
+        ? "SCORE: " + String(Math.floor(score)).padStart(4, "0") + "  •  BEST: " + String(best).padStart(4, "0")
+        : "PRESS PLAY NOW BELOW TO START",
+      W / 2,
+      H / 2 + 13
+    );
+    ctx.restore();
+  }
+
+  function draw() {
+    if (!ctx || !W || !H) return;
+    ctx.save();
+    ctx.clearRect(0, 0, W, H);
+
+    if (shakeTime > 0) {
+      const mag = (shakeTime / 0.22) * 5;
+      ctx.translate(rand(-mag, mag), rand(-mag, mag));
+    }
+
+    drawBackground();
+    obstacles.forEach(o => {
+      if (o.type === "bird") drawBird(o);
+      else drawCactus(o);
+    });
+    drawDino();
+    drawEffects();
+    drawHUD();
+    drawOverlay();
+    ctx.restore();
+  }
+
+  function jump() {
+    if (state !== "playing" || !dino || jumpCount >= 2) return;
+    const isSecond = jumpCount === 1;
+    dino.vy = isSecond ? -490 : -565;
+    jumpCount++;
+    playTone(isSecond ? "jump2" : "jump1");
+    addParticles(dino.x + 14, ground() - 3, isSecond ? "#b89bff" : "#8adfff", isSecond ? 9 : 6, 120);
+  }
+
+  function spawnObstacle() {
+    const r = Math.random();
+    if (r > 0.74 && score >= 150) {
+      const alt = Math.random() > 0.5;
+      obstacles.push({
+        type: "bird",
+        x: W + 28,
+        y: ground() - (alt ? rand(62, 86) : rand(34, 48)),
+        w: 30,
+        h: 18,
+        phase: rand(0, Math.PI * 2)
+      });
+    } else {
+      const variant = r > 0.36 ? 1 : 2;
+      const height = Math.round(rand(28, 46));
+      obstacles.push({
+        type: "cactus",
+        variant,
+        x: W + 28,
+        y: ground() - height,
+        w: 30,
+        h: height
+      });
+    }
+  }
+
+  function collides(a, b) {
+    return (
+      a.x + 7 < b.x + b.w - 5 &&
+      a.x + a.w - 6 > b.x + 5 &&
+      a.y + 7 < b.y + b.h - 4 &&
+      a.y + a.h - 5 > b.y + 4
+    );
+  }
+
+  function finishGame() {
+    state = "gameover";
+    shakeTime = 0.22;
+    const finalScore = Math.floor(score);
+    const beatBest = finalScore > best && best > 0;
+    if (finalScore > best) {
+      best = finalScore;
+      try {
+        localStorage.setItem("trifactyse_dino_best", String(best));
+      } catch (_) {}
+    }
+    playTone("hit");
+    if (beatBest) {
+      setTimeout(() => playTone("newbest"), 210);
+    }
+    if (dino) {
+      addParticles(dino.x + 22, dino.y + 20, "#ff9b82", 18, 170);
+    }
+    if (gameCard) gameCard.classList.remove("is-playing");
+    if (statusEl) {
+      statusEl.textContent = "● GAME OVER";
+      statusEl.style.color = "#ff9b82";
+    }
+    if (playBtn) playBtn.textContent = "↻ PLAY AGAIN";
+    if (hint) hint.textContent = "GAME OVER • Press PLAY AGAIN button to retry";
+    if (scoreEl) scoreEl.textContent = String(finalScore).padStart(4, "0");
+    draw();
+  }
+
+  function update(dt) {
+    elapsed += dt;
+    score += dt * 11;
+    if (milestoneFlash > 0) milestoneFlash = Math.max(0, milestoneFlash - dt);
+    if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+
+    const intScore = Math.floor(score);
+    if (intScore >= nextMilestone) {
+      milestoneFlash = 0.55;
+      playTone("score");
+      if (dino) addPopup(dino.x + 22, dino.y - 8, "+" + nextMilestone + "!", "#7cf5c4");
+      nextMilestone += 100;
+    }
+
+    const g = ground();
+    const speed = 340 + Math.min(score * 1.15, 270);
+
+    // Dino physics
+    dino.y += dino.vy * dt;
+    dino.vy += 1460 * dt;
+    dino.frame += dt * (13 + Math.min(score / 120, 6));
+
+    if (dino.y >= g - dino.h) {
+      if (dino.vy > 180) {
+        addParticles(dino.x + 16, g - 2, "#87bce0", 4, 65);
+        playTone("land");
+      }
+      dino.y = g - dino.h;
+      dino.vy = 0;
+      jumpCount = 0;
+    }
+
+    // Parallax movement
+    groundOffset = (groundOffset + speed * dt) % Math.max(W, 1);
+    midOffset = (midOffset + speed * 0.25 * dt) % Math.max(W * 2, 100);
+    clouds.forEach(c => {
+      c.x -= c.speed * dt;
+      if (c.x < -60) {
+        c.x = W + 36;
+        c.y = rand(18, Math.max(H * 0.42, 40));
+      }
+    });
+
+    // Obstacles
+    spawnTimer -= dt;
+    if (spawnTimer <= 0) {
+      spawnObstacle();
+      const paceFactor = Math.max(0.64, 1 - score / 2600);
+      spawnTimer = rand(1.02, 1.58) * paceFactor;
+    }
+    obstacles.forEach(o => {
+      o.x -= speed * dt;
+    });
+    obstacles = obstacles.filter(o => o.x > -65);
+
+    // Particles & popups
+    particles.forEach(p => {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 360 * dt;
+      p.life -= dt;
+    });
+    particles = particles.filter(p => p.life > 0);
+
+    popups.forEach(t => {
+      t.y -= 28 * dt;
+      t.life -= dt;
+    });
+    popups = popups.filter(t => t.life > 0);
+
+    // Collision check
+    const playerBox = { x: dino.x, y: dino.y, w: dino.w, h: dino.h };
+    for (const o of obstacles) {
+      const obsBox = o.type === "bird"
+        ? { x: o.x - 13, y: o.y - 7, w: 28, h: 15 }
+        : { x: o.x, y: g - o.h, w: o.w, h: o.h };
+      if (collides(playerBox, obsBox)) {
+        finishGame();
+        return;
+      }
+    }
+
+    if (scoreEl) scoreEl.textContent = String(intScore).padStart(4, "0");
+  }
+
+  function loop(time) {
+    if (state !== "playing") return;
+    const dt = Math.min(Math.max((time - lastTime) / 1000, 0), 0.035);
+    lastTime = time;
+    update(dt);
+    draw();
+    if (state === "playing") {
+      raf = requestAnimationFrame(loop);
+    }
+  }
+
+  function startGame() {
+    cancelAnimationFrame(raf);
+    resize();
+    score = 0;
+    elapsed = 0;
+    state = "playing";
+    lastTime = performance.now();
+    resetDino();
+    resetEntities();
+    if (gameCard) gameCard.classList.add("is-playing");
+    if (statusEl) {
+      statusEl.textContent = "● LIVE";
+      statusEl.style.color = "#65e6b3";
+    }
+    if (playBtn) playBtn.textContent = "↻ RESTART";
+    if (hint) hint.textContent = "SPACE / ↑ / JUMP / TAP to jump (double jump enabled)";
+    if (scoreEl) scoreEl.textContent = "0000";
+    ensureAudio();
+    playTone("start");
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+
+  syncSoundUI();
+
+  if (soundBtn) {
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      syncSoundUI();
+      try {
+        localStorage.setItem("trifactyse_dino_sfx", soundEnabled ? "1" : "0");
+      } catch (_) {}
+      if (soundEnabled) { ensureAudio(); playTone("toggle"); }
+    });
+  }
+
+  if (playBtn) {
+    playBtn.addEventListener("click", startGame);
+  }
+
+  if (jumpBtn) {
+    jumpBtn.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      if (state === "playing") {
+        jump();
+      }
+    });
+    jumpBtn.addEventListener("keydown", e => {
+      if (e.code === "Enter" || e.code === "Space") {
+        e.preventDefault();
+        if (state === "playing") jump();
+      }
+    });
+  }
+
+  canvas.addEventListener("pointerdown", () => {
+    if (state === "playing") {
+      jump();
+    }
+  }, { passive: true });
+
+  document.addEventListener("keydown", e => {
+    const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
+
+    if (e.code === "Space" || e.code === "ArrowUp") {
+      if (state === "playing") {
+        e.preventDefault();
+        jump();
+      }
+    }
+  });
+
+  window.addEventListener("resize", resize);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(resize).catch(() => {});
+  }
+  resize();
+})();
+
+// ========================================
+// FILE ACCESS API
+// Requires a configured secure backend
+// ========================================
+
+
+const API = "https://trifactyse-upload-api.hamdanis443.workers.dev";
+
+// UNLOCK FILE
+document.getElementById("unlockForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const msg = document.getElementById("unlockMessage");
+  msg.textContent = "Checking access code...";
+
+  try {
+    const r = await fetch(API + "/unlock", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        code: document.getElementById("secretCode").value
+      })
+    });
+
+    const d = await r.json();
+    if (!r.ok) throw Error(d.error || "Access denied");
+
+    msg.textContent = "";
+    const a = document.createElement("a");
+    a.href = d.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open your file ↗";
+    msg.append(a);
+
+  } catch (err) {
+    msg.textContent = err.message;
+  }
+});
+
+// UPLOAD FILE
+document.getElementById("uploadForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const msg = document.getElementById("uploadMessage");
+  const file = document.getElementById("fileInput").files[0];
+  const code = document.getElementById("newCode").value.trim();
+  const adminKey = document.getElementById("adminKey").value;
+
+  if (!file || !code) return;
+
+  try {
+    msg.textContent = "Getting authentication...";
+
+    const authResponse = await fetch(API + "/auth", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + adminKey
+      },
+      body: JSON.stringify({})
+    });
+
+    const auth = await authResponse.json();
+    if (!authResponse.ok) {
+      throw Error(auth.error || "Authentication failed");
+    }
+
+    msg.textContent = "Uploading to ImageKit...";
+
+    const form = new FormData();
+    form.append("file", file);
+    form.append("fileName", file.name);
+    form.append("publicKey", auth.publicKey);
+    form.append("token", auth.token);
+    form.append("signature", auth.signature);
+    form.append("expire", auth.expire);
+
+    const uploadResponse = await fetch(
+      "https://upload.imagekit.io/api/v1/files/upload",
+      {method: "POST", body: form}
+    );
+
+    const uploaded = await uploadResponse.json();
+
+    if (!uploadResponse.ok) {
+      throw Error(uploaded.message || "ImageKit upload failed");
+    }
+
+    msg.textContent = "Saving file information...";
+
+    const saveResponse = await fetch(API + "/save", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + adminKey
+      },
+      body: JSON.stringify({
+        code: code,
+        fileId: uploaded.fileId,
+        fileName: uploaded.name,
+        fileUrl: uploaded.url
+      })
+    });
+
+    const saved = await saveResponse.json();
+
+    if (!saveResponse.ok) {
+      throw Error(saved.error || "Saving failed");
+    }
+
+    msg.textContent = "Upload successful!";
+    e.target.reset();
+
+  } catch (err) {
+    msg.textContent = "ERROR: " + err.message;
+  }
+});
+
+// ========================================
+// TRI-FACTYSE 120FPS UI ENHANCEMENTS
+// Scroll progress, IntersectionObserver reveals & Warp Portal
+// (Zero tap ripple; zero layout thrashing)
+// ========================================
+(() => {
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. Hardware-accelerated scroll progress bar
+  const bar = document.getElementById("tf-progress");
+  if (bar && !reduced) {
+    let ticking = false;
+    const updateBar = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateBar);
+      }
+    }, { passive: true });
+    updateBar();
+  }
+
+  // 2. Smooth 120fps scroll reveal via IntersectionObserver
+  const reveals = document.querySelectorAll(".tf-reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    reveals.forEach(el => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(el => io.observe(el));
+  }
+
+  // 3. Ultra-smooth zero-spinner page fade transition for local links
+  let navigating = false;
+  window.addEventListener("pageshow", () => {
+    navigating = false;
+    document.body.classList.remove("tf-leaving");
+    if (bar) bar.style.transform = "scaleX(0)";
+  });
+
+  document.addEventListener("click", e => {
+    if (reduced || navigating) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    const raw = a.getAttribute("href") || "";
+    if (!raw || raw.startsWith("#") || /^(https?:|mailto:|tel:|javascript:)/i.test(raw)) return;
+    e.preventDefault();
+    navigating = true;
+    document.body.classList.add("tf-leaving");
+    if (bar) {
+      bar.style.transition = "transform .14s cubic-bezier(.16,1,.3,1)";
+      bar.style.transform = "scaleX(1)";
+    }
+    setTimeout(() => { window.location.href = a.href; }, 140);
+  });
+})();
+
+// ========================================
+// TRI-FACTYSE INDEX v5.0 POWER TOOLS ENGINE
+// ========================================
+(() => {
+  const toastEl = document.getElementById("tf-toast");
+  let toastT = 0;
+  const toast = msg => {
+    if (!toastEl || !msg) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toastEl.classList.remove("show"), 2000);
+  };
+  const copyTxt = async (val, okMsg) => {
+    if (!val) { toast("Nothing to copy"); return; }
+    try { await navigator.clipboard.writeText(val); toast(okMsg || "Copied!"); }
+    catch { toast("Clipboard unavailable"); }
+  };
+
+  // 1. FX Mode Toggle (Ultra 120Hz / Minimal)
+  const fxBtn = document.getElementById("fxToggle");
+  if (fxBtn) {
+    let min = false;
+    try { min = localStorage.getItem("tf_idx_fx_min") === "1"; } catch {}
+    const syncFx = () => {
+      document.body.classList.toggle("fx-minimal", min);
+      fxBtn.setAttribute("aria-pressed", String(!min));
+    };
+    syncFx();
+    fxBtn.addEventListener("click", () => {
+      min = !min;
+      try { localStorage.setItem("tf_idx_fx_min", min ? "1" : "0"); } catch {}
+      syncFx();
+      toast(min ? "FX: Minimal mode" : "FX: Ultra 120Hz mode");
+    });
+  }
+
+  // 2. Live Dino Telemetry Sync (Best + Speed)
+  const scoreEl = document.getElementById("score");
+  const bestBadge = document.getElementById("dinoBestBadge");
+  const spdBadge = document.getElementById("dinoSpeedBadge");
+  if (scoreEl && bestBadge && spdBadge) {
+    const syncDinoStats = () => {
+      let b = 0;
+      try { b = Number(localStorage.getItem("trifactyse_dino_best")) || 0; } catch {}
+      const sc = Number(scoreEl.textContent) || 0;
+      const spd = (1 + Math.min(sc / 350, 0.8)).toFixed(1);
+      bestBadge.textContent = "BEST " + String(b).padStart(4, "0");
+      spdBadge.textContent = "SPEED " + spd + "×";
+    };
+    const mo = new MutationObserver(syncDinoStats);
+    mo.observe(scoreEl, {childList:true, characterData:true, subtree:true});
+    syncDinoStats();
+  }
+
+  // 3. Unlock Paste Button & Admin Show/Hide + Random Code
+  const pasteBtn = document.getElementById("pasteCodeBtn");
+  const secretIn = document.getElementById("secretCode");
+  if (pasteBtn && secretIn) {
+    pasteBtn.addEventListener("click", async () => {
+      try {
+        const t = await navigator.clipboard.readText();
+        secretIn.value = t.trim();
+        secretIn.focus();
+        toast("Code pasted!");
+      } catch { toast("Tap input to paste manually"); }
+    });
+  }
+  const toggleKey = document.getElementById("toggleKeyBtn");
+  const adminKey = document.getElementById("adminKey");
+  if (toggleKey && adminKey) {
+    toggleKey.addEventListener("click", () => {
+      const show = adminKey.type === "password";
+      adminKey.type = show ? "text" : "password";
+      toggleKey.textContent = show ? "Hide" : "Show";
+    });
+  }
+
+  // Helper: Generate unique access code TF-XXXX-XXXX
+  const makeCode = () => {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const chunk = n => Array.from({length:n}, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+    return "TF-" + chunk(4) + "-" + chunk(4);
+  };
+  const fillCode = document.getElementById("fillCodeBtn");
+  const newCodeIn = document.getElementById("newCode");
+  if (fillCode && newCodeIn) {
+    fillCode.addEventListener("click", () => {
+      newCodeIn.value = makeCode();
+      toast("Random code generated!");
+    });
+  }
+
+  // 4. Power Tools Deck Tabs
+  const ptTabs = document.getElementById("ptTabs");
+  if (ptTabs) {
+    ptTabs.addEventListener("click", e => {
+      const b = e.target.closest(".pt-tab");
+      if (!b) return;
+      const target = b.dataset.pt;
+      ptTabs.querySelectorAll(".pt-tab").forEach(x => x.classList.toggle("on", x === b));
+      document.querySelectorAll(".pt-panel").forEach(p => p.classList.toggle("on", p.id === "pt-" + target));
+    });
+  }
+
+  // Tool 1: Password Generator
+  const pgOut = document.getElementById("pgOut");
+  const pgLen = document.getElementById("pgLen");
+  const pgLenVal = document.getElementById("pgLenVal");
+  const pgUpper = document.getElementById("pgUpper");
+  const pgNum = document.getElementById("pgNum");
+  const pgSym = document.getElementById("pgSym");
+  const pgBar = document.getElementById("pgBar");
+  const pgStr = document.getElementById("pgStr");
+  const genPass = () => {
+    if (!pgOut || !pgLen) return;
+    const len = Number(pgLen.value) || 16;
+    if (pgLenVal) pgLenVal.textContent = String(len);
+    let pool = "abcdefghijklmnopqrstuvwxyz";
+    let score = 0;
+    if (pgUpper && pgUpper.checked) { pool += "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; score += 1; }
+    if (pgNum && pgNum.checked) { pool += "0123456789"; score += 1; }
+    if (pgSym && pgSym.checked) { pool += "!@#$%^&*()-_=+[]?"; score += 1; }
+    let out = "";
+    const arr = new Uint32Array(len);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+    else for (let i = 0; i < len; i++) arr[i] = Math.floor(Math.random() * 1e9);
+    for (let i = 0; i < len; i++) out += pool[arr[i] % pool.length];
+    pgOut.value = out;
+    const pct = Math.min(1, (len / 28) * 0.65 + (score / 3) * 0.35);
+    if (pgBar) pgBar.style.transform = "scaleX(" + pct.toFixed(2) + ")";
+    if (pgStr) pgStr.textContent = pct > 0.78 ? "ULTRA STRONG" : pct > 0.55 ? "STRONG" : "MODERATE";
+  };
+  if (pgLen) pgLen.addEventListener("input", genPass);
+  [pgUpper, pgNum, pgSym].forEach(el => el && el.addEventListener("change", genPass));
+  const pgGen = document.getElementById("pgGen");
+  if (pgGen) pgGen.addEventListener("click", () => { genPass(); toast("New password generated!"); });
+  const pgCopy = document.getElementById("pgCopy");
+  if (pgCopy) pgCopy.addEventListener("click", () => copyTxt(pgOut.value, "Password copied!"));
+  genPass();
+
+  // Tool 2: Text & Word Counter
+  const tcIn = document.getElementById("tcInput");
+  const updText = () => {
+    if (!tcIn) return;
+    const v = tcIn.value;
+    const trimmed = v.trim();
+    const w = trimmed ? trimmed.split(/\s+/).length : 0;
+    const lines = v ? v.split(/\n/).length : 0;
+    const sec = Math.round(w / 3.3);
+    document.getElementById("tcWords").textContent = String(w);
+    document.getElementById("tcChars").textContent = String(v.length);
+    document.getElementById("tcLines").textContent = String(lines);
+    document.getElementById("tcRead").textContent = sec + "s";
+  };
+  if (tcIn) {
+    tcIn.addEventListener("input", updText);
+    document.getElementById("tcUp").addEventListener("click", () => { tcIn.value = tcIn.value.toUpperCase(); updText(); toast("Converted to UPPERCASE"); });
+    document.getElementById("tcLow").addEventListener("click", () => { tcIn.value = tcIn.value.toLowerCase(); updText(); toast("Converted to lowercase"); });
+    document.getElementById("tcTrim").addEventListener("click", () => { tcIn.value = tcIn.value.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim(); updText(); toast("Extra spaces removed"); });
+    document.getElementById("tcCopy").addEventListener("click", () => copyTxt(tcIn.value, "Text copied!"));
+    document.getElementById("tcClear").addEventListener("click", () => { tcIn.value = ""; updText(); toast("Cleared"); });
+  }
+
+  // Tool 3: Auto-Saved Quick Notes
+  const qnIn = document.getElementById("qnInput");
+  const qnSt = document.getElementById("qnStatus");
+  if (qnIn) {
+    try { qnIn.value = localStorage.getItem("tf_quick_notes") || ""; } catch {}
+    qnIn.addEventListener("input", () => {
+      try { localStorage.setItem("tf_quick_notes", qnIn.value); } catch {}
+      if (qnSt) qnSt.textContent = "Saved · " + qnIn.value.length + " chars";
+    });
+    document.getElementById("qnCopy").addEventListener("click", () => copyTxt(qnIn.value, "Notes copied!"));
+    document.getElementById("qnClear").addEventListener("click", () => {
+      qnIn.value = "";
+      try { localStorage.removeItem("tf_quick_notes"); } catch {}
+      if (qnSt) qnSt.textContent = "Cleared";
+      toast("Notes cleared");
+    });
+  }
+
+  // Tool 4: Access Code Generator
+  const acOut = document.getElementById("acOut");
+  if (acOut) {
+    acOut.value = makeCode();
+    document.getElementById("acGen").addEventListener("click", () => { acOut.value = makeCode(); toast("New access code ready!"); });
+    document.getElementById("acCopy").addEventListener("click", () => copyTxt(acOut.value, "Access code copied!"));
+    document.getElementById("acUse").addEventListener("click", () => {
+      const drw = document.getElementById("adminDrawer");
+      if (drw) drw.setAttribute("open", "");
+      if (newCodeIn) newCodeIn.value = acOut.value;
+      const adminSec = document.getElementById("admin");
+      if (adminSec) adminSec.scrollIntoView({behavior:"smooth"});
+      toast("Code sent to Admin Upload!");
+    });
+  }
+
+  // 5. Command Palette (Ctrl+K)
+  const cm = document.getElementById("cmdModal");
+  const co = document.getElementById("cmdOpen");
+  const cc = document.getElementById("cmdClose");
+  const cb = document.getElementById("cmdBackdrop");
+  const ci = document.getElementById("cmdInput");
+  const cl = document.getElementById("cmdList");
+  if (cm && ci && cl) {
+    const ITEMS = [
+      {l:"Open AI Studio", b:"AI", fn:() => { location.href = "ai.html"; }},
+      {l:"Open AI Chat", b:"AI", fn:() => { location.href = "ai.html#chat"; }},
+      {l:"Open AI Image Studio", b:"AI", fn:() => { location.href = "ai.html#images"; }},
+      {l:"Open AI Video Studio", b:"AI", fn:() => { location.href = "ai.html#videos"; }},
+      {l:"Open AI Voice Generator", b:"AI", fn:() => { location.href = "ai.html#voice"; }},
+      {l:"Open AI Background Remover", b:"AI", fn:() => { location.href = "ai.html#cutout"; }},
+      {l:"Open AI Photo Enhancer", b:"AI", fn:() => { location.href = "ai.html#enhance"; }},
+      {l:"Open 45 Free Media Hub", b:"AI", fn:() => { location.href = "ai.html#free"; }},
+      {l:"Play Dino Runner", b:"GAME", fn:() => { document.getElementById("game").scrollIntoView({behavior:"smooth"}); }},
+      {l:"Open Games Hub", b:"GAME", fn:() => { location.href = "game.html"; }},
+      {l:"Power Tools Deck", b:"TOOLS", fn:() => { document.getElementById("tools").scrollIntoView({behavior:"smooth"}); }},
+      {l:"Unlock Private File", b:"PORTAL", fn:() => { document.getElementById("files").scrollIntoView({behavior:"smooth"}); }},
+      {l:"Open Admin Upload", b:"ADMIN", fn:() => { const d = document.getElementById("adminDrawer"); if (d) d.setAttribute("open",""); document.getElementById("admin").scrollIntoView({behavior:"smooth"}); }},
+      {l:"Toggle Ultra / Minimal FX", b:"FX", fn:() => { if (fxBtn) fxBtn.click(); }}
+    ];
+    let sel = 0, filtered = ITEMS;
+    const renderCmd = () => {
+      const q = ci.value.trim().toLowerCase();
+      filtered = q ? ITEMS.filter(x => (x.l + " " + x.b).toLowerCase().includes(q)) : ITEMS;
+      if (sel >= filtered.length) sel = 0;
+      cl.innerHTML = filtered.map((it, i) =>
+        '<button type="button" class="cmd-item' + (i === sel ? ' on' : '') + '" data-i="' + i + '"><span>' + it.l + '</span><small>' + it.b + '</small></button>'
+      ).join("") || '<div style="padding:18px;text-align:center;color:#7e93b4;font-size:13px">No matching commands</div>';
+    };
+    const open = () => { cm.hidden = false; ci.value = ""; sel = 0; renderCmd(); setTimeout(() => ci.focus(), 20); };
+    const close = () => { cm.hidden = true; };
+    if (co) co.addEventListener("click", open);
+    if (cc) cc.addEventListener("click", close);
+    if (cb) cb.addEventListener("click", close);
+    ci.addEventListener("input", () => { sel = 0; renderCmd(); });
+    ci.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % Math.max(1, filtered.length); renderCmd(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + filtered.length) % Math.max(1, filtered.length); renderCmd(); }
+      else if (e.key === "Enter" && filtered[sel]) { e.preventDefault(); const fn = filtered[sel].fn; close(); fn(); }
+      else if (e.key === "Escape") close();
+    });
+    cl.addEventListener("click", e => {
+      const b = e.target.closest(".cmd-item");
+      if (!b) return;
+      const it = filtered[Number(b.dataset.i)];
+      if (it) { close(); it.fn(); }
+    });
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); cm.hidden ? open() : close(); }
+      else if (e.key === "Escape" && !cm.hidden) close();
+    });
+  }
+
+  // 6. Floating Back-to-Top button
+  const topBtn = document.getElementById("tf-top");
+  if (topBtn) {
+    let raf = 0;
+    const chk = () => { raf = 0; topBtn.classList.toggle("show", window.scrollY > 420); };
+    window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(chk); }, {passive:true});
+    topBtn.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+    chk();
+  }
+
+  // 7. Gentle Desktop 3D Hover Tilt on Feature & Hub Cards
+  if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".feature, .more-games").forEach(card => {
+      let raf = 0, rx = 0, ry = 0;
+      card.addEventListener("pointermove", e => {
+        if (document.body.classList.contains("fx-minimal")) return;
+        const r = card.getBoundingClientRect();
+        rx = -((e.clientY - r.top) / r.height - 0.5) * 4;
+        ry = ((e.clientX - r.left) / r.width - 0.5) * 4;
+        if (!raf) raf = requestAnimationFrame(() => {
+          raf = 0;
+          card.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-4px)";
+        });
+      }, {passive:true});
+      card.addEventListener("pointerleave", () => { card.style.transform = ""; }, {passive:true});
+    });
+  }
+})();
+
+
+// ========================================
+// TRI-FACTYSE INDEX v5.5 ULTRA ENGINE
+// ========================================
+(() => {
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const toastEl = document.getElementById("tf-toast");
+  let tt = 0;
+  const toast = msg => {
+    if (!toastEl || !msg) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(tt);
+    tt = setTimeout(() => toastEl.classList.remove("show"), 2000);
+  };
+
+  // 1. Live Interactive Neural Constellation Canvas (60-120FPS, zero blur)
+  const cv = document.getElementById("tf-fx-net");
+  if (cv && !reduced) {
+    const cx = cv.getContext("2d");
+    let w = 0, h = 0, pts = [], mx = -999, my = -999, raf = 0;
+    const isMob = () => window.innerWidth < 680;
+    const init = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = isMob() ? 22 : 44;
+      pts = Array.from({length: count}, (_, i) => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        r: Math.random() * 1.6 + 0.8,
+        c: i % 2 === 0 ? "rgba(84,202,255," : "rgba(170,130,255,"
+      }));
+    };
+    const draw = () => {
+      raf = 0;
+      if (document.hidden || document.body.classList.contains("fx-minimal")) {
+        cx.clearRect(0, 0, w, h); return;
+      }
+      cx.clearRect(0, 0, w, h);
+      const linkD = isMob() ? 95 : 128;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        // subtle pointer attraction on desktop
+        if (!isMob() && mx > 0) {
+          const dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy);
+          if (d < 150 && d > 1) { p.x += dx * 0.0022; p.y += dy * 0.0022; }
+        }
+        cx.fillStyle = p.c + "0.75)";
+        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2); cx.fill();
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j];
+          const dx = p.x - q.x, dy = p.y - q.y, dist = Math.hypot(dx, dy);
+          if (dist < linkD) {
+            const a = (1 - dist / linkD) * 0.24;
+            cx.strokeStyle = "rgba(110,190,255," + a.toFixed(3) + ")";
+            cx.lineWidth = 0.8;
+            cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(q.x, q.y); cx.stroke();
+          }
+        }
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    window.addEventListener("resize", init, {passive:true});
+    window.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, {passive:true});
+    window.addEventListener("pointerleave", () => { mx = -999; my = -999; }, {passive:true});
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && !raf) raf = requestAnimationFrame(draw); });
+    const fxT = document.getElementById("fxToggle");
+    if (fxT) fxT.addEventListener("click", () => setTimeout(() => { if (!document.body.classList.contains("fx-minimal") && !raf) raf = requestAnimationFrame(draw); }, 30));
+    init();
+    draw();
+  }
+
+  // 2. Active Scroll Nav Highlight
+  const navLinks = [...document.querySelectorAll('header nav a[href^="#"]')];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if (sections.length) {
+    let sRaf = 0;
+    const spy = () => {
+      sRaf = 0;
+      const pos = window.scrollY + 140;
+      let cur = sections[0].id;
+      for (const s of sections) if (s.offsetTop <= pos) cur = s.id;
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+    };
+    window.addEventListener("scroll", () => { if (!sRaf) sRaf = requestAnimationFrame(spy); }, {passive:true});
+    spy();
+  }
+
+  // 3. Tool 5: Focus Timer (Pomodoro) with gentle Web Audio chime
+  const tmDisp = document.getElementById("tmDisplay");
+  const tmLbl = document.getElementById("tmLabel");
+  const tmStart = document.getElementById("tmStart");
+  const tmReset = document.getElementById("tmReset");
+  const tmRing = document.querySelector(".tm-ring");
+  if (tmDisp && tmStart && tmReset) {
+    let baseSec = 25 * 60, left = baseSec, tid = 0;
+    const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    const chime = () => {
+      try {
+        const A = window.AudioContext || window.webkitAudioContext;
+        if (!A) return;
+        const c = new A(), o = c.createOscillator(), g = c.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(660, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(990, c.currentTime + 0.28);
+        g.gain.setValueAtTime(0.12, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.7);
+        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.72);
+      } catch {}
+    };
+    const stop = () => {
+      clearInterval(tid); tid = 0;
+      tmStart.textContent = "▶ START";
+      if (tmRing) tmRing.classList.remove("running");
+    };
+    document.querySelectorAll(".tm-pre").forEach(b => {
+      b.addEventListener("click", () => {
+        stop();
+        document.querySelectorAll(".tm-pre").forEach(x => x.classList.toggle("on", x === b));
+        baseSec = Number(b.dataset.min) * 60;
+        left = baseSec;
+        tmDisp.textContent = fmt(left);
+        if (tmLbl) tmLbl.textContent = b.dataset.lbl;
+      });
+    });
+    tmStart.addEventListener("click", () => {
+      if (tid) { stop(); return; }
+      if (left <= 0) left = baseSec;
+      tmStart.textContent = "⏸ PAUSE";
+      if (tmRing) tmRing.classList.add("running");
+      tid = setInterval(() => {
+        left--;
+        tmDisp.textContent = fmt(Math.max(0, left));
+        if (left <= 0) { stop(); chime(); toast("⏱️ Session complete!"); }
+      }, 1000);
+    });
+    tmReset.addEventListener("click", () => { stop(); left = baseSec; tmDisp.textContent = fmt(left); toast("Timer reset"); });
+  }
+
+  // 4. Tool 6: Instant QR Code Generator
+  const qrIn = document.getElementById("qrInput");
+  const qrGen = document.getElementById("qrGen");
+  const qrStage = document.getElementById("qrStage");
+  const qrImg = document.getElementById("qrImg");
+  const qrOpen = document.getElementById("qrOpen");
+  if (qrIn && qrGen && qrStage && qrImg) {
+    const makeQr = () => {
+      const val = (qrIn.value || "https://trifactyse.pages.dev/").trim();
+      const url = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=" + encodeURIComponent(val);
+      qrImg.src = url;
+      if (qrOpen) qrOpen.href = url;
+      qrStage.hidden = false;
+      toast("📱 QR code created!");
+    };
+    qrGen.addEventListener("click", makeQr);
+    qrIn.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); makeQr(); } });
+  }
+})();
+
+</script>
+</body>
+</html>

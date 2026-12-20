@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:trifactyse.pages.dev:skills:site-guide",
+      "displayName": "TRI-FACTYSE site guide",
+      "description": "Where to find the Dino Runner game, the AI tools and the games hub on TRI-FACTYSE.",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://trifactyse.pages.dev/site-guide.md",
+      "representativeQueries": [
+        "What AI tools does TRI-FACTYSE offer?",
+        "Where can I generate AI images, videos or voice on TRI-FACTYSE?",
+        "Which games can I play on TRI-FACTYSE?",
+        "How do I open a private file on TRI-FACTYSE?"
+      ],
+      "tags": ["ai-tools", "games", "website"],
+      "version": "1.0.0"
+    }
+  ]
+}

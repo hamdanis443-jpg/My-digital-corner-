@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040714">
+<title>TRI-FACTYSE Arcade — Instant Games</title>
+<meta name="description" content="Free instant browser games from TRI-FACTYSE Arcade. Play Umbrella Sky Glide now; Endless Runner, Neon Racing, Brick Breaker, 2048 and more are on the way.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2370eaff'/%3E%3Cstop offset='.5' stop-color='%232364ff'/%3E%3Cstop offset='1' stop-color='%23804aff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='900' text-anchor='middle' fill='%23fff' font-family='Arial,sans-serif'%3ET%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#040714;
+  --card:#0a1228;
+  --card-2:#0f1936;
+  --blue:#42baff;
+  --cyan:#6ce5ff;
+  --purple:#9271ff;
+  --violet:#b68cff;
+  --emerald:#10e898;
+  --gold:#ffcc4d;
+  --pink:#ff4fa3;
+  --text:#f4f8ff;
+  --muted:#8fa7cb;
+  --border:rgba(116,178,255,.20);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ff:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--text);font-family:var(--ff);overscroll-behavior-y:none}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(820px 440px at 15% -10%,rgba(66,186,255,.17),transparent 62%),
+    radial-gradient(760px 420px at 85% 0%,rgba(146,113,255,.18),transparent 60%),
+    var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+body.fx-min #tf-fx{opacity:.18}
+body.fx-min svg [class*="a-"]{animation-play-state:paused!important}
+
+#tf-fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85;transition:opacity .3s}
+
+/* Slim Sticky Header */
+.hdr{
+  position:sticky;top:0;z-index:100;
+  background:rgba(4,7,20,.95);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 6px 22px rgba(0,0,0,.45);
+}
+.hdr-in{
+  max-width:1120px;margin:0 auto;padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);min-width:0}
+.brand{perspective:320px}
+.logo-icon{
+  width:41px;height:41px;border-radius:13px;display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(135deg,#70eaff,#2364ff,#804aff);
+  box-shadow:0 0 24px rgba(53,170,255,.45),inset 0 1px 0 rgba(255,255,255,.35);
+  font-family:var(--ff);font-size:23px;font-weight:900;color:#fff;
+  user-select:none;-webkit-user-select:none;
+  animation:logoMove 2s ease-in-out infinite;
+}
+@keyframes logoMove{0%,100%{transform:rotateY(0) rotate(-5deg)}50%{transform:rotateY(180deg) rotate(5deg)}}
+  50%{box-shadow:0 0 20px rgba(146,113,255,.55)}
+}
+.brand-name{font-family:var(--ff);font-size:13.5px;font-weight:800;letter-spacing:.07em;line-height:1.05;white-space:nowrap}
+.brand-sub{font-size:9.5px;font-weight:700;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:6px}
+.nbtn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:7px 11px;border-radius:9px;border:1px solid var(--border);
+  background:rgba(13,22,48,.92);color:var(--text);font-size:12px;font-weight:600;
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:border-color .18s,transform .18s var(--ease),background .18s;
+}
+.nbtn:hover{border-color:var(--cyan);background:rgba(22,36,74,.96);transform:translateY(-1px)}
+.nbtn.ai{border-color:rgba(108,229,255,.45);background:linear-gradient(135deg,rgba(66,186,255,.18),rgba(146,113,255,.24))}
+.nbtn.on{border-color:rgba(16,232,152,.5);color:var(--emerald)}
+
+/* Main Container — Compact Above-The-Fold Layout */
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:16px 14px 48px}
+
+/* Compact Top Bar (Title + Search + Random in ONE tight row) */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:11px;
+}
+.title-grp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.title-grp h1{
+  font-family:var(--ff);font-size:clamp(1.35rem,3vw,1.85rem);font-weight:900;
+  letter-spacing:.05em;line-height:1;
+  background:linear-gradient(110deg,#fff 10%,var(--cyan) 50%,var(--violet) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.live-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;
+  background:rgba(16,232,152,.11);border:1px solid rgba(16,232,152,.42);color:var(--emerald);
+}
+.live-pill i{width:6px;height:6px;border-radius:50%;background:var(--emerald);animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+
+.top-controls{display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end;min-width:220px}
+.sbox{position:relative;flex:1;max-width:280px}
+.sbox input{
+  width:100%;padding:8px 12px 8px 32px;border-radius:10px;
+  border:1px solid var(--border);background:rgba(7,13,30,.94);
+  color:var(--text);font-size:12.5px;outline:none;transition:border-color .18s;
+}
+.sbox input:focus{border-color:var(--cyan)}
+.sbox span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+
+/* Category Pills */
+.pills{
+  display:flex;align-items:center;gap:6px;
+  overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px;
+}
+.pills::-webkit-scrollbar{display:none}
+.pill{
+  flex-shrink:0;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--border);background:rgba(12,21,46,.9);
+  color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;
+  transition:all .16s var(--ease);
+}
+.pill:hover{color:#fff;border-color:rgba(108,229,255,.45)}
+.pill.active{
+  background:linear-gradient(135deg,rgba(66,186,255,.26),rgba(146,113,255,.32));
+  border-color:var(--cyan);color:#fff;box-shadow:0 0 12px rgba(66,186,255,.22);
+}
+
+/* ===== COMPACT INSTANT-PLAY GAME GRID (4-Col PC / 2-Col Mobile!) ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+}
+@keyframes popTile{
+  from{opacity:0;transform:translateY(14px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.gcard{
+  position:relative;display:flex;flex-direction:column;
+  background:linear-gradient(165deg,#0c1634,#080e22);
+  border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 22px rgba(0,0,0,.38);
+  transition:transform .22s var(--ease),border-color .22s,box-shadow .22s;
+  animation:popTile .42s var(--ease) both;
+}
+.gcard:nth-child(2){animation-delay:.04s}
+.gcard:nth-child(3){animation-delay:.08s}
+.gcard:nth-child(4){animation-delay:.12s}
+.gcard:nth-child(5){animation-delay:.16s}
+.gcard:nth-child(6){animation-delay:.20s}
+.gcard:nth-child(7){animation-delay:.24s}
+.gcard:nth-child(8){animation-delay:.28s}
+
+.gcard:hover{
+  transform:translateY(-5px) scale(1.015);
+  border-color:var(--accent,var(--cyan));
+  box-shadow:0 16px 32px rgba(0,0,0,.52),0 0 18px rgba(108,229,255,.16);
+}
+.gcard.is-live{
+  border-color:rgba(16,232,152,.55);
+  box-shadow:0 10px 26px rgba(0,0,0,.44),0 0 16px rgba(16,232,152,.14);
+}
+.gcard.is-live:hover{border-color:var(--emerald);box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 24px rgba(16,232,152,.28)}
+.gcard.hidden{display:none}
+
+/* Compact Visual Stage */
+.gstage{
+  position:relative;height:118px;width:100%;
+  display:grid;place-items:center;
+  background:var(--stage-bg,#0a1632);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  overflow:hidden;
+}
+.gstage::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:18px 18px;pointer-events:none;
+}
+.gstage svg.emblem{
+  position:relative;z-index:2;width:88px;height:88px;
+  transition:transform .28s var(--ease);
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.48));
+}
+.gcard:hover .gstage svg.emblem{transform:scale(1.12) rotate(-2deg)}
+
+.tag{
+  position:absolute;top:8px;left:8px;z-index:4;
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 7px;border-radius:999px;
+  font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+}
+.tag.live{background:rgba(4,28,20,.95);border:1px solid var(--emerald);color:var(--emerald)}
+.tag.live i{width:5px;height:5px;border-radius:50%;background:var(--emerald);animation:blink 1.2s infinite}
+.tag.soon{background:rgba(8,14,34,.92);border:1px solid rgba(146,113,255,.45);color:#d7c9ff}
+
+.bm{
+  position:absolute;top:7px;right:7px;z-index:4;
+  width:26px;height:26px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(4,9,22,.9);
+  color:var(--muted);font-size:13px;cursor:pointer;display:grid;place-items:center;
+  transition:all .16s var(--ease);
+}
+.bm:hover,.bm.saved{border-color:var(--gold);color:var(--gold);background:rgba(255,204,77,.16)}
+
+/* Compact Info Footer */
+.ginfo{padding:11px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gtitle-wrap h2{
+  font-family:var(--ff);font-size:12.8px;font-weight:800;
+  letter-spacing:.03em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.gtitle-wrap span{
+  font-size:10.5px;font-weight:600;color:var(--accent,var(--cyan));
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.gbtn{
+  width:100%;padding:8px 10px;border-radius:10px;
+  font-size:11.5px;font-weight:800;letter-spacing:.05em;
+  text-decoration:none;text-align:center;cursor:pointer;
+  border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  transition:transform .18s var(--ease),box-shadow .18s,border-color .18s,background .18s;
+}
+.gbtn.play{
+  background:linear-gradient(135deg,#059669,#10b981,#06b6d4);
+  color:#021810;box-shadow:0 5px 14px rgba(16,232,152,.28);
+}
+.gbtn.play:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(16,232,152,.45)}
+.gbtn.soon{
+  background:rgba(19,31,66,.92);border-color:var(--border);color:#d7e6ff;
+}
+.gbtn.soon:hover{border-color:var(--accent,var(--cyan));color:#fff;background:rgba(28,46,94,.98)}
+
+/* 8th Balanced Tile: More Coming */
+.gcard.more-tile{
+  border-style:dashed;border-color:rgba(108,229,255,.35);
+  background:linear-gradient(160deg,rgba(12,20,46,.82),rgba(20,12,48,.82));
+  justify-content:center;align-items:center;text-align:center;padding:16px 12px;gap:8px;
+}
+.gcard.more-tile svg{width:54px;height:54px}
+.gcard.more-tile h2{font-family:var(--ff);font-size:12.5px;color:var(--cyan)}
+.gcard.more-tile p{font-size:11px;color:var(--muted)}
+
+.empty{
+  display:none;grid-column:1 / -1;text-align:center;padding:30px 16px;
+  border-radius:14px;border:1px dashed var(--border);background:rgba(9,16,36,.72);
+}
+.empty.show{display:block}
+
+/* SVG Animations */
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pulseG{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes driftX{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes dashRun{to{stroke-dashoffset:-24}}
+.a-float{animation:floatY 2.5s ease-in-out infinite;transform-origin:center}
+.a-spin{animation:spinSlow 16s linear infinite;transform-origin:center}
+.a-pulse{animation:pulseG 1.8s ease-in-out infinite}
+.a-drift{animation:driftX 3s ease-in-out infinite}
+.a-dash{animation:dashRun 1.3s linear infinite}
+
+/* ===== COMPACT QUICK POWER TOOLS BAR + COLLAPSIBLE CONSOLE ===== */
+.pt-strip{
+  margin-top:18px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(10,18,42,.97),rgba(14,10,36,.97));
+  border:1px solid rgba(108,229,255,.3);
+  box-shadow:0 12px 32px rgba(0,0,0,.44);
+}
+.pt-head{
+  padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(90deg,rgba(66,186,255,.09),rgba(146,113,255,.1));
+  border-bottom:1px solid rgba(116,178,255,.14);
+}
+.pt-label{display:flex;align-items:center;gap:8px;font-family:var(--ff);font-size:12.5px;font-weight:800;letter-spacing:.05em;color:#fff}
+.pt-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.pt-chips::-webkit-scrollbar{display:none}
+.pt-chip-btn{
+  flex-shrink:0;padding:6px 11px;border-radius:9px;
+  border:1px solid var(--border);background:rgba(6,11,26,.9);
+  color:var(--muted);font-size:11.5px;font-weight:700;cursor:pointer;
+  transition:all .16s var(--ease);
+}
+.pt-chip-btn:hover{color:#fff;border-color:var(--cyan)}
+.pt-chip-btn.active{
+  background:linear-gradient(135deg,rgba(66,186,255,.26),rgba(146,113,255,.32));
+  border-color:var(--cyan);color:#fff;
+}
+
+.pt-panel{display:none;padding:14px}
+.pt-panel.open{display:block;animation:popTile .22s var(--ease)}
+.pt-pane{display:none}
+.pt-pane.active{display:block}
+.pt-note{font-size:12px;color:var(--muted);margin-bottom:10px}
+
+.react-pad{
+  height:124px;border-radius:13px;border:2px solid var(--border);
+  background:linear-gradient(135deg,#0d1b3f,#161344);
+  display:grid;place-items:center;text-align:center;cursor:pointer;user-select:none;padding:12px;
+}
+.react-pad.wait{background:linear-gradient(135deg,#521228,#761838);border-color:#ff4f7a}
+.react-pad.go{background:linear-gradient(135deg,#065f46,#059669);border-color:var(--emerald)}
+.react-pad strong{font-family:var(--ff);font-size:18px;display:block}
+.react-pad span{font-size:12px;color:rgba(255,255,255,.85)}
+
+.cps-pad{
+  height:112px;width:100%;border-radius:13px;border:2px solid rgba(108,229,255,.45);
+  background:linear-gradient(135deg,#0c193c,#1a124a);color:#fff;
+  font-family:var(--ff);font-size:17px;font-weight:800;cursor:pointer;
+}
+.cps-pad:active{transform:scale(.98);border-color:var(--emerald)}
+.cps-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:9px}
+.cps-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink))}
+
+.metrics{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.metric{padding:6px 11px;border-radius:8px;background:rgba(5,10,24,.92);border:1px solid var(--border);font-size:11.5px;color:var(--muted)}
+.metric b{color:#fff;font-family:var(--ff);font-size:12px;margin-left:4px}
+
+.tag-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.tag-card{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border-radius:10px;background:rgba(6,12,28,.95);border:1px solid var(--border)}
+.tag-card span{font-family:var(--ff);font-size:11.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+
+.chal-box{
+  padding:14px;border-radius:12px;border:1px solid rgba(182,140,255,.38);
+  background:linear-gradient(135deg,rgba(20,14,54,.95),rgba(9,20,46,.95));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.chal-game{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.chal-text{font-family:var(--ff);font-size:13.5px;font-weight:700;color:#fff;margin-top:3px}
+
+.kb-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.keycap{
+  min-width:42px;height:40px;padding:0 10px;border-radius:9px;
+  display:grid;place-items:center;font-family:var(--ff);font-size:12px;font-weight:700;
+  border:1px solid var(--border);border-bottom-width:3px;background:rgba(13,22,48,.96);color:var(--text);cursor:pointer;
+}
+.keycap.lit{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#040714;border-color:#fff;transform:translateY(2px)}
+
+.sfx-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.sfx-btn{
+  padding:11px 6px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(13,22,48,.95);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .15s var(--ease);
+}
+.sfx-btn:hover{border-color:var(--cyan);transform:translateY(-2px)}
+
+/* Modal */
+.modal{
+  position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;
+  padding:16px;background:rgba(2,4,12,.86);
+}
+.modal.open{display:flex}
+.mcard{
+  width:100%;max-width:410px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(165deg,#0b1533,#0e0b2e);
+  border:1px solid rgba(108,229,255,.45);
+  box-shadow:0 24px 64px rgba(0,0,0,.74);
+  animation:popTile .2s var(--ease);
+}
+.mstage{height:148px;display:grid;place-items:center;position:relative;border-bottom:1px solid var(--border)}
+.mstage svg{width:110px;height:110px}
+.mclose{
+  position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:8px;
+  border:1px solid var(--border);background:rgba(4,7,20,.92);color:#fff;font-size:16px;cursor:pointer;
+}
+.mbody{padding:16px}
+.mbody h3{font-family:var(--ff);font-size:17px;margin:2px 0 6px}
+.mbody p{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.mspecs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px}
+.mspec{padding:8px 10px;border-radius:9px;background:rgba(4,8,20,.88);border:1px solid var(--border);font-size:11.5px}
+.mspec span{display:block;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:20px;z-index:900;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  padding:8px 16px;border-radius:999px;background:rgba(8,16,38,.98);border:1px solid var(--cyan);
+  color:#fff;font-size:12px;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.55);
+  transition:all .2s var(--ease);white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{
+  position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:12px 14px 28px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:11.5px;color:var(--muted);border-top:1px solid rgba(116,178,255,.14);
+}
+footer a{color:var(--muted);text-decoration:none;font-weight:600}
+footer a:hover{color:var(--cyan)}
+
+@media(max-width:860px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+  .tag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sfx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:580px){
+  .hdr-in{padding:9px 11px}
+  .nbtn .hide-sm{display:none}
+  .wrap{padding:12px 11px 40px}
+  .top-controls{min-width:100%}
+  .sbox{max-width:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .gstage{height:98px}
+  .gstage svg.emblem{width:76px;height:76px}
+  .ginfo{padding:9px;gap:6px}
+  .gtitle-wrap h2{font-size:11.2px}
+  .gbtn{padding:7px 8px;font-size:10.5px}
+  footer{justify-content:center;text-align:center}
+}
+
+.t-display{
+  font-family:var(--ff);font-size:clamp(1.6rem,4vw,2.3rem);font-weight:900;
+  color:var(--cyan);text-align:center;padding:12px;border-radius:12px;
+  background:rgba(5,10,24,.95);border:1px solid var(--border);letter-spacing:.06em;margin-bottom:10px;
+}
+.laps{max-height:84px;overflow-y:auto;font-size:11.5px;color:var(--muted);margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.lap-row{display:flex;justify-content:space-between;padding:4px 10px;border-radius:7px;background:rgba(12,21,46,.7)}
+.calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.calc-grid label{display:flex;flex-direction:column;gap:4px;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.calc-grid input{
+  padding:8px 10px;border-radius:9px;border:1px solid var(--border);
+  background:rgba(5,10,24,.95);color:#fff;font-family:var(--ff);font-size:13px;outline:none;
+}
+.calc-grid input:focus{border-color:var(--cyan)}
+.flip-stage{
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  padding:14px;border-radius:12px;background:rgba(5,10,24,.92);border:1px solid var(--border);margin-bottom:10px;
+}
+.flip-badge{
+  min-width:120px;height:64px;padding:0 16px;border-radius:14px;
+  display:grid;place-items:center;font-family:var(--ff);font-size:18px;font-weight:900;
+  background:linear-gradient(135deg,#12224d,#241554);border:2px solid var(--cyan);color:#fff;
+  transition:transform .28s var(--ease);
+}
+.flip-badge.spin{transform:rotateY(360deg) scale(1.08)}
+.theme-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.theme-btn{
+  padding:10px 8px;border-radius:11px;border:1px solid var(--border);background:rgba(12,21,46,.92);
+  color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;
+  transition:all .16s var(--ease);
+}
+.theme-btn:hover,.theme-btn.active{border-color:var(--cyan);transform:translateY(-2px)}
+.theme-dot{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.45)}
+@media(max-width:580px){
+  .logo-icon{width:36px;height:36px;font-size:20px;border-radius:11px}
+  .calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.gcard::after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  border:1px solid transparent;transition:border-color .22s;
+}
+.gcard:hover::after{border-color:rgba(255,255,255,.16)}
+
+footer a{display:inline-block;min-height:24px;padding:4px 6px}
+</style>
+</head>
+<body>
+<canvas id="tf-fx" aria-hidden="true"></canvas>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="/">
+      <div class="logo-icon">T</div>
+      <div>
+        <div class="brand-name">TRI-FACTYSE</div>
+        <div class="brand-sub">Arcade</div>
+      </div>
+    </a>
+    <nav class="nav" aria-label="Navigation">
+      <a class="nbtn" href="/" aria-label="Home">← <span class="hide-sm">Home</span></a>
+      <a class="nbtn ai" href="ai.html" aria-label="AI Studio">✦ <span class="hide-sm">AI Studio</span></a>
+      <button class="nbtn on" type="button" id="fxBtn">FX</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- COMPACT ONE-ROW HEADER (Games sit IMMEDIATELY above the fold!) -->
+  <div class="topbar">
+    <div class="title-grp">
+      <h1>ARCADE</h1>
+      <span class="live-pill"><i></i>7 Games · 1 Live</span>
+    </div>
+    <div class="top-controls">
+      <div class="sbox">
+        <span>🔍</span>
+        <input type="search" id="searchInput" aria-label="Search games" placeholder="Find a game…" autocomplete="off">
+      </div>
+      <button class="nbtn" type="button" id="randBtn">🎲 Random</button>
+    </div>
+  </div>
+
+  <!-- QUICK FILTER PILLS -->
+  <div class="pills" id="filterBar" role="group" aria-label="Filter games">
+    <button class="pill active" type="button" data-filter="all">All (7)</button>
+    <button class="pill" type="button" data-filter="playable">● Live (1)</button>
+    <button class="pill" type="button" data-filter="adventure">Adventure</button>
+    <button class="pill" type="button" data-filter="runner">Runner</button>
+    <button class="pill" type="button" data-filter="arcade">Arcade</button>
+    <button class="pill" type="button" data-filter="racing">Racing</button>
+    <button class="pill" type="button" data-filter="puzzle">Puzzle</button>
+    <button class="pill" type="button" data-filter="saved">★ Saved (<span id="savedCnt">0</span>)</button>
+  </div>
+
+  <!-- COMPACT 4x2 GAME GRID (2x4 on Mobile!) -->
+  <div class="grid" id="gameGrid">
+    <!-- 1. UMBRELLA SKY GLIDE (UNIQUE — ONLY ONCE!) -->
+    <article class="gcard is-live" data-game="umbrella" data-title="umbrella sky glide" data-cat="adventure" data-status="playable" style="--accent:#10e898;--stage-bg:radial-gradient(circle at 50% 35%,#0e4f68,#061524)">
+      <div class="gstage">
+        <span class="tag live"><i></i>Live</span>
+        <button class="bm" type="button" data-bm="umbrella" aria-label="Save Umbrella Sky Glide">☆</button>
+        <svg class="emblem" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Umbrella Sky Glide logo">
+          <defs>
+            <linearGradient id="uSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="100%" stop-color="#ff9f43"/></linearGradient>
+            <linearGradient id="uCanL" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38f9d7"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient>
+            <linearGradient id="uCanM" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+            <linearGradient id="uCanR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+          </defs>
+          <circle cx="96" cy="38" r="14" fill="url(#uSun)" class="a-pulse"/>
+          <g class="a-drift" opacity=".9"><path d="M16 98h36a9 9 0 0 0 0-18 12 12 0 0 0-22-4 8 8 0 0 0-14 22Z" fill="#e0f7ff"/></g>
+          <path d="M20 66c14-4 22-2 30-7" stroke="#6ce5ff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5" class="a-dash"/>
+          <path d="M88 80c12-2 20-1 28-6" stroke="#10e898" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5" class="a-dash"/>
+          <g class="a-float"><g transform="rotate(-12 70 68)">
+            <path d="M70 64v30c0 6-9 6-9 0" stroke="#fde68a" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="70" cy="24" r="3.5" fill="#fff"/>
+            <path d="M28 60C30 34 50 24 70 24s40 10 42 36c-7-4-14-4-20 0-7-4-14-4-22 0-7-4-14-4-22 0-6-4-13-4-20 0Z" fill="url(#uCanL)" stroke="#fff" stroke-width="1.8"/>
+            <path d="M52 60c2-22 9-36 18-36s16 14 18 36c-6-4-12-4-18 0-6-4-12-4-18 0Z" fill="url(#uCanM)"/>
+            <path d="M88 60c-2-22-9-36-18-36 20 0 40 10 42 36-7-4-14-4-24 0Z" fill="url(#uCanR)"/>
+          </g></g>
+        </svg>
+      </div>
+      <div class="ginfo">
+        <div class="gtitle-wrap">
+          <h2>UMBRELLA SKY GLIDE</h2>
+          <span>Adventure · Flight</span>
+        </div>
+        <a class="gbtn play" href="umbrella-game.html">▶ PLAY NOW</a>
+      </div>
+    </article>
+
+    <!-- 2. ENDLESS RUNNER -->
+    <article class="gcard" data-game="runner" data-title="endless runner" data-cat="runner" data-status="soon" style="--accent:#42baff;--stage-bg:radial-gradient(circle at 50% 35%,#173270,#070e24)">
+      <div class="gstage">
+        <span class="tag soon">Soon</span>
+        <button class="bm" type="button" data-bm="runner" aria-label="Save Endless Runner">☆</button>
+        <svg class="emblem" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Endless Runner logo">
+          <ellipse cx="70" cy="40" rx="22" ry="9" fill="#ff8a3d" opacity=".45" class="a-pulse"/>
+          <polygon points="60,46 80,46 122,124 18,124" fill="rgba(66,186,255,.22)" stroke="#6ce5ff" stroke-width="1.8"/>
+          <line x1="66" y1="46" x2="52" y2="124" stroke="#fff" stroke-width="2" stroke-dasharray="7 6" class="a-dash"/>
+          <line x1="74" y1="46" x2="88" y2="124" stroke="#fff" stroke-width="2" stroke-dasharray="7 6" class="a-dash"/>
+          <path d="M38 78h64" stroke="#ff4fa3" stroke-width="3.2" stroke-linecap="round"/>
+          <g class="a-float">
+            <circle cx="73" cy="54" r="9" fill="#fff"/>
+            <path d="M71 65l-10 19 11 5-6 19" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M70 67l14 10 9-5" stroke="#ff8a3d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M62 72l-14 4-6 10" stroke="#6ce5ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M74 87l14 14-2 10" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ginfo">
+        <div class="gtitle-wrap">
+          <h2>ENDLESS RUNNER</h2>
+          <span>Runner · Reflex</span>
+        </div>
+        <button class="gbtn soon" type="button" data-info="runner">Preview</button>
+      </div>
+    </article>
+
+    <!-- 3. SKY HOPPER -->
+    <article class="gcard" data-game="hopper" data-title="sky hopper" data-cat="arcade" data-status="soon" style="--accent:#ffcc4d;--stage-bg:radial-gradient(circle at 50% 35%,#1e4d78,#09162d)">
+      <div class="gstage">
+        <span class="tag soon">Soon</span>
+        <button class="bm" type="button" data-bm="hopper" aria-label="Save Sky Hopper">☆</button>
+        <svg class="emblem" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sky Hopper logo">
+          <rect x="94" y="16" width="20" height="36" rx="3" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/>
+          <rect x="89" y="46" width="30" height="10" rx="3" fill="#34d399" stroke="#a7f3d0" stroke-width="1.5"/>
+          <rect x="94" y="92" width="20" height="32" rx="3" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/>
+          <rect x="89" y="84" width="30" height="10" rx="3" fill="#34d399" stroke="#a7f3d0" stroke-width="1.5"/>
+          <polygon points="104,64 106,69 111,69.5 107,73 108.5,78 104,75 99.5,78 101,73 97,69.5 102,69" fill="#fef08a" class="a-pulse"/>
+          <g class="a-float">
+            <ellipse cx="56" cy="68" rx="23" ry="18" fill="#fbbf24" stroke="#fff" stroke-width="2"/>
+            <ellipse cx="47" cy="70" rx="10" ry="6.5" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.4" transform="rotate(-12 47 70)"/>
+            <circle cx="66" cy="62" r="5.5" fill="#fff"/>
+            <circle cx="68" cy="62" r="2.8" fill="#0f172a"/>
+            <polygon points="77,66 90,70 77,74" fill="#ff6b35" stroke="#fff" stroke-width="1.2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ginfo">
+        <div class="gtitle-wrap">
+          <h2>SKY HOPPER</h2>
+          <span>Arcade · Timing</span>
+        </div>
+        <button class="gbtn soon" type="button" data-info="hopper">Preview</button>
+      </div>
+    </article>
+
+    <!-- 4. NEON RACING -->
+    <article class="gcard" data-game="racing" data-title="neon racing" data-cat="racing" data-status="soon" style="--accent:#ff4fa3;--stage-bg:radial-gradient(circle at 50% 35%,#4a1270,#110621)">
+      <div class="gstage">
+        <span class="tag soon">Soon</span>
+        <button class="bm" type="button" data-bm="racing" aria-label="Save Neon Racing">☆</button>
+        <svg class="emblem" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Neon Racing logo">
+          <path d="M20 76a50 50 0 0 1 100 0" stroke="#ff4fa3" stroke-width="4.5" stroke-linecap="round"/>
+          <polygon points="56,64 84,64 128,124 12,124" fill="#160a33" stroke="#ff4fa3" stroke-width="1.6"/>
+          <line x1="70" y1="64" x2="70" y2="124" stroke="#00f5ff" stroke-width="2.2" stroke-dasharray="6 6" class="a-dash"/>
+          <g class="a-float">
+            <path d="M38 94l6-18c2-5 6-8 12-8h28c6 0 10 3 12 8l6 18 4 6v10H34V100l4-6Z" fill="#ec4899" stroke="#fff" stroke-width="1.8"/>
+            <path d="M48 78l4-8h36l4 8H48Z" fill="#0f172a" stroke="#6ce5ff" stroke-width="1.5"/>
+            <rect x="41" y="96" width="15" height="5" rx="2.5" fill="#fff" class="a-pulse"/>
+            <rect x="84" y="96" width="15" height="5" rx="2.5" fill="#fff" class="a-pulse"/>
+            <rect x="59" y="103" width="22" height="3.5" rx="1.7" fill="#00f5ff"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ginfo">
+        <div class="gtitle-wrap">
+          <h2>NEON RACING</h2>
+          <span>Racing · Speed</span>
+        </div>
+        <button class="gbtn soon" type="button" data-info="racing">Preview</button>
+      </div>
+    </article>
+
+    <!-- 5. BRICK BREAKER -->
+    <article class="gcard" data-game="brick" data-title="brick breaker" data-cat="arcade" data-status="soon" style="--accent:#b68cff;--stage-bg:radial-gradient(circle at 50% 35%,#2e2073,#0a0924)">
+      <div class="gstage">
+        <span class="tag soon">Soon</span>
+        <button class="bm" type="button" data-bm="brick" aria-label="Save Brick Breaker">☆</button>
+        <svg class="emblem" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brick Breaker logo">
+          <rect x="20" y="26" width="30" height="14" rx="3" fill="#ff4fa3" stroke="#fff" stroke-width="1.2"/>
+          <rect x="55" y="26" width="30" height="14" rx="3" fill="#ff8a3d" stroke="#fff" stroke-width="1.2"/>
+          <rect x="90" y="26" width="30" height="14" rx="3" fill="#ffcc4d" stroke="#fff" stroke-width="1.2"/>
+          <rect x="20" y="45" width="30" height="14" rx="3" fill="#10e898" stroke="#fff" stroke-width="1.2"/>
+          <rect x="90" y="45" width="30" height="14" rx="3" fill="#42baff" stroke="#fff" stroke-width="1.2"/>
+          <g class="a-pulse">
+            <polygon points="60,44 72,40 68,54 56,51" fill="#b68cff" stroke="#fff" stroke-width="1.2"/>
+            <polygon points="75,44 86,50 80,58 72,51" fill="#6ce5ff" stroke="#fff" stroke-width="1.2"/>
+          </g>
+          <path d="M50 108Q64 80 72 60" stroke="#ffcc4d" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+          <circle cx="72" cy="58" r="9" fill="#fff" stroke="#ffcc4d" stroke-width="2.6" class="a-pulse"/>
+          <g class="a-drift"><rect x="34" y="106" width="72" height="12" rx="6" fill="#42baff" stroke="#fff" stroke-width="1.6"/></g>
+        </svg>
+      </div>
+      <div class="ginfo">
+        <div class="gtitle-wrap">
+          <h2>BRICK BREAKER</h2>
+          <span>Arcade · Classic</span>
+        </div>
+        <button class="gbtn soon" type="button" data-info="brick">Preview</button>
+      </div>
+    </article>
+
+    <!-- 6. 2048 PUZZLE -->
+    <article class="gcard" data-game="g2048" data-title="2048 puzzle" data-cat="puzzle" data-status="soon" style="--accent:#ff9f43;--stage-bg:radial-gradient(circle at 50% 35%,#4a311e,#110d1f)">
+      <div class="gstage">
+        <span class="tag soon">Soon</span>
+        <button class="bm" type="button" data-bm="g2048" aria-label="Save 2048 Puzzle">☆</button>
+        <svg class="emblem" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2048 Puzzle logo">
+          <rect x="18" y="18" width="104" height="104" rx="18" fill="#0d0f24" stroke="#ff9f43" stroke-width="2.6"/>
+          <rect x="28" y="28" width="38" height="38" rx="9" fill="#38bdf8"/>
+          <text x="47" y="54" text-anchor="middle" fill="#061224" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-weight="900" font-size="19">2</text>
+          <rect x="74" y="28" width="38" height="38" rx="9" fill="#a855f7"/>
+          <text x="93" y="54" text-anchor="middle" fill="#fff" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-weight="900" font-size="19">4</text>
+          <rect x="28" y="74" width="38" height="38" rx="9" fill="#1e293b" stroke="#6ce5ff" stroke-width="1.6"/>
+          <text x="47" y="100" text-anchor="middle" fill="#6ce5ff" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-weight="900" font-size="19">8</text>
+          <g class="a-pulse">
+            <rect x="72" y="72" width="42" height="42" rx="10" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+            <text x="93" y="98" text-anchor="middle" fill="#1f0d02" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-weight="900" font-size="12.5">2048</text>
+          </g>
+        </svg>
+      </div>
+      <div class="ginfo">
+        <div class="gtitle-wrap">
+          <h2>2048 PUZZLE</h2>
+          <span>Puzzle · Logic</span>
+        </div>
+        <button class="gbtn soon" type="button" data-info="g2048">Preview</button>
+      </div>
+    </article>
+
+    <!-- 7. SPACE ADVENTURE -->
+    <article class="gcard" data-game="space" data-title="space adventure" data-cat="adventure" data-status="soon" style="--accent:#6ce5ff;--stage-bg:radial-gradient(circle at 50% 35%,#191d5e,#05071b)">
+      <div class="gstage">
+        <span class="tag soon">Soon</span>
+        <button class="bm" type="button" data-bm="space" aria-label="Save Space Adventure">☆</button>
+        <svg class="emblem" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Space Adventure logo">
+          <circle cx="70" cy="70" r="56" stroke="#6ce5ff" stroke-width="1.8" stroke-dasharray="7 7" opacity=".55" class="a-spin"/>
+          <circle cx="96" cy="50" r="16" fill="#a855f7"/>
+          <ellipse cx="96" cy="50" rx="26" ry="6.5" stroke="#6ce5ff" stroke-width="2.6" transform="rotate(-22 96 50)"/>
+          <g class="a-float" transform="rotate(-32 62 74)">
+            <path d="M55 96c2 14 7 22 7 22s5-8 7-22H55Z" fill="#ff8a3d" class="a-pulse"/>
+            <path d="M48 80l-14 16h18Z" fill="#ff4fa3" stroke="#fff" stroke-width="1.2"/>
+            <path d="M76 80l14 16H72Z" fill="#42baff" stroke="#fff" stroke-width="1.2"/>
+            <path d="M62 28c14 14 16 36 14 68H48c-2-32 0-54 14-68Z" fill="#f8fafc" stroke="#6ce5ff" stroke-width="1.8"/>
+            <circle cx="62" cy="58" r="7.5" fill="#0f172a" stroke="#6ce5ff" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ginfo">
+        <div class="gtitle-wrap">
+          <h2>SPACE ADVENTURE</h2>
+          <span>Adventure · Sci-Fi</span>
+        </div>
+        <button class="gbtn soon" type="button" data-info="space">Preview</button>
+      </div>
+    </article>
+
+    <!-- 8. SYMMETRIC "MORE COMING" TILE -->
+    <div class="gcard more-tile" id="moreTile">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="40" cy="40" r="32" stroke="#42baff" stroke-width="2" stroke-dasharray="6 6" class="a-spin"/>
+        <path d="M40 26v28M26 40h28" stroke="#6ce5ff" stroke-width="4" stroke-linecap="round" class="a-pulse"/>
+      </svg>
+      <h2>MORE COMING</h2>
+      <p>New mini-games dropping soon</p>
+      <button class="gbtn soon" type="button" id="moreRandBtn" style="margin-top:4px;max-width:140px">🎲 Pick One</button>
+    </div>
+
+    <div class="empty" id="emptyState">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:8px">No matching games found.</p>
+      <button class="nbtn" type="button" id="resetFilterBtn">Reset Filters</button>
+    </div>
+  </div>
+
+  <!-- COMPACT GAMER POWER TOOLS BAR (Click any chip to open right in place!) -->
+  <section class="pt-strip" id="tools">
+    <div class="pt-head">
+      <div class="pt-label">⚡ Power Tools</div>
+      <div class="pt-chips" id="ptChips">
+        <button class="pt-chip-btn" type="button" data-pt="react">⚡ Reaction</button>
+        <button class="pt-chip-btn" type="button" data-pt="cps">🔥 CPS</button>
+        <button class="pt-chip-btn" type="button" data-pt="tags">🏷️ Tags</button>
+        <button class="pt-chip-btn" type="button" data-pt="timer">⏱️ Timer</button>
+        <button class="pt-chip-btn" type="button" data-pt="stats">🎯 Win%</button>
+        <button class="pt-chip-btn" type="button" data-pt="flip">🪙 Flip</button>
+        <button class="pt-chip-btn" type="button" data-pt="keys">⌨️ Keys</button>
+        <button class="pt-chip-btn" type="button" data-pt="sfx">🔊 SFX</button>
+        <button class="pt-chip-btn" type="button" data-pt="theme">🎨 Theme</button>
+      </div>
+    </div>
+
+    <div class="pt-panel" id="ptPanel">
+      <!-- Reaction -->
+      <div class="pt-pane" id="pane-react">
+        <p class="pt-note">Tap when the box turns <b>green</b> to measure your reflex speed.</p>
+        <div class="react-pad" id="reactPad" role="button" tabindex="0">
+          <div><strong id="reactTitle">TAP TO START</strong><span id="reactSub">Milliseconds reflex test</span></div>
+        </div>
+        <div class="metrics">
+          <div class="metric">Last:<b id="reactLast">—</b></div>
+          <div class="metric">Best:<b id="reactBest">—</b></div>
+          <div class="metric">Rank:<b id="reactRank">—</b></div>
+        </div>
+      </div>
+
+      <!-- CPS -->
+      <div class="pt-pane" id="pane-cps">
+        <div class="metrics" style="margin-top:0;margin-bottom:8px">
+          <button class="nbtn on" type="button" data-dur="5">5s</button>
+          <button class="nbtn" type="button" data-dur="10">10s</button>
+          <button class="nbtn" type="button" id="cpsResetBtn">↻ Reset</button>
+        </div>
+        <button class="cps-pad" type="button" id="cpsPad">CLICK FAST TO START</button>
+        <div class="cps-bar"><div class="cps-fill" id="cpsFill"></div></div>
+        <div class="metrics">
+          <div class="metric">Time:<b id="cpsTime">5.0s</b></div>
+          <div class="metric">Clicks:<b id="cpsClicks">0</b></div>
+          <div class="metric">CPS:<b id="cpsScore">0.0</b></div>
+          <div class="metric">Best:<b id="cpsBest">0.0</b></div>
+        </div>
+      </div>
+
+      <!-- Gamertags -->
+      <div class="pt-pane" id="pane-tags">
+        <div class="metrics" style="margin-top:0">
+          <button class="nbtn on" type="button" data-vibe="cyber">Cyber</button>
+          <button class="nbtn" type="button" data-vibe="shadow">Shadow</button>
+          <button class="nbtn" type="button" data-vibe="royal">Royal</button>
+          <button class="nbtn" type="button" id="genTagsBtn">↻ New</button>
+        </div>
+        <div class="tag-grid" id="tagGrid"></div>
+      </div>
+
+      <!-- Speedrun Stopwatch -->
+      <div class="pt-pane" id="pane-timer">
+        <div class="t-display" id="swDisplay">00:00.00</div>
+        <div class="metrics" style="justify-content:center;margin-top:0">
+          <button class="nbtn on" type="button" id="swStartBtn">▶ Start</button>
+          <button class="nbtn" type="button" id="swLapBtn">⚑ Lap</button>
+          <button class="nbtn" type="button" id="swResetBtn">↻ Reset</button>
+        </div>
+        <div class="laps" id="swLaps"></div>
+      </div>
+
+      <!-- Win Rate & K/D Calculator -->
+      <div class="pt-pane" id="pane-stats">
+        <div class="calc-grid">
+          <label>Wins<input type="number" id="inWins" min="0" value="18"></label>
+          <label>Losses<input type="number" id="inLoss" min="0" value="6"></label>
+          <label>Kills<input type="number" id="inKills" min="0" value="94"></label>
+          <label>Deaths<input type="number" id="inDeaths" min="0" value="32"></label>
+        </div>
+        <div class="metrics" style="margin-top:0">
+          <div class="metric">Win Rate:<b id="outWin">75.0%</b></div>
+          <div class="metric">K/D:<b id="outKd">2.94</b></div>
+          <div class="metric">Matches:<b id="outTot">24</b></div>
+          <div class="metric">Tier:<b id="outTier">Elite</b></div>
+        </div>
+      </div>
+
+      <!-- Coin Flip & Dice Roller -->
+      <div class="pt-pane" id="pane-flip">
+        <div class="flip-stage">
+          <div class="flip-badge" id="flipResult">READY</div>
+        </div>
+        <div class="metrics" style="justify-content:center;margin-top:0">
+          <button class="nbtn on" type="button" id="coinBtn">🪙 Flip Coin</button>
+          <button class="nbtn" type="button" data-dice="6">🎲 D6</button>
+          <button class="nbtn" type="button" data-dice="12">🎲 D12</button>
+          <button class="nbtn" type="button" data-dice="20">🎲 D20</button>
+        </div>
+      </div>
+
+      <!-- Live Neon Theme Switcher -->
+      <div class="pt-pane" id="pane-theme">
+        <p class="pt-note">Switch the entire Arcade accent palette instantly.</p>
+        <div class="theme-grid">
+          <button class="theme-btn active" type="button" data-theme="cyber"><span class="theme-dot" style="background:linear-gradient(135deg,#42baff,#9271ff)"></span>Cyber</button>
+          <button class="theme-btn" type="button" data-theme="emerald"><span class="theme-dot" style="background:linear-gradient(135deg,#10e898,#06b6d4)"></span>Emerald</button>
+          <button class="theme-btn" type="button" data-theme="pink"><span class="theme-dot" style="background:linear-gradient(135deg,#ff4fa3,#a855f7)"></span>Hyper</button>
+          <button class="theme-btn" type="button" data-theme="gold"><span class="theme-dot" style="background:linear-gradient(135deg,#ffcc4d,#f97316)"></span>Solar</button>
+          <button class="theme-btn" type="button" data-theme="violet"><span class="theme-dot" style="background:linear-gradient(135deg,#c084fc,#3b82f6)"></span>Violet</button>
+        </div>
+      </div>
+  
+      <!-- Key Tester -->
+      <div class="pt-pane" id="pane-keys">
+        <div class="kb-row">
+          <div class="keycap" data-key="KeyW">W</div>
+          <div class="keycap" data-key="KeyA">A</div>
+          <div class="keycap" data-key="KeyS">S</div>
+          <div class="keycap" data-key="KeyD">D</div>
+          <div class="keycap" data-key="ArrowUp">↑</div>
+          <div class="keycap" data-key="ArrowDown">↓</div>
+          <div class="keycap" data-key="ArrowLeft">←</div>
+          <div class="keycap" data-key="ArrowRight">→</div>
+          <div class="keycap" data-key="Space">SPACE</div>
+        </div>
+        <p class="pt-note" style="text-align:center;margin-bottom:0" id="kbReadout">Press any key — Last: <b>None</b></p>
+      </div>
+
+      <!-- SFX -->
+      <div class="pt-pane" id="pane-sfx">
+        <div class="sfx-grid">
+          <button class="sfx-btn" type="button" data-sfx="coin"><span>🪙</span>Coin</button>
+          <button class="sfx-btn" type="button" data-sfx="jump"><span>🦘</span>Jump</button>
+          <button class="sfx-btn" type="button" data-sfx="laser"><span>⚡</span>Laser</button>
+          <button class="sfx-btn" type="button" data-sfx="power"><span>🌟</span>Power</button>
+          <button class="sfx-btn" type="button" data-sfx="hit"><span>💥</span>Hit</button>
+          <button class="sfx-btn" type="button" data-sfx="win"><span>🏆</span>Win</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PREVIEW MODAL -->
+<div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mcard">
+    <div class="mstage" id="mStage">
+      <button class="mclose" type="button" id="mClose" aria-label="Close">×</button>
+      <div id="mEmblem"></div>
+    </div>
+    <div class="mbody">
+      <span id="mCat" style="font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <div class="mspecs">
+        <div class="mspec"><span>Status</span><b id="mStatus"></b></div>
+        <div class="mspec"><span>Controls</span><b id="mControls"></b></div>
+      </div>
+      <div id="mActions"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <span>© <span id="yr"></span> <strong style="color:#fff">TRI-FACTYSE Arcade</strong></span>
+  <span style="display:flex;gap:14px">
+    <a href="/">Website</a>
+    <a href="ai.html">AI Studio</a>
+  </span>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  $('#yr').textContent = new Date().getFullYear();
+
+  let toastT;
+  function toast(msg) {
+    const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  /* Retro Web Audio SFX */
+  let ac = null;
+  function sfx(type = 'coin') {
+    try {
+      if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); }
+      if (!ac) return;
+      if (ac.state === 'suspended') ac.resume().catch(() => {});
+      const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.connect(g); g.connect(ac.destination);
+      if (type === 'coin') { o.type = 'sine'; o.frequency.setValueAtTime(980, t); o.frequency.setValueAtTime(1320, t + .06); g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.001, t + .18); o.start(t); o.stop(t + .19); }
+      else if (type === 'jump') { o.type = 'triangle'; o.frequency.setValueAtTime(300, t); o.frequency.exponentialRampToValueAtTime(760, t + .12); g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.001, t + .14); o.start(t); o.stop(t + .15); }
+      else if (type === 'laser') { o.type = 'sawtooth'; o.frequency.setValueAtTime(860, t); o.frequency.exponentialRampToValueAtTime(130, t + .16); g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.001, t + .17); o.start(t); o.stop(t + .18); }
+      else if (type === 'power') { o.type = 'triangle'; [523,659,784,1046].forEach((f,i)=>o.frequency.setValueAtTime(f,t+i*.05)); g.gain.setValueAtTime(.08,t); g.gain.exponentialRampToValueAtTime(.001,t+.26); o.start(t); o.stop(t+.27); }
+      else if (type === 'hit') { o.type = 'square'; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(55, t + .11); g.gain.setValueAtTime(.07, t); g.gain.exponentialRampToValueAtTime(.001, t + .12); o.start(t); o.stop(t + .13); }
+      else { o.type = 'triangle'; [523,659,784,1046,1318].forEach((f,i)=>o.frequency.setValueAtTime(f,t+i*.065)); g.gain.setValueAtTime(.09,t); g.gain.exponentialRampToValueAtTime(.001,t+.4); o.start(t); o.stop(t+.42); }
+    } catch {}
+  }
+
+  /* FX Toggle & Constellation Canvas */
+  let fxOn = true;
+  $('#fxBtn').addEventListener('click', e => {
+    fxOn = !fxOn; document.body.classList.toggle('fx-min', !fxOn);
+    e.currentTarget.classList.toggle('on', fxOn);
+    e.currentTarget.textContent = fxOn ? 'FX' : 'FX OFF';
+  });
+  const cv = $('#tf-fx'), cx = cv.getContext('2d');
+  let W = 0, H = 0, pts = [];
+  function resize() {
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    const n = Math.min(44, Math.max(16, Math.floor((W * H) / 30000)));
+    pts = Array.from({ length: n }, () => ({ x: Math.random()*W, y: Math.random()*H, vx:(Math.random()-.5)*.32, vy:(Math.random()-.5)*.32, r:Math.random()*1.6+.8 }));
+  }
+  resize(); addEventListener('resize', resize, { passive: true });
+  (function loop() {
+    if (fxOn && !document.hidden) {
+      cx.clearRect(0, 0, W, H);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i]; p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        cx.fillStyle = 'rgba(108,229,255,.55)'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI*2); cx.fill();
+        for (let j = i+1; j < pts.length; j++) {
+          const q = pts[j], d = (p.x-q.x)**2 + (p.y-q.y)**2;
+          if (d < 15000) { cx.strokeStyle = `rgba(108,229,255,${(1-d/15000)*.14})`; cx.lineWidth = .7; cx.beginPath(); cx.moveTo(p.x,p.y); cx.lineTo(q.x,q.y); cx.stroke(); }
+        }
+      }
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  /* Game Metadata */
+  const GAMES = {
+    umbrella: { title:'UMBRELLA SKY GLIDE', cat:'Adventure · Flight', status:'Live Now', controls:'Arrows / Touch', url:'umbrella-game.html', desc:'Catch updrafts, dodge storm clouds, and glide through open skies.' },
+    runner: { title:'ENDLESS RUNNER', cat:'Runner · Reflex', status:'Coming Soon', controls:'WASD / Swipe', desc:'Sprint 3-lane cyber tracks, dodge barriers, and grab coins.' },
+    hopper: { title:'SKY HOPPER', cat:'Arcade · Timing', status:'Coming Soon', controls:'Space / Tap', desc:'Time every tap to soar cleanly through neon arcade gates.' },
+    racing: { title:'NEON RACING', cat:'Racing · Speed', status:'Coming Soon', controls:'Arrows / Tilt', desc:'Drift synthwave tracks and hit nitro boost pads.' },
+    brick: { title:'BRICK BREAKER', cat:'Arcade · Classic', status:'Coming Soon', controls:'Mouse / Slide', desc:'Shatter prism brick walls with multi-ball power-ups.' },
+    g2048: { title:'2048 PUZZLE', cat:'Puzzle · Logic', status:'Coming Soon', controls:'Arrows / Swipe', desc:'Merge glowing tiles to forge the golden 2048 crown.' },
+    space: { title:'SPACE ADVENTURE', cat:'Adventure · Sci-Fi', status:'Coming Soon', controls:'WASD / Fire', desc:'Pilot your starship past ringed planets and cosmic bosses.' }
+  };
+
+  /* Bookmarks (trifactyse_arcade_saved_v1) */
+  const SAVED_KEY = 'trifactyse_arcade_saved_v1';
+  let saved = new Set();
+  try { saved = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || '[]')); } catch {}
+  function syncSaved() {
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify([...saved])); } catch {}
+    $('#savedCnt').textContent = saved.size;
+    $$('.bm').forEach(b => {
+      const on = saved.has(b.dataset.bm);
+      b.classList.toggle('saved', on); b.textContent = on ? '★' : '☆';
+    });
+  }
+  syncSaved();
+  $$('.bm').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.bm;
+    if (saved.has(id)) { saved.delete(id); toast('Removed from Saved'); }
+    else { saved.add(id); sfx('coin'); toast('Saved ★'); }
+    syncSaved(); apply();
+  }));
+
+  /* Filter & Search */
+  let curFilter = 'all';
+  const cards = $$('.gcard[data-game]'), moreTile = $('#moreTile'), sIn = $('#searchInput');
+  function apply() {
+    const q = sIn.value.trim().toLowerCase();
+    let vis = 0;
+    cards.forEach(c => {
+      const id = c.dataset.game, cat = c.dataset.cat, st = c.dataset.status, t = c.dataset.title;
+      const okF = curFilter === 'all' || (curFilter === 'playable' && st === 'playable') || (curFilter === 'saved' && saved.has(id)) || curFilter === cat;
+      const okQ = !q || t.includes(q) || cat.includes(q);
+      const show = okF && okQ;
+      c.classList.toggle('hidden', !show);
+      if (show) vis++;
+    });
+    moreTile.classList.toggle('hidden', !(curFilter === 'all' && !q));
+    $('#emptyState').classList.toggle('show', vis === 0);
+  }
+  $$('#filterBar .pill').forEach(p => p.addEventListener('click', () => {
+    $$('#filterBar .pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active'); curFilter = p.dataset.filter; sfx('jump'); apply();
+  }));
+  sIn.addEventListener('input', apply);
+  $('#resetFilterBtn').addEventListener('click', () => {
+    sIn.value = ''; curFilter = 'all';
+    $$('#filterBar .pill').forEach(x => x.classList.toggle('active', x.dataset.filter === 'all'));
+    apply();
+  });
+
+  /* Preview Modal */
+  const modal = $('#infoModal');
+  function openInfo(id) {
+    const g = GAMES[id], card = $(`.gcard[data-game="${id}"]`);
+    if (!g || !card) return;
+    $('#mStage').style.background = card.style.getPropertyValue('--stage-bg') || '#0a1632';
+    $('#mEmblem').innerHTML = $('svg.emblem', card).outerHTML;
+    $('#mCat').textContent = g.cat; $('#mTitle').textContent = g.title; $('#mDesc').textContent = g.desc;
+    $('#mStatus').textContent = g.status; $('#mControls').textContent = g.controls;
+    $('#mActions').innerHTML = g.url
+      ? `<a class="gbtn play" href="${g.url}">▶ PLAY NOW</a>`
+      : `<button class="gbtn soon" type="button" id="mSaveBtn">${saved.has(id) ? '★ Saved' : '☆ Save to Wishlist'}</button>`;
+    if (!g.url) $('#mSaveBtn').addEventListener('click', () => {
+      if (saved.has(id)) { saved.delete(id); toast('Removed'); }
+      else { saved.add(id); sfx('coin'); toast('Saved to Wishlist'); }
+      syncSaved(); $('#mSaveBtn').textContent = saved.has(id) ? '★ Saved' : '☆ Save to Wishlist'; apply();
+    });
+    modal.classList.add('open');
+  }
+  $$('[data-info]').forEach(b => b.addEventListener('click', () => openInfo(b.dataset.info)));
+  $('#mClose').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+  function pickRand() {
+    const ks = Object.keys(GAMES), p = ks[Math.floor(Math.random() * ks.length)];
+    sfx('power'); openInfo(p);
+  }
+  $('#randBtn').addEventListener('click', pickRand);
+  $('#moreRandBtn').addEventListener('click', pickRand);
+
+  /* Power Tools Chip Switcher (Click active chip again to collapse!) */
+  const ptPanel = $('#ptPanel');
+  let curTool = null;
+  $$('.pt-chip-btn').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.pt;
+    if (curTool === id && ptPanel.classList.contains('open')) {
+      ptPanel.classList.remove('open'); btn.classList.remove('active'); curTool = null; return;
+    }
+    curTool = id;
+    $$('.pt-chip-btn').forEach(b => b.classList.toggle('active', b === btn));
+    $$('.pt-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + id));
+    ptPanel.classList.add('open');
+    sfx('jump');
+    ptPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }));
+
+  /* Tool 1: Reaction Test */
+  let rState = 'idle', rTimer = null, rStart = 0, rBest = Number(localStorage.getItem('tf_arcade_react_best') || 0);
+  const rank = ms => ms < 185 ? 'Godlike' : ms < 235 ? 'Pro' : ms < 300 ? 'Sharp' : 'Warm';
+  if (rBest) { $('#reactBest').textContent = rBest + ' ms'; $('#reactRank').textContent = rank(rBest); }
+  $('#reactPad').addEventListener('click', () => {
+    const pad = $('#reactPad');
+    if (rState === 'idle' || rState === 'done' || rState === 'early') {
+      rState = 'wait'; pad.className = 'react-pad wait';
+      $('#reactTitle').textContent = 'WAIT FOR GREEN…'; $('#reactSub').textContent = 'Hold steady';
+      clearTimeout(rTimer);
+      rTimer = setTimeout(() => { rState = 'go'; rStart = performance.now(); pad.className = 'react-pad go'; $('#reactTitle').textContent = 'TAP NOW!'; $('#reactSub').textContent = 'Go!'; }, 1100 + Math.random()*2400);
+    } else if (rState === 'wait') {
+      clearTimeout(rTimer); rState = 'early'; pad.className = 'react-pad';
+      $('#reactTitle').textContent = 'TOO SOON!'; $('#reactSub').textContent = 'Tap to retry'; sfx('hit');
+    } else {
+      const ms = Math.round(performance.now() - rStart); rState = 'done'; pad.className = 'react-pad';
+      $('#reactTitle').textContent = ms + ' ms'; $('#reactSub').textContent = 'Tap again';
+      $('#reactLast').textContent = ms + ' ms'; $('#reactRank').textContent = rank(ms);
+      if (!rBest || ms < rBest) { rBest = ms; localStorage.setItem('tf_arcade_react_best', String(ms)); $('#reactBest').textContent = ms + ' ms'; sfx('win'); toast('New Best: ' + ms + ' ms!'); }
+      else sfx('coin');
+    }
+  });
+
+  /* Tool 2: CPS Clicker */
+  let cpsDur = 5, cpsClicks = 0, cpsOn = false, cpsStart = 0, cpsRaf = null, cBest = Number(localStorage.getItem('tf_arcade_cps_best') || 0);
+  $('#cpsBest').textContent = cBest.toFixed(1);
+  function resetCps() {
+    cpsOn = false; cpsClicks = 0; cancelAnimationFrame(cpsRaf);
+    $('#cpsTime').textContent = cpsDur.toFixed(1) + 's'; $('#cpsClicks').textContent = '0';
+    $('#cpsScore').textContent = '0.0'; $('#cpsFill').style.width = '0%'; $('#cpsPad').textContent = 'CLICK FAST TO START';
+  }
+  $$('#pane-cps [data-dur]').forEach(b => b.addEventListener('click', () => {
+    $$('#pane-cps [data-dur]').forEach(x => x.classList.remove('on')); b.classList.add('on'); cpsDur = Number(b.dataset.dur); resetCps();
+  }));
+  $('#cpsResetBtn').addEventListener('click', resetCps);
+  function tick() {
+    if (!cpsOn) return;
+    const el = (performance.now() - cpsStart)/1000, left = Math.max(0, cpsDur - el);
+    $('#cpsTime').textContent = left.toFixed(1) + 's';
+    $('#cpsScore').textContent = (el > 0 ? cpsClicks/Math.min(el,cpsDur) : 0).toFixed(1);
+    $('#cpsFill').style.width = Math.min(100, (el/cpsDur)*100) + '%';
+    if (left <= 0) {
+      cpsOn = false; const f = cpsClicks/cpsDur;
+      $('#cpsScore').textContent = f.toFixed(1); $('#cpsPad').textContent = `${f.toFixed(1)} CPS (Click to retry)`;
+      if (f > cBest) { cBest = f; localStorage.setItem('tf_arcade_cps_best', f.toFixed(2)); $('#cpsBest').textContent = f.toFixed(1); sfx('win'); toast('New CPS: ' + f.toFixed(1)); }
+      else sfx('power');
+      return;
+    }
+    cpsRaf = requestAnimationFrame(tick);
+  }
+  $('#cpsPad').addEventListener('click', () => {
+    if (!cpsOn) { cpsOn = true; cpsClicks = 1; cpsStart = performance.now(); $('#cpsClicks').textContent = '1'; $('#cpsPad').textContent = 'KEEP GOING!'; tick(); }
+    else { cpsClicks++; $('#cpsClicks').textContent = String(cpsClicks); }
+  });
+
+  /* Tool 3: Gamertags */
+  const BANKS = {
+    cyber:[['Neon','Vortex','Pulse','Byte','Hyper','Volt'],['Striker','Fox','Blade','Core','Drift','X']],
+    shadow:[['Night','Phantom','Grim','Stealth','Viper','Frost'],['Fang','Walker','Shade','Raven','Zero','Hunter']],
+    royal:[['Apex','Crown','Prime','Titan','Nova','Grand'],['Knight','Ace','Legend','King','Valor','Rex']]
+  };
+  let vibe = 'cyber';
+  function genTags() {
+    const [a,b] = BANKS[vibe], w = $('#tagGrid'); w.innerHTML = '';
+    const u = new Set(); while (u.size < 4) u.add(a[Math.floor(Math.random()*a.length)] + b[Math.floor(Math.random()*b.length)] + (Math.random()>.5?Math.floor(10+Math.random()*89):''));
+    u.forEach(n => {
+      const d = document.createElement('div'); d.className = 'tag-card';
+      d.innerHTML = `<span>${n}</span><button class="nbtn" type="button" style="padding:4px 8px;font-size:10.5px">Copy</button>`;
+      $('button', d).addEventListener('click', () => { navigator.clipboard?.writeText(n).catch(()=>{}); sfx('coin'); toast('Copied: '+n); });
+      w.appendChild(d);
+    });
+  }
+  $$('#pane-tags [data-vibe]').forEach(b => b.addEventListener('click', () => {
+    $$('#pane-tags [data-vibe]').forEach(x => x.classList.remove('on')); b.classList.add('on'); vibe = b.dataset.vibe; genTags();
+  }));
+  $('#genTagsBtn').addEventListener('click', () => { sfx('power'); genTags(); });
+  genTags();
+
+  /* Tool 4: Speedrun Stopwatch */
+  let swRun = false, swStart = 0, swElapsed = 0, swRaf = null, swLapN = 0;
+  function fmtSw(ms) {
+    const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000), cs = Math.floor((ms % 1000) / 10);
+    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;
+  }
+  function tickSw() {
+    if (!swRun) return;
+    $('#swDisplay').textContent = fmtSw(swElapsed + (performance.now() - swStart));
+    swRaf = requestAnimationFrame(tickSw);
+  }
+  $('#swStartBtn').addEventListener('click', () => {
+    if (!swRun) {
+      swRun = true; swStart = performance.now(); $('#swStartBtn').textContent = '⏸ Pause'; sfx('jump'); tickSw();
+    } else {
+      swRun = false; swElapsed += performance.now() - swStart; cancelAnimationFrame(swRaf); $('#swStartBtn').textContent = '▶ Resume'; sfx('hit');
+    }
+  });
+  $('#swLapBtn').addEventListener('click', () => {
+    const cur = swRun ? swElapsed + (performance.now() - swStart) : swElapsed;
+    if (cur <= 0) return;
+    swLapN++;
+    const r = document.createElement('div'); r.className = 'lap-row';
+    r.innerHTML = `<span>Lap #${swLapN}</span><b>${fmtSw(cur)}</b>`;
+    $('#swLaps').prepend(r); sfx('coin');
+  });
+  $('#swResetBtn').addEventListener('click', () => {
+    swRun = false; swElapsed = 0; swLapN = 0; cancelAnimationFrame(swRaf);
+    $('#swDisplay').textContent = '00:00.00'; $('#swStartBtn').textContent = '▶ Start'; $('#swLaps').innerHTML = '';
+  });
+
+  /* Tool 5: Win% & K/D Calculator */
+  function calcStats() {
+    const w = Math.max(0, Number($('#inWins').value) || 0);
+    const l = Math.max(0, Number($('#inLoss').value) || 0);
+    const k = Math.max(0, Number($('#inKills').value) || 0);
+    const d = Math.max(0, Number($('#inDeaths').value) || 0);
+    const tot = w + l;
+    const wr = tot ? (w / tot) * 100 : 0;
+    const kd = d ? k / d : k;
+    $('#outWin').textContent = wr.toFixed(1) + '%';
+    $('#outKd').textContent = kd.toFixed(2);
+    $('#outTot').textContent = String(tot);
+    $('#outTier').textContent = wr >= 70 ? 'Elite' : wr >= 55 ? 'Pro' : wr >= 45 ? 'Solid' : 'Rising';
+  }
+  ['inWins','inLoss','inKills','inDeaths'].forEach(id => $('#'+id).addEventListener('input', calcStats));
+  calcStats();
+
+  /* Tool 6: Coin Flip & Dice Roller */
+  function showFlip(txt) {
+    const b = $('#flipResult');
+    b.classList.remove('spin'); void b.offsetWidth;
+    b.textContent = txt; b.classList.add('spin');
+    sfx('power');
+    setTimeout(() => b.classList.remove('spin'), 320);
+  }
+  $('#coinBtn').addEventListener('click', () => showFlip(Math.random() > .5 ? 'HEADS' : 'TAILS'));
+  $$('[data-dice]').forEach(b => b.addEventListener('click', () => {
+    const sides = Number(b.dataset.dice);
+    showFlip(`D${sides}: ${Math.floor(Math.random() * sides) + 1}`);
+  }));
+
+  /* Tool 7: Live Neon Theme Switcher */
+  const THEMES = {
+    cyber: { c:'#6ce5ff', b:'#42baff', p:'#9271ff' },
+    emerald: { c:'#10e898', b:'#06b6d4', p:'#22d3ee' },
+    pink: { c:'#ff4fa3', b:'#e879f9', p:'#a855f7' },
+    gold: { c:'#ffcc4d', b:'#f59e0b', p:'#f97316' },
+    violet: { c:'#c084fc', b:'#818cf8', p:'#3b82f6' }
+  };
+  function applyTheme(name) {
+    const t = THEMES[name] || THEMES.cyber;
+    document.documentElement.style.setProperty('--cyan', t.c);
+    document.documentElement.style.setProperty('--blue', t.b);
+    document.documentElement.style.setProperty('--purple', t.p);
+    $$('.theme-btn').forEach(x => x.classList.toggle('active', x.dataset.theme === name));
+    try { localStorage.setItem('tf_arcade_theme', name); } catch {}
+  }
+  $$('.theme-btn').forEach(b => b.addEventListener('click', () => {
+    applyTheme(b.dataset.theme); sfx('coin'); toast('Theme: ' + b.textContent.trim());
+  }));
+  try { const st = localStorage.getItem('tf_arcade_theme'); if (st && THEMES[st]) applyTheme(st); } catch {}
+
+  /* Tool 5: Key Tester */
+  function flashK(code, lbl) {
+    const cap = $(`.keycap[data-key="${code}"]`);
+    if (cap) { cap.classList.add('lit'); setTimeout(() => cap.classList.remove('lit'), 160); }
+    $('#kbReadout').innerHTML = `Press any key — Last: <b>${lbl || code}</b>`;
+  }
+  addEventListener('keydown', e => { if (curTool === 'keys') flashK(e.code, e.key === ' ' ? 'SPACE' : e.key.toUpperCase()); });
+  $$('.keycap').forEach(k => k.addEventListener('click', () => { sfx('jump'); flashK(k.dataset.key, k.textContent); }));
+
+  /* Tool 6: SFX */
+  $$('[data-sfx]').forEach(b => b.addEventListener('click', () => sfx(b.dataset.sfx)));
+})();
+</script>
+</body>
+</html>

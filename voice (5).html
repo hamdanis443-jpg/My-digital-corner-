@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030712">
+<title>TRI-FACTYSE AI Voice | Generator, Clone &amp; HD Enhance</title>
+<meta name="description" content="TRI-FACTYSE AI Voice Studio: Urdu, Roman Urdu &amp; English Voice Generator, Voice Clone, and free DeepFilterNet3 48 kHz HD Audio Enhance with Adaptive Auto-EQ.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://trifactyse.pages.dev/voice">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310b981'/%3E%3Cstop offset='.5' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Crect x='25' y='12' width='14' height='24' rx='7' fill='%23fff'/%3E%3Cpath d='M18 30a14 14 0 0 0 28 0M32 44v8M24 52h16' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"></noscript>
+<style>
+:root{
+  --bg:#030612;
+  --card-bg:rgba(11,19,42,.92);
+  --field:#060c1f;
+  --line:rgba(130,180,255,.18);
+  --line-hi:rgba(110,220,255,.55);
+  --blue:#38bdf8;
+  --cyan:#6ce5ff;
+  --mint:#34d399;
+  --violet:#c084fc;
+  --pink:#f472b6;
+  --err:#ff7a92;
+  --t:#f5f9ff;
+  --m:#96adc9;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --acc-a:#10b981;
+  --acc-b:#06b6d4;
+  --acc-glow:rgba(16,185,129,.18);
+}
+body[data-mode="enhance"]{
+  --acc-a:#f59e0b;
+  --acc-b:#06b6d4;
+  --acc-glow:rgba(245,158,11,.22);
+}
+.tab[data-tab="enhance"].on{
+  color:#fff;background:linear-gradient(125deg,#d97706,#0891b2);
+  box-shadow:0 8px 22px rgba(245,158,11,.36);
+}
+.pri-enh{
+  color:#fff;font-weight:800;border:1px solid rgba(254,243,199,.42);
+  background:linear-gradient(112deg,#d97706,#f59e0b 45%,#06b6d4);
+  box-shadow:0 10px 26px rgba(245,158,11,.3);
+}
+.enh-presets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+@media(min-width:600px){.enh-presets{grid-template-columns:repeat(4,1fr)}}
+.ep-btn{
+  padding:9px 10px;border-radius:12px;font-size:12px;font-weight:700;
+  border:1px solid rgba(251,191,36,.26);background:rgba(16,24,48,.82);color:#e2e8f0;
+  transition:transform .14s var(--spring),border-color .16s ease,background .16s ease;
+}
+.ep-btn:hover{border-color:#fbbf24;color:#fff;transform:translateY(-1px)}
+.ep-btn.on{color:#0b1020;background:linear-gradient(120deg,#fbbf24,#38bdf8);border-color:transparent}
+.sl-row{margin:10px 0}
+.sl-row label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#dbeafe;margin-bottom:5px}
+.sl-row input[type="range"]{width:100%;accent-color:#f59e0b;cursor:pointer}
+.ab-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ab-btn{
+  padding:9px 12px;border-radius:11px;font-size:12.5px;font-weight:700;
+  border:1px solid rgba(120,180,255,.26);background:rgba(10,20,44,.85);color:#cbd5e1;
+}
+.ab-btn.on{color:#fff;border-color:#fbbf24;background:linear-gradient(120deg,rgba(217,119,6,.36),rgba(6,182,212,.32))}
+#enhWave{display:block;width:100%;height:70px;border-radius:10px;margin-bottom:8px;background:rgba(4,9,22,.88);border:1px solid rgba(251,191,36,.24)}
+.enh-note{font-size:11.5px;color:var(--m);margin-top:8px;text-align:center;line-height:1.45}
+@media(max-width:600px){
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px}
+  .tab{font-size:clamp(10.5px,2.75vw,12px);padding:8px 4px;gap:4px;min-height:42px}
+  .tab .i{width:14px;height:14px;flex:0 0 14px}
+}
+body[data-mode="clone"]{
+  --acc-a:#a855f7;
+  --acc-b:#ec4899;
+  --acc-glow:rgba(168,85,247,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  min-height:100vh;background:var(--bg);color:var(--t);
+  font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;
+  transition:opacity .15s ease,transform .15s ease;
+}
+body.tf-leaving{opacity:0;transform:scale(1.01)}
+button,textarea,select,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Soft GPU Aurora Backdrop */
+.bg-aurora{
+  position:fixed;inset:-10%;z-index:-2;pointer-events:none;will-change:transform;
+  background:
+    radial-gradient(640px 440px at 15% 10%,rgba(16,185,129,.22),transparent 62%),
+    radial-gradient(620px 440px at 85% 18%,rgba(147,51,234,.22),transparent 64%),
+    radial-gradient(560px 400px at 50% 92%,rgba(6,182,212,.16),transparent 68%),
+    #030612;
+  animation:auroraDrift 18s ease-in-out infinite;
+}
+/* High-craft graphics polish */
+.card{
+  background:linear-gradient(155deg,rgba(13,23,52,.94),rgba(6,11,28,.97) 65%,rgba(16,12,40,.94));
+  border:1px solid rgba(130,200,255,.28);
+  box-shadow:0 30px 76px rgba(0,0,0,.64),0 0 46px var(--acc-glow),inset 0 1px rgba(255,255,255,.14);
+}
+.step{
+  background:linear-gradient(160deg,rgba(8,16,38,.78),rgba(5,10,24,.72));
+  border:1px solid rgba(125,190,255,.18);
+  box-shadow:inset 0 1px rgba(255,255,255,.05);
+}
+.drop{
+  background:
+    radial-gradient(circle at 50% 0%,rgba(245,158,11,.15),transparent 60%),
+    radial-gradient(circle at 50% 100%,rgba(6,182,212,.12),rgba(6,12,28,.94) 72%);
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.32);
+}
+.drop-ico{
+  box-shadow:0 10px 26px rgba(245,158,11,.36),inset 0 1px rgba(255,255,255,.4);
+}
+.pri-enh{
+  position:relative;overflow:hidden;
+  background:linear-gradient(112deg,#d97706,#f59e0b 42%,#0ea5e9);
+  box-shadow:0 12px 30px rgba(245,158,11,.32),inset 0 1px rgba(255,255,255,.35);
+}
+.pri-enh:after{
+  content:"";position:absolute;top:0;left:0;width:38%;height:100%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);
+  animation:enhSheen 3.8s ease-in-out infinite;
+}
+@keyframes enhSheen{0%,55%{transform:translate3d(-150%,0,0)}100%{transform:translate3d(340%,0,0)}}
+.ai-pt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+@media(min-width:600px){.ai-pt-grid{grid-template-columns:repeat(3,1fr)}}
+.ai-pt-btn{
+  padding:9px 10px;border-radius:11px;font-size:12px;font-weight:700;text-align:center;
+  border:1px solid rgba(108,229,255,.28);color:#e0f2fe;
+  background:linear-gradient(135deg,rgba(14,34,68,.9),rgba(40,20,76,.85));
+  transition:transform .14s var(--spring),border-color .16s ease,box-shadow .16s ease;
+}
+.ai-pt-btn:hover:not(:disabled){transform:translateY(-1.5px);border-color:#6ce5ff;box-shadow:0 6px 18px rgba(56,189,248,.22)}
+.ai-pt-btn:disabled{opacity:.5;cursor:not-allowed}
+.ai-gen-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.ai-gen-row .inp{padding:9px 11px;font-size:12.5px}
+.enh-metrics{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 4px}
+.enh-metrics span{
+  padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:700;color:#6ee7b7;
+  border:1px solid rgba(52,211,153,.32);background:rgba(16,185,129,.1);
+}
+.enh-specs{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px;
+}
+.enh-specs span{
+  padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:700;color:#cbd5e1;
+  border:1px solid rgba(251,191,36,.24);background:rgba(12,19,42,.82);
+}
+@keyframes auroraDrift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(1.5%,-1.5%,0) scale(1.03)}}
+.bg-aurora:after{
+  content:"";position:absolute;inset:0;opacity:.14;
+  background-image:
+    linear-gradient(rgba(56,189,248,.22) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,85,247,.18) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 32%,transparent 82%);
+  mask-image:radial-gradient(ellipse at 50% 30%,#000 32%,transparent 82%);
+}
+#tf-fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#tf-prog{
+  position:fixed;top:0;left:0;right:0;height:2.5px;z-index:60;pointer-events:none;
+  background:linear-gradient(90deg,var(--acc-a),var(--blue),var(--acc-b));
+  transform-origin:0 50%;transform:scaleX(0);will-change:transform;
+}
+
+/* Header */
+.hd{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top)) clamp(12px,4vw,5%) 10px;
+  background:rgba(5,10,24,.92);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 24px rgba(0,0,0,.38);
+}
+@media(min-width:768px){.hd{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo-icon{
+  width:43px;height:43px;min-width:43px;min-height:43px;flex:0 0 43px;aspect-ratio:1/1;
+  border-radius:13px;display:grid;place-items:center;line-height:1;
+  background:linear-gradient(135deg,#70eaff,#2364ff,#804aff);
+  box-shadow:0 0 22px rgba(53,170,255,.42);font:900 24px Inter,Arial,sans-serif;color:#fff;
+  animation:logoFlip 2.4s ease-in-out infinite;will-change:transform;
+}
+@keyframes logoFlip{0%,100%{transform:rotateY(0) rotate(-4deg)}50%{transform:rotateY(180deg) rotate(4deg)}}
+.brand-name{font:900 16px Orbitron,sans-serif;letter-spacing:1.3px;color:#fff;white-space:nowrap}
+.brand-name span{background:linear-gradient(90deg,#54caff,#b290ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd-act{display:flex;align-items:center;gap:8px}
+.nav-pill{
+  display:inline-flex;align-items:center;gap:6px;height:35px;padding:0 13px;border-radius:999px;
+  font-size:12px;font-weight:700;color:#e0f2fe;white-space:nowrap;
+  background:rgba(16,32,64,.82);border:1px solid rgba(125,211,252,.36);
+  transition:transform .16s var(--spring),border-color .16s ease;
+}
+.nav-pill:hover{transform:translateY(-1px);border-color:var(--cyan)}
+.nav-pill.pri-nav{background:linear-gradient(120deg,rgba(14,70,120,.88),rgba(80,32,140,.85))}
+
+/* Compact Hero */
+.hero{text-align:center;padding:22px 16px 8px;max-width:740px;margin:0 auto}
+.hero-wave{
+  display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 14px;margin-bottom:10px;
+  border-radius:999px;border:1px solid rgba(108,229,255,.28);background:rgba(10,22,48,.7);
+}
+.hero-wave i{
+  display:block;width:3.5px;height:18px;border-radius:4px;
+  background:linear-gradient(to top,#10b981,#38bdf8,#c084fc);
+  animation:hw var(--d,.75s) ease-in-out infinite alternate var(--dl,0s);
+}
+@keyframes hw{0%{transform:scaleY(.24);opacity:.5}100%{transform:scaleY(1);opacity:1}}
+.hero h1{
+  font:900 clamp(25px,5.2vw,42px)/1.12 Orbitron,Inter,sans-serif;letter-spacing:-.5px;margin-bottom:8px;
+  background:linear-gradient(100deg,#fff,#6ee7b7 38%,#7dd3fc 68%,#d8b4fe);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--m);font-size:14px;max-width:520px;margin:0 auto}
+
+/* Clean Segmented Tabs */
+.tabs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+  max-width:680px;margin:16px auto 18px;padding:6px;border-radius:16px;
+  background:rgba(9,16,38,.92);border:1px solid var(--line);
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+}
+.tab{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:46px;padding:8px 10px;border-radius:12px;border:1px solid transparent;
+  background:transparent;color:#a8bdd8;font-size:13.5px;font-weight:700;
+  white-space:nowrap;overflow:hidden;min-width:0;
+  transition:transform .16s var(--spring),background .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab:hover{color:#fff}
+.tab:active{transform:scale(.97)}
+.tab[data-tab="generate"].on{
+  color:#fff;background:linear-gradient(125deg,#059669,#0284c7);
+  box-shadow:0 8px 22px rgba(16,185,129,.38);
+}
+.tab[data-tab="clone"].on{
+  color:#fff;background:linear-gradient(125deg,#7c3aed,#db2777);
+  box-shadow:0 8px 22px rgba(168,85,247,.38);
+}
+
+/* Main Card */
+.ws{max-width:860px;margin:0 auto;padding:0 14px calc(52px + env(safe-area-inset-bottom))}
+.sec{display:none}
+.sec.on{display:block;animation:fadeUp .24s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.card{
+  position:relative;overflow:hidden;padding:24px 24px 22px;border-radius:22px;
+  background:var(--card-bg);border:1px solid rgba(125,190,255,.22);
+  box-shadow:0 24px 60px rgba(0,0,0,.56),0 0 38px var(--acc-glow),inset 0 1px rgba(255,255,255,.1);
+}
+.card:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2.5px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--acc-a),#fff,var(--acc-b),transparent);
+}
+
+/* Clean Step Blocks */
+.step{
+  padding:16px;border-radius:16px;margin-bottom:14px;
+  background:rgba(6,12,28,.62);border:1px solid rgba(125,180,255,.14);
+}
+.step-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.step-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#eaf2ff}
+.step-num{
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;
+  color:#04111d;background:linear-gradient(135deg,var(--acc-a),var(--blue));
+}
+.est-pill{
+  padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:700;color:#6ee7b7;
+  background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.32);
+}
+
+/* Fields */
+textarea,.inp,select{
+  width:100%;background:var(--field);border:1.5px solid rgba(110,160,240,.26);
+  border-radius:13px;padding:12px 14px;outline:none;font-size:15px;color:var(--t);
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+textarea:focus,.inp:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+textarea{resize:vertical}
+select option{background:#0b1328;color:#fff}
+#ttsText{min-height:155px;line-height:1.7}
+#ttsText[dir="rtl"],#ttsFixedText{font-family:"Noto Nastaliq Urdu","Segoe UI",Inter,sans-serif;line-height:2.05}
+
+/* Quick Time-Saving Action Bar */
+.qbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.qbtn{
+  flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 12px;border-radius:11px;font-size:12px;font-weight:700;white-space:nowrap;
+  background:rgba(18,32,64,.82);border:1px solid rgba(120,180,255,.24);color:#e2eeff;
+  transition:transform .14s var(--spring),border-color .16s ease,background .16s ease;
+}
+.qbtn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--cyan);color:#fff}
+.qbtn:active:not(:disabled){transform:scale(.96)}
+.qbtn:disabled{opacity:.5;cursor:not-allowed}
+.qbtn.ur{background:linear-gradient(120deg,rgba(16,185,129,.22),rgba(6,182,212,.22));border-color:rgba(52,211,153,.38);color:#ecfdf5}
+.qbtn.ro{background:linear-gradient(120deg,rgba(168,85,247,.24),rgba(236,72,153,.2));border-color:rgba(216,180,254,.4);color:#faf5ff}
+.qbtn.sm{flex:0 0 auto;padding:9px 11px;font-size:11.5px;color:#93c5fd}
+
+/* Voice Picker Row */
+.v-grid{display:grid;gap:10px}
+@media(min-width:640px){.v-grid{grid-template-columns:1fr 1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.chip{
+  border:1px solid rgba(120,180,255,.22);background:rgba(255,255,255,.04);
+  border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;color:#bdd2ee;
+  transition:transform .13s var(--spring),border-color .15s ease;
+}
+.chip:hover{border-color:var(--cyan);color:#fff}
+.chip[aria-pressed="true"]{color:#fff;border-color:#74d6ff;background:linear-gradient(135deg,#0f4a5c,#3f267d)}
+.v-mini{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:8px;font-size:12px;color:#a5c4e8;
+}
+.v-mini button{
+  padding:6px 11px;border-radius:9px;font-size:11.5px;font-weight:700;
+  background:rgba(16,32,64,.82);border:1px solid rgba(120,180,255,.28);color:#e0f2fe;
+}
+
+/* Primary Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid rgba(120,180,255,.28);background:rgba(18,30,62,.85);
+  border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;color:#e6f0ff;
+  transition:transform .14s var(--spring),border-color .16s ease,box-shadow .16s ease;
+}
+.btn:hover:not(:disabled){transform:translateY(-1.5px);border-color:var(--cyan);color:#fff}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+.pri{
+  color:#fff;font-weight:800;border:1px solid rgba(224,242,254,.38);
+  background:linear-gradient(112deg,#059669,#0284c7 56%,#4f46e5);
+  box-shadow:0 10px 26px rgba(16,185,129,.32);
+}
+.pri-clone{
+  color:#fff;font-weight:800;border:1px solid rgba(245,208,254,.38);
+  background:linear-gradient(112deg,#7c3aed,#a855f7 56%,#db2777);
+  box-shadow:0 10px 26px rgba(168,85,247,.34);
+}
+.gen{width:100%;min-height:52px;font-size:15px;border-radius:14px;letter-spacing:.3px}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .75s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.st{min-height:20px;text-align:center;font-size:12.5px;margin-top:9px;color:#93c5fd;font-weight:600}
+.st.err{color:var(--err)}
+.st.good{color:#6ee7b7}
+.st.warn{color:#fde68a}
+
+/* Audio Output + Visualizer */
+.vout{margin-top:14px}
+.vload{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  min-height:90px;border-radius:16px;border:1px solid rgba(108,176,255,.28);
+  background:rgba(9,18,40,.9);font-size:13px;font-weight:700;color:#bae6fd;
+}
+.veq{display:flex;align-items:center;gap:5px;height:28px}
+.veq i{display:block;width:4.5px;height:100%;border-radius:4px;background:linear-gradient(to top,#10b981,#38bdf8,#a855f7);animation:hw var(--d,.7s) ease-in-out infinite alternate var(--dl,0s)}
+.viz-box{
+  padding:12px;border-radius:16px;border:1px solid rgba(56,189,248,.28);
+  background:radial-gradient(circle at 50% 0%,rgba(16,185,129,.11),rgba(5,10,24,.96) 75%);
+}
+#ttsViz{display:block;width:100%;height:62px;margin-bottom:8px;border-radius:8px}
+.spd-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0 12px;font-size:11.5px;color:#94a3b8;font-weight:700}
+.spd-row button{
+  padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;
+  border:1px solid rgba(120,180,255,.25);background:rgba(10,20,44,.82);color:#cbd5e1;
+}
+.spd-row button.on{color:#04120c;background:linear-gradient(120deg,#34d399,#38bdf8);border-color:transparent}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.act>*{flex:1 1 150px}
+
+/* Collapsible Clean Power Tools */
+.drw{
+  margin-top:12px;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(120,180,255,.18);background:rgba(7,13,30,.75);
+}
+.drw summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 15px;font-size:12.5px;font-weight:700;color:#dbeafe;user-select:none;
+}
+.drw summary::-webkit-details-marker{display:none}
+.drw summary small{color:#7f96b8;font-size:11px;font-weight:600}
+.drw-in{padding:12px 14px;border-top:1px solid rgba(120,180,255,.12);display:grid;gap:12px}
+.ex{display:flex;flex-wrap:wrap;gap:6px}
+.ex button{
+  border:1px solid rgba(120,180,255,.22);background:rgba(255,255,255,.04);
+  border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:700;color:#c7dbf5;
+}
+.ex button:hover{border-color:var(--cyan);color:#fff}
+.fr-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.fr-row .inp{padding:9px 11px;font-size:12.5px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px;border:0}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0}
+.opts span{
+  display:block;padding:8px 6px;text-align:center;font-size:11.5px;font-weight:700;
+  border:1px solid rgba(90,130,190,.4);border-radius:10px;background:rgba(6,12,28,.9);cursor:pointer;
+}
+.opts input:checked+span{border-color:#74d6ff;color:#fff;background:linear-gradient(135deg,#0f4a5c,#3f267d)}
+.opts input:disabled+span{opacity:.38;cursor:not-allowed}
+.pron-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#dbeafe}
+.pron-row label{display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.pron-row input{width:16px;height:16px;accent-color:#10b981}
+.pron-row select{max-width:210px;padding:7px 10px;font-size:12px}
+.pron-badge{
+  font:800 9.5px Orbitron,sans-serif;letter-spacing:.8px;padding:3px 9px;border-radius:999px;
+  border:1px solid rgba(56,189,248,.35);color:#7dd3fc;background:rgba(56,189,248,.1);
+}
+.pron-badge.ur{color:#6ee7b7;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1)}
+.pron-badge.ro{color:#d8b4fe;border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.12)}
+.chunk-list,.hist-list,.clone-list{display:flex;flex-direction:column;gap:8px}
+.item-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 12px;border-radius:11px;border:1px solid rgba(120,180,255,.18);
+  background:rgba(5,11,26,.85);font-size:12px;color:#dbeafe;
+}
+.item-row p,.item-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item-row .btn{padding:6px 10px;font-size:11px;flex:none}
+.lk{background:none;border:0;color:#8cc8ff;font-size:11.5px;font-weight:700;padding:0}
+.lk:hover{color:#fff}
+
+/* Clone Section */
+.drop{
+  border:2px dashed rgba(192,132,252,.44);border-radius:16px;padding:22px 14px;text-align:center;
+  background:radial-gradient(circle at 50% 0%,rgba(168,85,247,.13),rgba(6,12,28,.9) 72%);
+  cursor:pointer;transition:border-color .16s ease,transform .15s var(--spring);
+}
+.drop:hover,.drop.dragover{border-color:#e879f9;transform:translateY(-1.5px)}
+.drop-ico{width:46px;height:46px;border-radius:14px;margin:0 auto 8px;display:grid;place-items:center;background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff}
+.drop h3{font-size:14.5px;color:#faf5ff;margin-bottom:2px}
+.drop p{font-size:12px;color:var(--m)}
+.qbar-line{height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:9px}
+.qbar-fill{height:100%;width:0%;background:linear-gradient(90deg,#a855f7,#ec4899,#34d399);transition:width .25s var(--ease)}
+.qmeta{display:flex;justify-content:space-between;font-size:11px;color:var(--m);margin:4px 0 10px}
+.rec-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:rgba(24,12,48,.52);border:1px solid rgba(192,132,252,.22);font-size:12px;color:#e9d5ff}
+.btn-rec.recording{background:rgba(244,63,94,.28);border-color:#fb7185;color:#fff}
+.sample-item{padding:9px 11px;border-radius:12px;border:1px solid rgba(192,132,252,.24);background:rgba(7,13,30,.9);margin-top:8px}
+.sample-item audio{width:100%;height:34px;margin-top:5px}
+.consent{
+  display:flex;align-items:flex-start;gap:10px;margin:12px 0;padding:10px 12px;
+  border-radius:12px;border:1px solid rgba(52,211,153,.28);background:rgba(16,185,129,.06);
+  font-size:12px;color:#cbd5e1;cursor:pointer;line-height:1.45;
+}
+.consent input{width:16px;height:16px;margin-top:2px;accent-color:#10b981;flex:none}
+.btn-del{border-color:rgba(251,113,133,.38);color:#fecdd3;background:rgba(136,19,55,.35)}
+.lb{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#dbeafe;margin-bottom:6px}
+.vnote{font-size:11.5px;color:var(--m);line-height:1.5}
+
+/* Footer & Toast */
+.ft{text-align:center;padding:22px 16px calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--m);font-size:11px;background:rgba(4,7,18,.88)}
+.ft b{display:block;margin-top:4px;font:800 12px Orbitron,sans-serif;letter-spacing:1.8px;background:linear-gradient(90deg,#6ee7b7,#7dd3fc,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+#tf-toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;
+  padding:9px 17px;border-radius:999px;font-size:12.5px;font-weight:700;color:#f0f9ff;
+  background:rgba(10,20,48,.96);border:1px solid rgba(125,211,252,.5);
+  box-shadow:0 10px 28px rgba(0,0,0,.5);opacity:0;pointer-events:none;
+  transform:translate3d(-50%,12px,0) scale(.95);transition:opacity .18s ease,transform .2s var(--ease);
+  white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
+}
+#tf-toast.show{opacity:1;transform:translate3d(-50%,0,0) scale(1)}
+
+@media(max-width:600px){
+  .logo-icon{width:36px;height:36px;min-width:36px;min-height:36px;flex:0 0 36px;font-size:20px;border-radius:11px}
+  .brand-name{font-size:13.5px}
+  .nav-pill span.hide-sm{display:none}
+  .card{padding:16px 13px;border-radius:18px}
+  .step{padding:13px}
+  .tabs{margin:12px 10px 14px}
+  .fr-row{grid-template-columns:1fr}
+  .item-row{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Flagship Studio Polish ===== */
+.card{
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-color:rgba(145,205,255,.26);
+  box-shadow:0 28px 72px rgba(0,0,0,.62),0 0 46px var(--acc-glow),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.tabs{
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-color:rgba(140,200,255,.24);
+  box-shadow:0 16px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.tab.on{box-shadow:0 8px 24px var(--acc-glow),inset 0 1px 0 rgba(255,255,255,.28)}
+.step{
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:border-color .2s ease,background .2s ease;
+}
+.step:focus-within{border-color:rgba(125,211,252,.36)}
+.btn.gen,.pri-enh{
+  position:relative;overflow:hidden;
+}
+.btn.gen::after,.pri-enh::after{
+  content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:skewX(-18deg);pointer-events:none;transition:left .55s var(--ease);
+}
+.btn.gen:not(:disabled):hover::after,.pri-enh:not(:disabled):hover::after{left:140%}
+#enhDrop.dragover{
+  border-color:#fbbf24;
+  background:rgba(245,158,11,.12);
+  box-shadow:0 0 0 3px rgba(245,158,11,.22),0 14px 36px rgba(6,182,212,.22);
+  transform:scale(1.012);
+}
+.enh-prog{
+  height:7px;border-radius:999px;margin:10px 0 4px;overflow:hidden;
+  background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.2);
+}
+.enh-prog-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#d97706,#fbbf24,#34d399,#38bdf8);
+  background-size:200% 100%;
+  box-shadow:0 0 14px rgba(251,191,36,.5);
+  transition:width .38s var(--ease);
+  animation:progShift 1.8s linear infinite;
+}
+@keyframes progShift{0%{background-position:0% 0}100%{background-position:200% 0}}
+.enh-specs span{
+  transition:transform .16s var(--spring),border-color .16s ease,color .16s ease;
+}
+.enh-specs span:hover{transform:translateY(-1px);border-color:rgba(251,191,36,.55);color:#fef3c7}
+.enh-metrics span{
+  transition:transform .16s var(--spring),border-color .16s ease;
+}
+.enh-metrics span:hover{transform:translateY(-1px);border-color:rgba(56,189,248,.55)}
+.ab-btn{transition:transform .14s var(--spring),background .18s ease,border-color .18s ease,color .18s ease}
+.ab-btn:hover{border-color:rgba(251,191,36,.48);color:#fff}
+.ab-btn:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.drop:focus-visible{
+  outline:2px solid #38bdf8;outline-offset:2px;
+}
+
+.ft-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px}
+.ft-lk{
+  background:none;border:0;color:#94a3b8;font:600 12px/1.2 Inter,sans-serif;cursor:pointer;
+  padding:4px 2px;transition:color .16s ease;text-decoration:none;
+}
+.ft-lk:hover{color:#7dd3fc}
+
+/* ===== Final Studio Release Polish ===== */
+.cap-bar{height:3px;border-radius:999px;background:rgba(148,163,184,.16);overflow:hidden;margin:-6px 2px 8px}
+.cap-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#10b981,#38bdf8);transition:width .18s ease,background .2s ease}
+.nf-meter{margin:10px 0 6px;padding:10px 12px;border-radius:12px;background:rgba(4,9,22,.72);border:1px solid rgba(148,163,184,.16);display:grid;gap:7px}
+.nf-row{display:grid;grid-template-columns:96px 1fr 48px;gap:8px;align-items:center;font-size:11px;color:#cbd5e1}
+.nf-row b{text-align:right;font-variant-numeric:tabular-nums;color:#f8fafc;font-weight:700}
+.nf-track{height:6px;border-radius:999px;background:rgba(148,163,184,.15);overflow:hidden}
+.nf-track i{display:block;height:100%;border-radius:999px;width:0%;transition:width .6s var(--ease)}
+.nf-before{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.nf-after{background:linear-gradient(90deg,#10b981,#38bdf8)}
+@media(max-width:360px){
+  .tabs{gap:3px;padding:4px}
+  .tab{font-size:9.8px;padding:7px 2px;gap:3px;min-height:40px}
+  .tab .i{width:12px;height:12px;flex:0 0 12px}
+  .nf-row{grid-template-columns:82px 1fr 42px;font-size:10.5px}
+}
+#enhVid[hidden]{display:none!important}
+</style>
+</head>
+<body data-mode="generate">
+<div id="tf-prog" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+<canvas id="tf-fx" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.8" width="6" height="10.8" rx="3"/><path d="M5.5 10.6a6.5 6.5 0 0 0 13 0M12 17.1v3.9M8.6 21h6.8"/></symbol>
+<symbol id="i-clone" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c0-3.2 2.7-5.5 6-5.5s6 2.3 6 5.5"/><path d="M17 7.5a3 3 0 0 1 0 5M19.8 5a6.5 6.5 0 0 1 0 10"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+<symbol id="i-sp" viewBox="0 0 24 24"><path d="M12 2.8l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2 2-5.4Z"/></symbol>
+<symbol id="i-enh" viewBox="0 0 24 24"><path d="M4 14h2.5l2-7 3.5 11 2.5-8 2 4H20"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+</defs></svg>
+
+<header class="hd">
+  <a href="index.html" class="brand" aria-label="TRI-FACTYSE Home">
+    <div class="logo-icon" aria-hidden="true">T</div>
+    <div class="brand-name">TRI-<span>FACTYSE</span></div>
+  </a>
+  <div class="hd-act">
+    <a href="ai.html" class="nav-pill">✦ <span class="hide-sm">AI Studio</span></a>
+    <a href="index.html" class="nav-pill pri-nav">← <span class="hide-sm">Home</span></a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-wave" aria-hidden="true"><i style="--d:.6s"></i><i style="--d:.9s;--dl:-.2s"></i><i style="--d:.52s;--dl:-.4s"></i><i style="--d:.95s;--dl:-.1s"></i><i style="--d:.7s;--dl:-.3s"></i><i style="--d:.84s;--dl:-.5s"></i><i style="--d:.62s;--dl:-.15s"></i></div>
+  <h1>AI Voice Studio</h1>
+  <p>Generate Urdu &amp; English voices, clone styles, and master audio to HD studio quality — 100% free.</p>
+</section>
+
+<nav class="tabs" id="voiceTabs" role="tablist" aria-label="Voice sections">
+  <button type="button" class="tab on" role="tab" aria-selected="true" aria-controls="generate" data-tab="generate">
+    <svg class="i"><use href="#i-mic"/></svg><span>Voice Generator</span>
+  </button>
+  <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="clone" data-tab="clone">
+    <svg class="i"><use href="#i-clone"/></svg><span>Voice Clone</span>
+  </button>
+  <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="enhance" data-tab="enhance">
+    <svg class="i"><use href="#i-enh"/></svg><span>Enhance HD</span>
+  </button>
+</nav>
+
+<main class="ws">
+  <!-- ============ VOICE GENERATOR ============ -->
+  <section class="sec on" id="generate" role="tabpanel">
+    <div class="card">
+
+      <!-- STEP 1: Script + 1-Tap Convert -->
+      <div class="step">
+        <div class="step-hd">
+          <div class="step-title"><span class="step-num">1</span> Write or Paste Script</div>
+          <div class="est-pill">Est. Audio: <span id="mDur">~0s</span></div>
+        </div>
+        <textarea id="ttsText" maxlength="5000" placeholder="Type Urdu, Roman Urdu, or English here…"></textarea>
+        <div class="cap-bar" aria-hidden="true"><div class="cap-fill" id="ttsCapFill"></div></div>
+        <div class="qbar">
+          <button type="button" class="qbtn ur" id="btnToUrdu">Roman → اردو</button>
+          <button type="button" class="qbtn ro" id="btnToRoman">اردو → Roman</button>
+          <button type="button" class="qbtn" id="ttsFormat">✨ Polish</button>
+          <button type="button" class="qbtn sm" id="ttsUndoBtn" hidden>↩ Undo</button>
+          <button type="button" class="qbtn sm" id="ttsPasteMain">Paste</button>
+          <button type="button" class="qbtn sm" id="ttsCopyMain">Copy</button>
+          <button type="button" class="qbtn sm" id="ttsClear">Clear</button>
+        </div>
+        <div class="st" id="convStatus" role="status" aria-live="polite" style="margin-top:6px;min-height:16px"></div>
+      </div>
+
+      <!-- STEP 2: Pick Voice -->
+      <div class="step">
+        <div class="step-hd">
+          <div class="step-title"><span class="step-num">2</span> Choose Voice</div>
+          <button type="button" class="lk" id="ttsRefresh">↻ Refresh</button>
+        </div>
+        <div class="v-grid">
+          <input type="search" class="inp" id="ttsSearch" placeholder="Search voice name or accent…" autocomplete="off" disabled>
+          <select id="ttsVoice" disabled><option value="">Loading voices…</option></select>
+        </div>
+        <div class="chips" id="ttsChips" role="group" aria-label="Voice filters"></div>
+        <div id="ttsLangBox" hidden style="margin-top:6px"><select id="ttsLang"></select></div>
+        <div class="v-mini">
+          <span id="ttsVs">Loading voices…</span>
+          <span id="ttsPreviewWrap"></span>
+          <button type="button" id="ttsRetry" hidden>Retry</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Generate -->
+      <button type="button" class="btn pri gen" id="ttsGen" disabled>
+        <span class="spin" id="ttsGs" hidden></span>
+        <svg class="i" id="ttsGi"><use href="#i-mic"/></svg>
+        <span id="ttsGl">Generate Voice</span>
+      </button>
+      <div class="st" id="ttsSt" role="status" aria-live="polite"></div>
+
+      <!-- Output Audio Player -->
+      <div class="vout">
+        <div class="vload" id="ttsLoad" hidden>
+          <div class="veq" aria-hidden="true"><i style="--d:.6s"></i><i style="--d:.85s;--dl:-.2s"></i><i style="--d:.52s;--dl:-.4s"></i><i style="--d:.92s;--dl:-.1s"></i><i style="--d:.68s;--dl:-.3s"></i></div>
+          <span>Creating your voice…</span>
+        </div>
+        <div class="viz-box" id="ttsReady" hidden>
+          <canvas id="ttsViz" aria-hidden="true"></canvas>
+          <audio id="ttsAudio" controls preload="metadata" crossorigin="anonymous" style="width:100%"></audio>
+          <div class="spd-row" id="ttsSpeedBar">
+            <span>Speed:</span>
+            <button type="button" data-spd="0.75">0.75x</button>
+            <button type="button" class="on" data-spd="1">1x</button>
+            <button type="button" data-spd="1.25">1.25x</button>
+            <button type="button" data-spd="1.5">1.5x</button>
+            <button type="button" data-spd="2">2x</button>
+            <button type="button" id="ttsLoopBtn" aria-pressed="false" style="margin-left:auto">↻ Loop: Off</button>
+          </div>
+          <div class="act">
+            <a class="btn pri" id="ttsDl" href="#" download><svg class="i"><use href="#i-dl"/></svg>Download MP3</a>
+            <button type="button" class="btn pri-enh" id="ttsSendEnh"><svg class="i"><use href="#i-enh"/></svg>Master HD</button>
+            <button type="button" class="btn" id="ttsAgain"><svg class="i"><use href="#i-sp"/></svg>New Voiceover</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Power Tools (Collapsed to keep UI super clean & fast) -->
+      <details class="drw">
+        <summary><span>⚡ Smart Urdu Pronunciation &amp; Emotion</span><small id="ttsDetectBadge">AUTO</small></summary>
+        <div class="drw-in">
+          <div class="pron-row">
+            <label><input type="checkbox" id="ttsPronFix" checked> Auto-fix Pakistani Urdu pronunciation</label>
+            <select id="ttsOutputLang" aria-label="Speech language">
+              <option value="auto">Auto detect</option>
+              <option value="en">English</option>
+              <option value="ur">Urdu (اردو)</option>
+              <option value="ur-roman">Roman Urdu</option>
+            </select>
+          </div>
+          <div class="pron-row">
+            <span style="font-weight:700;color:#a7f3d0">Speaking style</span>
+            <select id="ttsDelivery" aria-label="Speaking style">
+              <option value="natural">Natural Human</option>
+              <option value="youtube">YouTube / Reel</option>
+              <option value="conversational">Conversational</option>
+              <option value="documentary">Documentary / News</option>
+              <option value="storyteller">Storyteller</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="btn" id="ttsPreviewFix"><svg class="i"><use href="#i-sp"/></svg><span id="ttsPfLabel">Preview Fixed Urdu Script</span></button>
+            <button type="button" class="lk" id="ttsResetFix" hidden>Clear preview</button>
+          </div>
+          <div id="ttsFixedWrap" hidden>
+            <div class="lb"><span>Pronunciation script (editable)</span><button type="button" class="lk" id="ttsCopyFix">Copy</button></div>
+            <textarea id="ttsFixedText" dir="auto" rows="3" maxlength="5000"></textarea>
+          </div>
+          <div class="vnote" id="ttsPronSt"></div>
+          <div>
+            <div class="lb"><span>Emotion</span></div>
+            <fieldset class="opts" id="ttsEmF">
+              <label><input type="radio" name="ttsEm" value="" checked><span>None</span></label>
+              <label><input type="radio" name="ttsEm" value="happy" disabled><span>Happy</span></label>
+              <label><input type="radio" name="ttsEm" value="sad" disabled><span>Sad</span></label>
+              <label><input type="radio" name="ttsEm" value="angry" disabled><span>Angry</span></label>
+              <label><input type="radio" name="ttsEm" value="excited" disabled><span>Excited</span></label>
+              <label><input type="radio" name="ttsEm" value="calm" disabled><span>Calm</span></label>
+              <label><input type="radio" name="ttsEm" value="serious" disabled><span>Serious</span></label>
+              <label><input type="radio" name="ttsEm" value="storytelling" disabled><span>Story</span></label>
+            </fieldset>
+            <div class="vnote" id="ttsEmNote"></div>
+          </div>
+        </div>
+      </details>
+
+            <details class="drw" open>
+        <summary><span>🚀 AI Voice Power Tools (Uses Your AI API)</span><small>1-Tap Pro</small></summary>
+        <div class="drw-in">
+          <div class="ai-gen-row">
+            <input type="text" class="inp" id="aiTopic" placeholder="Topic likhein (e.g. Pakistan travel, AI facts)…">
+            <button type="button" class="btn pri" id="aiWriteScript">✨ Write Script</button>
+          </div>
+          <div class="ai-pt-grid">
+            <button type="button" class="ai-pt-btn" data-aipt="hook">🪝 Add Viral Hook</button>
+            <button type="button" class="ai-pt-btn" data-aipt="shorten">✂️ Shorten (30s Reel)</button>
+            <button type="button" class="ai-pt-btn" data-aipt="expressive">🔥 More Expressive</button>
+            <button type="button" class="ai-pt-btn" data-aipt="to-en">🌐 Translate → EN</button>
+            <button type="button" class="ai-pt-btn" data-aipt="to-ur">🌙 Translate → اردو</button>
+            <button type="button" class="ai-pt-btn" data-aipt="story">📖 Cinematic Tone</button>
+          </div>
+          <div class="vnote" id="aiPtStatus" role="status" aria-live="polite"></div>
+        </div>
+      </details>
+
+<details class="drw">
+        <summary><span>🛠️ Templates, Pauses &amp; Script Tools</span><small>Time savers</small></summary>
+        <div class="drw-in">
+          <div class="ex" id="ttsPauses">
+            <button type="button" data-ps=", ">+ Short Pause</button>
+            <button type="button" data-ps=" ... ">+ Breath</button>
+            <button type="button" data-ps=".&#10;&#10;">+ New Beat</button>
+            <button type="button" data-ps="، ">+ اردو وقفہ</button>
+            <button type="button" id="ttsStripFx">Clean Symbols</button>
+          </div>
+          <div class="ex" id="voiceEx">
+            <button type="button" data-vt="Assalam o Alaikum dosto! Aaj hum TRI-FACTYSE AI Voice ki testing kar rahe hain, aur is ka Roman Urdu talaffuz ab bilkul saaf aur qudrati hai.">🎙️ Roman Urdu</button>
+            <button type="button" data-vt="السلام علیکم دوستو! آج ہم ٹرائی فیکٹائس اے آئی وائس استعمال کر رہے ہیں۔ اب اردو تلفظ بالکل صاف اور قدرتی ہے۔">🌙 اردو سیمپل</button>
+            <button type="button" data-vt="Stop scrolling for 5 seconds! Here is the fastest way to create crisp, lifelike voiceovers with TRI-FACTYSE AI.">🔥 Reel Hook</button>
+            <button type="button" data-vt="In a world moving faster than ever ... one voice makes your story unforgettable.">🎬 Documentary</button>
+          </div>
+          <div class="fr-row">
+            <input type="text" class="inp" id="frFind" placeholder="Find word…">
+            <input type="text" class="inp" id="frRep" placeholder="Replace with…">
+            <button type="button" class="btn" id="frApply">Replace</button>
+          </div>
+          <button type="button" class="btn" id="btnSplitScript">✂️ Split Long Script into Short Parts</button>
+          <div class="chunk-list" id="chunkList"></div>
+        </div>
+      </details>
+
+      <details class="drw" id="ttsHistWrap" hidden>
+        <summary><span>🕘 Recent Scripts</span><button type="button" class="lk" id="ttsHistClear">Clear</button></summary>
+        <div class="drw-in">
+          <div class="hist-list" id="ttsHistList"></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ VOICE CLONE ============ -->
+  <section class="sec" id="clone" role="tabpanel">
+    <div class="card">
+      <div class="step">
+        <div class="step-hd">
+          <div class="step-title"><span class="step-num">1</span> Voice Details</div>
+        </div>
+        <input type="text" class="inp" id="clName" maxlength="80" placeholder="Voice name * (e.g. My Narrator)" style="margin-bottom:10px">
+        <div class="v-grid">
+          <input type="text" class="inp" id="clAccent" maxlength="60" placeholder="Accent / style (optional)">
+          <input type="text" class="inp" id="clDesc" maxlength="300" placeholder="Short description (optional)">
+        </div>
+        <label class="consent" style="margin:10px 0 0;border-color:rgba(192,132,252,.28);background:rgba(168,85,247,.07)">
+          <input type="checkbox" id="clDenoise">
+          <span><b>Remove background noise</b> — turn on only if your sample has fan or room noise.</span>
+        </label>
+      </div>
+
+      <div class="step">
+        <div class="step-hd">
+          <div class="step-title"><span class="step-num">2</span> Upload or Record Audio</div>
+          <span class="vnote" id="clQualCount">0 / 5 files</span>
+        </div>
+        <input type="file" id="clFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.flac" multiple hidden>
+        <div class="drop" id="clDrop" tabindex="0" role="button" aria-label="Upload audio samples">
+          <div class="drop-ico" aria-hidden="true"><svg class="i"><use href="#i-up"/></svg></div>
+          <h3>Tap or Drop Audio Samples</h3>
+          <p>MP3, WAV, M4A, OGG, WebM or FLAC · Max 10 MB each</p>
+        </div>
+        <div class="qbar-line" aria-hidden="true"><div class="qbar-fill" id="clQualFill"></div></div>
+        <div class="qmeta"><span>1–3 min clear single-speaker audio works best</span><span id="clQualSize">0 KB</span></div>
+        <div class="rec-row">
+          <span id="clRecStatus">Or record directly with your mic</span>
+          <button type="button" class="btn btn-rec" id="clRecBtn">● Record</button>
+        </div>
+        <div id="clSamples"></div>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="clConsent">
+        <span>I confirm this is my own voice or I have permission to clone it.</span>
+      </label>
+
+      <button type="button" class="btn pri-clone gen" id="clSubmit">
+        <span class="spin" id="clSpin" hidden></span>
+        <svg class="i" id="clIco"><use href="#i-clone"/></svg>
+        <span id="clBtnLbl">Create Voice Clone</span>
+      </button>
+      <div class="st" id="clStatus" role="status" aria-live="polite"></div>
+
+      <div class="step" style="margin-top:16px;margin-bottom:0">
+        <div class="lb">
+          <span>Your Cloned Voices</span>
+          <span style="display:flex;gap:12px">
+            <button type="button" class="lk" id="clExportJson">Copy JSON</button>
+            <button type="button" class="lk" id="clClearLocal">Clear</button>
+          </span>
+        </div>
+        <div class="clone-list" id="clList"></div>
+        <p class="vnote" id="clEmpty">Cloned voices you create appear here with a 1-tap button to use them in the Voice Generator.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VOICE ENHANCE (1-TAP ADOBE PODCAST-STYLE HD) ============ -->
+  <section class="sec" id="enhance" role="tabpanel">
+    <div class="card">
+      <div class="step">
+        <div class="step-hd">
+          <div class="step-title"><span class="step-num">1</span> Upload Audio or Video</div>
+          <span class="est-pill" id="enhBadge">DeepFilterNet3 AI • Free</span>
+        </div>
+        <input type="file" id="enhFile" accept="audio/*,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.webm,.mov" hidden>
+        <div class="drop" id="enhDrop" tabindex="0" role="button" aria-label="Upload audio or video to enhance">
+          <div class="drop-ico" style="background:linear-gradient(135deg,#d97706,#06b6d4)" aria-hidden="true"><svg class="i"><use href="#i-enh"/></svg></div>
+          <h3 id="enhDropTitle">Tap or Drop Audio / Video</h3>
+          <p>MP3, WAV, M4A, MP4, WebM, MOV</p>
+        </div>
+        <div class="vnote" id="enhFileInfo" style="margin-top:8px;text-align:center"></div>
+      </div>
+
+      <div class="ab-row" id="enhModes" style="margin:0 0 10px"><button type="button" class="ab-btn" data-m="natural">Natural</button><button type="button" class="ab-btn on" data-m="studio">Studio</button><button type="button" class="ab-btn" data-m="max">Max Clean</button></div>
+      <button type="button" class="btn pri-enh gen" id="enhRun" disabled>
+        <span class="spin" id="enhSpin" hidden></span>
+        <svg class="i" id="enhIco"><use href="#i-enh"/></svg>
+        <span id="enhBtnLbl">Enhance to HD Studio</span>
+      </button>
+      <div class="enh-prog" id="enhProgWrap" hidden aria-hidden="true"><div class="enh-prog-fill" id="enhProgFill"></div></div>
+      <div class="st" id="enhStatus" role="status" aria-live="polite"></div>
+      <div class="enh-specs" aria-hidden="true">
+        <span>DeepFilterNet3 AI</span>
+        <span>Adaptive Auto-EQ</span>
+        <span>Dynamic De-Esser</span>
+        <span>Spectral Dereverb</span>
+        <span>Smart Voice Leveler</span>
+        <span>Look-Ahead Limiter</span>
+      </div>
+
+      <div class="viz-box" id="enhOut" hidden style="margin-top:14px">
+        <canvas id="enhWave" aria-hidden="true"></canvas>
+        <div class="enh-metrics" id="enhStats"></div>
+        <div class="nf-meter" id="enhMeter" hidden>
+          <div class="nf-row"><span>Original Noise</span><div class="nf-track"><i class="nf-before" id="enhBarBefore"></i></div><b id="enhDbBefore">--</b></div>
+          <div class="nf-row"><span>Studio Master</span><div class="nf-track"><i class="nf-after" id="enhBarAfter"></i></div><b id="enhDbAfter">--</b></div>
+        </div>
+        <div class="ab-row">
+          <button type="button" class="ab-btn" id="enhPlayOrig">Original</button>
+          <button type="button" class="ab-btn on" id="enhPlayNew">✨ Enhanced HD</button>
+        </div>
+        <audio id="enhAudio" controls preload="metadata" style="width:100%"></audio>
+        <div class="act" style="margin-top:10px">
+          <a class="btn pri-enh" id="enhDl" href="#" download><svg class="i"><use href="#i-dl"/></svg>Download 48 kHz WAV</a>
+          <button type="button" class="btn pri-enh" id="enhVid" hidden><svg class="i"><use href="#i-dl"/></svg>Enhanced Video</button>
+          <button type="button" class="btn" id="enhReset"><svg class="i"><use href="#i-sp"/></svg>New File</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="brand" style="justify-content:center;margin-bottom:8px">
+    <div class="logo-icon" style="width:34px;height:34px;min-width:34px;min-height:34px;flex:0 0 34px;font-size:19px" aria-hidden="true">T</div>
+    <div class="brand-name" style="font-size:14px">TRI-<span>FACTYSE</span></div>
+  </div>
+  <div class="ft-links">
+    <button type="button" class="ft-lk" data-jump="generate">Voice Generator</button>
+    <button type="button" class="ft-lk" data-jump="clone">Voice Clone</button>
+    <button type="button" class="ft-lk" data-jump="enhance">Enhance HD</button>
+    <a class="ft-lk" href="ai.html">AI Studio</a>
+    <a class="ft-lk" href="index.html">Home</a>
+  </div>
+  © 2026 TRI-FACTYSE AI VOICE
+  <b>CREATED BY SYED ALIYAN HAMDANI</b>
+</footer>
+
+<div id="tf-toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{"use strict";
+const VOICE_API = "https://trifactyse-voice.hamdanis443.workers.dev";
+const CHAT_API  = "https://trifactyse-ai.hamdanis443.workers.dev/chat";
+
+const $ = id => document.getElementById(id);
+const $$ = sel => [...document.querySelectorAll(sel)];
+const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let toastTimer = 0;
+function toast(msg){
+  const el = $("tf-toast");
+  if(!el || !msg) return;
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove("show"), 2200);
+}
+
+async function fetchJson(url, opts){
+  let res;
+  try{ res = await fetch(url, opts); }
+  catch(err){
+    return { ok:false, s:0, d:{ error: err.name === "AbortError" ? "The request took too long." : "Network error. Check your internet and try again." } };
+  }
+  let data = null;
+  try{ data = JSON.parse(await res.text()); }catch{}
+  if(!data || typeof data !== "object") data = { error: res.ok ? "Unexpected server reply." : "Server error (" + res.status + ")." };
+  return { ok:res.ok, s:res.status, d:data };
+}
+
+// Scroll progress
+const prog = $("tf-prog");
+let pTick = false;
+window.addEventListener("scroll", ()=>{
+  if(pTick) return; pTick = true;
+  requestAnimationFrame(()=>{
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.transform = "scaleX(" + (h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0) + ")";
+    pTick = false;
+  });
+}, { passive:true });
+
+// Tabs + Shortcuts
+const tabs = $$("#voiceTabs .tab");
+function switchTab(name, updateHash){
+  const target = name === "clone" ? "clone" : (name === "enhance" ? "enhance" : "generate");
+  document.body.setAttribute("data-mode", target);
+  tabs.forEach(b=>{ const on = b.dataset.tab === target; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
+  $$("main .sec").forEach(s=>s.classList.toggle("on", s.id === target));
+  if(updateHash){ try{ history.replaceState(null, "", "#" + target); }catch{} }
+}
+tabs.forEach(b=>b.addEventListener("click", ()=>switchTab(b.dataset.tab, true)));
+window.addEventListener("hashchange", ()=>switchTab(location.hash.slice(1), false));
+if(location.hash === "#clone" || location.hash === "#enhance") switchTab(location.hash.slice(1), false);
+
+document.addEventListener("keydown", e=>{
+  if(e.altKey && e.key === "1"){ e.preventDefault(); switchTab("generate", true); }
+  else if(e.altKey && e.key === "2"){ e.preventDefault(); switchTab("clone", true); }
+  else if(e.altKey && e.key === "3"){ e.preventDefault(); switchTab("enhance", true); }
+  else if((e.ctrlKey || e.metaKey) && e.key === "Enter" && document.body.getAttribute("data-mode") === "generate"){
+    if(!$("ttsGen").disabled){ e.preventDefault(); $("ttsGen").click(); }
+  }
+});
+
+// Smooth nav transitions
+$$("header a[href]").forEach(a=>a.addEventListener("click", e=>{
+  if(REDUCED || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); document.body.classList.add("tf-leaving");
+  setTimeout(()=>{ window.location.href = a.href; }, 130);
+}));
+window.addEventListener("pageshow", ()=>document.body.classList.remove("tf-leaving"));
+
+// Smooth Motion Background (Glowing Particles + Constellation Lines)
+const fxCv = $("tf-fx");
+if(fxCv && !REDUCED){
+  const fctx = fxCv.getContext("2d", { alpha:true });
+  let fw = 0, fh = 0, fraf = 0;
+  const isMob = window.innerWidth < 680;
+  const n = isMob ? 24 : 44;
+  const maxDist = isMob ? 105 : 135;
+  const cols = ["#10b981","#38bdf8","#a855f7","#ec4899"];
+  const pts = [];
+  function fResize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    fw = window.innerWidth; fh = window.innerHeight;
+    fxCv.width = Math.round(fw * dpr); fxCv.height = Math.round(fh * dpr);
+    fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  fResize();
+  for(let i=0;i<n;i++){
+    pts.push({ x:Math.random()*fw, y:Math.random()*fh, vx:(Math.random()-.5)*.46, vy:(Math.random()-.5)*.46, r:1.3+Math.random()*1.8, c:cols[i%cols.length] });
+  }
+  function fDraw(){
+    if(document.hidden){ fraf = 0; return; }
+    fctx.clearRect(0, 0, fw, fh);
+    for(let i=0;i<n;i++){
+      const p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if(p.x < 0 || p.x > fw) p.vx *= -1;
+      if(p.y < 0 || p.y > fh) p.vy *= -1;
+      for(let j=i+1;j<n;j++){
+        const q = pts[j];
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const d2 = dx*dx + dy*dy;
+        if(d2 < maxDist*maxDist){
+          const a = (1 - Math.sqrt(d2)/maxDist) * 0.22;
+          fctx.strokeStyle = "rgba(108,229,255," + a.toFixed(3) + ")";
+          fctx.lineWidth = 1;
+          fctx.beginPath(); fctx.moveTo(p.x, p.y); fctx.lineTo(q.x, q.y); fctx.stroke();
+        }
+      }
+      fctx.globalAlpha = 0.72;
+      fctx.fillStyle = p.c;
+      fctx.beginPath(); fctx.arc(p.x, p.y, p.r, 0, 6.2832); fctx.fill();
+    }
+    fctx.globalAlpha = 1;
+    fraf = requestAnimationFrame(fDraw);
+  }
+  window.addEventListener("resize", fResize, { passive:true });
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && !fraf) fraf = requestAnimationFrame(fDraw); });
+  fraf = requestAnimationFrame(fDraw);
+}
+
+// ---------- Pakistani Urdu ⇄ Roman Urdu Engine ----------
+const RU_MAP = {
+  assalam:"السلام",alaikum:"علیکم",salam:"سلام",allah:"اللہ",khuda:"خدا",mashallah:"ماشاءاللہ",inshallah:"انشاءاللہ",alhamdulillah:"الحمدللہ",subhanallah:"سبحان اللہ",shukriya:"شکریہ",meherbani:"مہربانی",
+  kya:"کیا",kia:"کیا",kyun:"کیوں",kyu:"کیوں",kaise:"کیسے",kese:"کیسے",kahan:"کہاں",kidhar:"کدھر",kab:"کب",kaun:"کون",kon:"کون",kitna:"کتنا",kitni:"کتنی",kitne:"کتنے",
+  hai:"ہے",hain:"ہیں",hn:"ہیں",ho:"ہو",hun:"ہوں",hoon:"ہوں",hoga:"ہوگا",hogi:"ہوگی",honge:"ہوں گے",tha:"تھا",thi:"تھی",the:"تھے",hota:"ہوتا",hoti:"ہوتی",hote:"ہوتے",
+  raha:"رہا",rahi:"رہی",rahe:"رہے",gaya:"گیا",gayi:"گئی",gaye:"گئے",gay:"گئے",gya:"گیا",aya:"آیا",aayi:"آئی",aaye:"آئے",aai:"آئی",
+  nahi:"نہیں",nahin:"نہیں",ni:"نہیں",na:"نہ",haan:"ہاں",han:"ہاں",jee:"جی",ji:"جی",bilkul:"بالکل",zaroor:"ضرور",shayad:"شاید",sirf:"صرف",bas:"بس",abhi:"ابھی",ab:"اب",phir:"پھر",
+  pehle:"پہلے",baad:"بعد",kal:"کل",aaj:"آج",parso:"پرسوں",subah:"صبح",shaam:"شام",raat:"رات",din:"دن",waqt:"وقت",saal:"سال",mahina:"مہینہ",hafta:"ہفتہ",
+  mein:"میں",main:"میں",mn:"میں",hum:"ہم",tum:"تم",aap:"آپ",ap:"آپ",mera:"میرا",meri:"میری",mere:"میرے",hamara:"ہمارا",hamari:"ہماری",hamare:"ہمارے",aapka:"آپ کا",aapki:"آپ کی",aapke:"آپ کے",tumhara:"تمہارا",uska:"اس کا",uski:"اس کی",unke:"ان کے",
+  yeh:"یہ",ye:"یہ",woh:"وہ",wo:"وہ",is:"اس",us:"اس",in:"ان",un:"ان",aur:"اور",ya:"یا",lekin:"لیکن",magar:"مگر",par:"پر",se:"سے",ko:"کو",ki:"کی",ka:"کا",ke:"کے",ne:"نے",bhi:"بھی",bi:"بھی",hi:"ہی",to:"تو",toh:"تو",tak:"تک",liya:"لیا",liye:"لیے",lia:"لیے",
+  saath:"ساتھ",sath:"ساتھ",kar:"کر",kr:"کر",karo:"کرو",karna:"کرنا",kiya:"کیا",karein:"کریں",karen:"کریں",karta:"کرتا",karti:"کرتی",karte:"کرتے",
+  bohat:"بہت",bahut:"بہت",bht:"بہت",zyada:"زیادہ",ziada:"زیادہ",kam:"کم",acha:"اچھا",achha:"اچھا",acchi:"اچھی",achhe:"اچھے",theek:"ٹھیک",thik:"ٹھیک",sahi:"صحیح",galat:"غلط",
+  khubsurat:"خوبصورت",zabardast:"زبردست",kamal:"کمال",maza:"مزہ",shuru:"شروع",khatam:"ختم",kaam:"کام",baat:"بات",cheez:"چیز",dost:"دوست",dosto:"دوستو",bhai:"بھائی",behan:"بہن",
+  duniya:"دنیا",zindagi:"زندگی",dil:"دل",pyar:"پیار",mohabbat:"محبت",ghar:"گھر",shehar:"شہر",mulk:"ملک",pakistan:"پاکستان",lahore:"لاہور",karachi:"کراچی",islamabad:"اسلام آباد",rawalpindi:"راولپنڈی",
+  sunna:"سننا",suno:"سنو",bolna:"بولنا",bolo:"بولو",dekhna:"دیکھنا",dekho:"دیکھو",dekh:"دیکھ",batao:"بتاؤ",batana:"بتانا",laga:"لگا",lagi:"لگی",lage:"لگے",milega:"ملے گا",milta:"ملتا",samajh:"سمجھ",smj:"سمجھ",talaffuz:"تلفظ",qudrati:"قدرتی",saaf:"صاف",awaz:"آواز",aawaz:"آواز",tariqa:"طریقہ",tareeqa:"طریقہ"
+};
+const UR_MAP = {};
+Object.keys(RU_MAP).forEach(k=>{ if(!UR_MAP[RU_MAP[k]]) UR_MAP[RU_MAP[k]] = k; });
+const RU_WORDS = new Set(Object.keys(RU_MAP));
+
+function detectLang(text){
+  const s = (text || "").trim(); if(!s) return "en";
+  const ar = (s.match(/[\u0600-\u06FF]/g) || []).length;
+  const lat = (s.match(/[A-Za-z]/g) || []).length;
+  if(ar > 0 && ar >= lat * .22) return "ur";
+  const words = s.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
+  let hits = 0; for(const w of words) if(RU_WORDS.has(w)) hits++;
+  return (hits >= 2 || (words.length <= 4 && hits >= 1) || (words.length && hits / words.length >= .18)) ? "ur-roman" : "en";
+}
+function normUrdu(s){
+  return String(s || "").replace(/[\u064A\u0649]/g,"ی").replace(/\u0643/g,"ک").replace(/[\u0629\u06C0]/g,"ہ")
+    .replace(/[\u0640\u200B-\u200D\uFEFF]/g,"").replace(/\u06D4/g,"۔ ").replace(/\u060C/g,"، ").replace(/\u061F/g,"؟ ")
+    .replace(/\.{4,}/g,"...").replace(/[ \t]{2,}/g," ").trim();
+}
+function cleanText(s){
+  return normUrdu(String(s || "").replace(/https?:\/\/\S+/g," ").replace(/[*_`~#>\[\]]+/g,"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu," ").replace(/[ \t]{2,}/g," "));
+}
+function localRomanToUrdu(t){ return normUrdu(t.replace(/[A-Za-z]+/g, w => RU_MAP[w.toLowerCase()] || w)); }
+function localUrduToRoman(t){
+  const cm = {"آ":"aa","ا":"a","ب":"b","پ":"p","ت":"t","ٹ":"t","ث":"s","ج":"j","چ":"ch","ح":"h","خ":"kh","د":"d","ڈ":"d","ذ":"z","ر":"r","ڑ":"r","ز":"z","ژ":"zh","س":"s","ش":"sh","ص":"s","ض":"z","ط":"t","ظ":"z","ع":"a","غ":"gh","ف":"f","ق":"q","ک":"k","گ":"g","ل":"l","م":"m","ن":"n","ں":"n","و":"o","ہ":"h","ھ":"h","ی":"i","ے":"e","ئ":"i","ؤ":"o","أ":"a","إ":"i","۔":".","،":",","؟":"?"};
+  return t.split(/(\s+)/).map(tok=>{
+    const cl = tok.replace(/[۔،؟!.,?]/g,"");
+    if(UR_MAP[cl]) return tok.replace(cl, UR_MAP[cl]);
+    return [...tok].map(ch => cm[ch] !== undefined ? cm[ch] : ch).join("");
+  }).join("").replace(/[ \t]{2,}/g," ").trim();
+}
+
+const STYLES = {
+  natural:"Sound like a warm, natural Pakistani human speaker with gentle breathing pauses.",
+  youtube:"Crisp, energetic YouTube/Reel pacing with clean punchy pauses.",
+  conversational:"Relaxed, friendly, conversational tone.",
+  documentary:"Clear, measured documentary narrator pacing.",
+  storyteller:"Expressive storytelling rhythm with thoughtful beats (...)."
+};
+async function optimizePronunciation(text, lang){
+  const style = $("ttsDelivery").value || "natural";
+  const clean = cleanText(text);
+  const sys = lang === "ur-roman"
+    ? "You are a native Pakistani Urdu voiceover director for ElevenLabs TTS. Convert Roman Urdu into 100% exact, natural Urdu script (اردو) with exact spelling (NO Hindi words, NO paraphrasing). Normalize (ی، ک، ہ، ے) and add natural breathing pauses (، ۔ ؟ ...). " + STYLES[style] + " Return ONLY the speakable Urdu script."
+    : lang === "ur"
+      ? "You are a native Pakistani Urdu voiceover director for ElevenLabs TTS. Keep every Urdu word with exact spelling, normalize (ی، ک، ہ، ے), and add natural breathing pauses (، ۔ ؟ ...). " + STYLES[style] + " Return ONLY the polished Urdu script."
+      : "You are an English voiceover director for ElevenLabs TTS. Expand awkward abbreviations and add natural breathing pauses. " + STYLES[style] + " Return ONLY the polished script.";
+  try{
+    const ac = new AbortController(); const t = setTimeout(()=>ac.abort(), 16000);
+    const res = await fetchJson(CHAT_API, { method:"POST", headers:{"Content-Type":"application/json"}, signal:ac.signal, body:JSON.stringify({ messages:[{role:"system",content:sys},{role:"user",content:clean}] }) });
+    clearTimeout(t);
+    const ans = res.d && typeof res.d.answer === "string" ? res.d.answer.trim().replace(/^["'“”`]+|["'“”`]+$/g,"") : "";
+    if(res.ok && ans && (lang === "en" ? /[A-Za-z]/.test(ans) : /[\u0600-\u06FF]/.test(ans))) return { ok:true, text:normUrdu(ans), note:"Pakistani Urdu Director applied." };
+  }catch{}
+  return lang === "ur-roman"
+    ? { ok:false, text:localRomanToUrdu(clean), note:"Smart dictionary applied (review/edit above)." }
+    : { ok:true, text:clean, note:"Urdu normalization & cleanup applied." };
+}
+async function exactConvert(text, dir){
+  const toUr = dir === "to-urdu";
+  const sys = toUr
+    ? "Exact Pakistani Urdu transliteration. Convert Roman Urdu to Urdu script (اردو) with 100% exact spelling (ی، ک، ہ، ے). Keep every word, line break, and punctuation identical. Return ONLY the converted Urdu text."
+    : "Exact Roman Urdu transliteration. Convert Urdu script (اردو) to clear, natural Pakistani Roman Urdu with exact spelling. Keep every word, line break, and punctuation identical. Return ONLY the converted Roman Urdu text.";
+  try{
+    const ac = new AbortController(); const t = setTimeout(()=>ac.abort(), 18000);
+    const res = await fetchJson(CHAT_API, { method:"POST", headers:{"Content-Type":"application/json"}, signal:ac.signal, body:JSON.stringify({ messages:[{role:"system",content:sys},{role:"user",content:text}] }) });
+    clearTimeout(t);
+    const ans = res.d && typeof res.d.answer === "string" ? res.d.answer.trim().replace(/^["'“”`]+|["'“”`]+$/g,"") : "";
+    if(res.ok && ans && (toUr ? /[\u0600-\u06FF]/.test(ans) : /[A-Za-z]/.test(ans))) return { ok:true, text:toUr ? normUrdu(ans) : ans };
+  }catch{}
+  return { ok:false, text:toUr ? localRomanToUrdu(text) : localUrduToRoman(text) };
+}
+
+// ---------- Audio Visualizer ----------
+let vizCtx = null, vizAn = null, vizRaf = 0;
+function setupViz(aud){
+  const cv = $("ttsViz"); if(!cv || REDUCED) return;
+  const c = cv.getContext("2d");
+  const size = ()=>{ const r = cv.getBoundingClientRect(); if(!r.width) return; const d = Math.min(devicePixelRatio||1,2); cv.width = r.width*d; cv.height = 62*d; c.setTransform(d,0,0,d,0,0); };
+  size(); window.addEventListener("resize", size, { passive:true });
+  const idle = ()=>{
+    const W = cv.getBoundingClientRect().width||300, H = 62; c.clearRect(0,0,W,H);
+    const g = c.createLinearGradient(0,0,W,0); g.addColorStop(0,"#10b981"); g.addColorStop(.5,"#38bdf8"); g.addColorStop(1,"#a855f7");
+    c.fillStyle = g; c.globalAlpha = .35;
+    for(let i=0,n=40,step=W/n;i<n;i++){ const bh = 6 + Math.sin(i*.45)*4; c.fillRect(i*step+2,(H-bh)/2,Math.max(2,step-4),bh); }
+    c.globalAlpha = 1;
+  };
+  idle();
+  const loop = ()=>{
+    if(aud.paused || !vizAn){ idle(); vizRaf = 0; return; }
+    const W = cv.getBoundingClientRect().width||300, H = 62;
+    const buf = new Uint8Array(vizAn.frequencyBinCount); vizAn.getByteFrequencyData(buf);
+    c.clearRect(0,0,W,H);
+    const g = c.createLinearGradient(0,H,0,0); g.addColorStop(0,"#10b981"); g.addColorStop(.55,"#38bdf8"); g.addColorStop(1,"#c084fc");
+    c.fillStyle = g;
+    for(let i=0,n=44,step=W/n;i<n;i++){ const bh = Math.max(4,(buf[Math.floor(i*buf.length/n)]/255)*(H-8)); c.fillRect(i*step+1.5,(H-bh)/2,Math.max(2,step-3.5),bh); }
+    vizRaf = requestAnimationFrame(loop);
+  };
+  aud.addEventListener("play", ()=>{
+    try{ if(!vizCtx){ vizCtx = new (AudioContext||webkitAudioContext)(); vizAn = vizCtx.createAnalyser(); vizAn.fftSize = 128; vizCtx.createMediaElementSource(aud).connect(vizAn); vizAn.connect(vizCtx.destination); } if(vizCtx.state==="suspended") vizCtx.resume(); }catch{}
+    if(!vizRaf) vizRaf = requestAnimationFrame(loop);
+  });
+  aud.addEventListener("pause", ()=>{ if(vizRaf){ cancelAnimationFrame(vizRaf); vizRaf = 0; } idle(); });
+  aud.addEventListener("ended", ()=>{ if(vizRaf){ cancelAnimationFrame(vizRaf); vizRaf = 0; } idle(); });
+}
+
+// ---------- Voice Generator State ----------
+const ttsText = $("ttsText"), ttsGen = $("ttsGen"), ttsSt = $("ttsSt"), ttsVoice = $("ttsVoice"),
+      ttsSearch = $("ttsSearch"), ttsLang = $("ttsLang"), ttsChips = $("ttsChips"),
+      ttsVs = $("ttsVs"), ttsAudio = $("ttsAudio");
+setupViz(ttsAudio);
+
+let voices = [], activeCat = "all", maxChars = 5000, emotionOk = false,
+    loadingVoices = false, generating = false, audioUrl = null, previewAudio = null,
+    fixedSrc = "", curSpeed = 1, undoStack = "";
+
+const setSt = (el, msg, cls)=>{ el.textContent = msg || ""; el.className = "st" + (cls ? " " + cls : ""); };
+const setOut = s=>{ $("ttsLoad").hidden = s !== "load"; $("ttsReady").hidden = s !== "ready"; };
+const stopPreview = ()=>{ if(previewAudio){ previewAudio.pause(); previewAudio = null; } };
+const saveUndo = v=>{ undoStack = v; $("ttsUndoBtn").hidden = false; };
+
+function updateEst(){
+  const raw = ttsText.value;
+  const words = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+  $("mDur").textContent = "~" + Math.round((words / 2.3) / curSpeed) + "s";
+  ttsText.dir = /[\u0600-\u06FF]/.test(raw) ? "rtl" : "ltr";
+  const b = $("ttsDetectBadge"), sel = $("ttsOutputLang").value;
+  const det = sel === "auto" ? detectLang(raw) : sel;
+  if(!raw.trim() && sel === "auto"){ b.textContent = "AUTO"; b.className = "pron-badge"; }
+  else if(det === "ur"){ b.textContent = "URDU"; b.className = "pron-badge ur"; }
+  else if(det === "ur-roman"){ b.textContent = "ROMAN URDU"; b.className = "pron-badge ro"; }
+  else { b.textContent = "ENGLISH"; b.className = "pron-badge"; }
+}
+function fmtErr(status, data){
+  let msg = data && data.error; if(msg && typeof msg === "object") msg = msg.message; if(typeof msg !== "string") msg = "";
+  if(status === 0) return msg;
+  const base = (status===400||status===422) ? "Request not accepted ("+status+")." : status===401 ? "Auth failed (401). Check ELEVENLABS_API_KEY." : (status===402||status===403) ? "Not available on current ElevenLabs plan ("+status+")." : status===429 ? "Rate limit reached (429). Try again shortly." : status>=500 ? "Voice server error ("+status+")." : "Request failed ("+status+").";
+  return (base + (msg ? " " + msg : "")).slice(0, 260);
+}
+const CATS = [
+  ["male","Male",v=>v.gender==="male"],["female","Female",v=>v.gender==="female"],
+  ["cloned","Cloned",v=>/cloned|generated/.test(v.cat)],["young","Young",v=>/young/.test(v.age)],
+  ["mature","Mature",v=>/middle|mature/.test(v.age)],["deep","Deep",v=>/\b(deep|low|bass|baritone)\b/.test((v.style+" "+v.desc).toLowerCase())],
+  ["soft","Soft",v=>/\b(soft|gentle|warm|calm|whisper\w*)\b/.test((v.style+" "+v.desc).toLowerCase())]
+];
+const mapVoice = r=>{
+  const id = r && (r.voice_id || r.id); if(!id || !r.name) return null;
+  const l = r.labels || {};
+  return { id:String(id), name:String(r.name), cat:String(r.category||"").toLowerCase(), desc:String(r.description||l.description||""), gender:String(l.gender||"").toLowerCase(), age:String(l.age||"").toLowerCase(), style:String(l.descriptive||l.use_case||"").toLowerCase(), accent:String(l.accent||""), prev:typeof r.preview_url==="string"&&/^https:\/\//i.test(r.preview_url)?r.preview_url:"", langs:[...new Set((Array.isArray(r.verified_languages)?r.verified_languages:[]).map(x=>x&&x.language).filter(Boolean))] };
+};
+function renderVoiceInfo(){
+  stopPreview();
+  const pw = $("ttsPreviewWrap"); pw.replaceChildren();
+  const v = voices.find(x=>x.id===ttsVoice.value); if(!v) return;
+  try{ localStorage.setItem("tf_last_voice", v.id); }catch{}
+  ttsVs.textContent = [v.cat==="cloned"?"★ Cloned":"", v.gender, v.accent].filter(Boolean).join(" · ") || "ElevenLabs voice";
+  if(v.prev){
+    const btn = document.createElement("button"); btn.type = "button"; btn.textContent = "▶ Preview";
+    btn.onclick = ()=>{
+      if(previewAudio){ stopPreview(); btn.textContent = "▶ Preview"; return; }
+      previewAudio = new Audio(v.prev); btn.textContent = "■ Stop";
+      previewAudio.onended = ()=>{ previewAudio = null; btn.textContent = "▶ Preview"; };
+      previewAudio.play().catch(()=>{ previewAudio = null; btn.textContent = "Unavailable"; });
+    };
+    pw.append(btn);
+  }
+}
+function renderVoiceList(selectId){
+  const cat = CATS.find(c=>c[0]===activeCat), q = ttsSearch.value.trim().toLowerCase(), lg = ttsLang.value;
+  const list = voices.filter(v=>(!cat||cat[2](v))&&(!lg||v.langs.includes(lg))&&(!q||[v.name,v.desc,v.gender,v.age,v.style,v.accent,v.cat].join(" ").toLowerCase().includes(q)));
+  let saved = ""; try{ saved = localStorage.getItem("tf_last_voice") || ""; }catch{}
+  const prev = selectId || ttsVoice.value || saved;
+  ttsVoice.replaceChildren();
+  if(list.length){ list.forEach(v=>ttsVoice.append(new Option(v.name + (v.cat==="cloned"?" ★":""), v.id))); ttsVoice.disabled = false; if(list.some(v=>v.id===prev)) ttsVoice.value = prev; }
+  else { ttsVoice.append(new Option("No voices match", "")); ttsVoice.disabled = true; }
+  renderVoiceInfo();
+}
+function renderChips(){
+  ttsChips.replaceChildren();
+  [["all","All",()=>true], ...CATS].forEach(([k,lbl,fn])=>{
+    const cnt = voices.filter(fn).length; if(!cnt && k !== "all") return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = lbl + " (" + cnt + ")";
+    b.setAttribute("aria-pressed", String(activeCat === k));
+    b.onclick = ()=>{ activeCat = k; [...ttsChips.children].forEach(c=>c.setAttribute("aria-pressed", String(c===b))); renderVoiceList(); };
+    ttsChips.append(b);
+  });
+}
+async function loadVoices(preferId){
+  if(loadingVoices) return; loadingVoices = true; $("ttsRetry").hidden = true; ttsVs.textContent = "Loading voices…";
+  const res = await fetchJson(VOICE_API + "/voices"); loadingVoices = false;
+  const arr = Array.isArray(res.d) ? res.d : res.d.voices;
+  if(!res.ok || !Array.isArray(arr)){ ttsVs.textContent = "Could not load voices."; $("ttsRetry").hidden = false; return; }
+  voices = arr.map(mapVoice).filter(Boolean);
+  const feat = (!Array.isArray(res.d) && res.d.features) || {};
+  if(Number.isInteger(feat.max_chars) && feat.max_chars > 0){ maxChars = feat.max_chars; ttsText.maxLength = maxChars; }
+  emotionOk = feat.emotion_tags === true;
+  $$('input[name="ttsEm"]').forEach(r=>{ if(r.value) r.disabled = !emotionOk; });
+  $("ttsEmNote").textContent = emotionOk ? "Emotion tags applied automatically." : "Emotion tags unavailable on current Worker config.";
+  const langs = [...new Set(voices.flatMap(v=>v.langs))].sort();
+  $("ttsLangBox").hidden = !langs.length; ttsLang.replaceChildren(new Option("Any language", "")); langs.forEach(l=>ttsLang.append(new Option(l,l)));
+  ttsSearch.disabled = false; renderChips(); renderVoiceList(preferId); ttsGen.disabled = generating || !voices.length;
+}
+
+// History
+const HIST_KEY = "tf_tts_hist_v5";
+let hist = []; try{ hist = JSON.parse(localStorage.getItem(HIST_KEY)||"[]"); if(!Array.isArray(hist)) hist = []; }catch{}
+function renderHist(){
+  $("ttsHistWrap").hidden = !hist.length;
+  $("ttsHistList").replaceChildren();
+  hist.forEach((s,i)=>{
+    const row = document.createElement("div"); row.className = "item-row";
+    const sp = document.createElement("span"); sp.textContent = s;
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "Load";
+    b.onclick = ()=>{ saveUndo(ttsText.value); ttsText.value = s; updateEst(); toast("Script loaded!"); };
+    row.append(sp, b); $("ttsHistList").append(row);
+  });
+}
+$("ttsHistClear").addEventListener("click", e=>{ e.preventDefault(); hist = []; try{ localStorage.removeItem(HIST_KEY); }catch{} renderHist(); });
+renderHist();
+
+// 1-Tap Actions
+async function runConv(dir){
+  const raw = ttsText.value.trim(), cs = $("convStatus");
+  if(!raw){ setSt(cs, "Type a script first.", "warn"); ttsText.focus(); return; }
+  $("btnToUrdu").disabled = $("btnToRoman").disabled = true;
+  setSt(cs, dir==="to-urdu" ? "Converting to exact اردو…" : "Converting to exact Roman Urdu…");
+  saveUndo(ttsText.value);
+  const res = await exactConvert(raw, dir);
+  ttsText.value = res.text; $("ttsOutputLang").value = dir==="to-urdu" ? "ur" : "ur-roman";
+  fixedSrc = ""; updateEst();
+  setSt(cs, res.ok ? "Converted! Tap Undo anytime." : "Converted with local dictionary (review names).", res.ok ? "good" : "warn");
+  $("btnToUrdu").disabled = $("btnToRoman").disabled = false;
+  toast(dir==="to-urdu" ? "Converted to اردو!" : "Converted to Roman Urdu!");
+}
+$("btnToUrdu").addEventListener("click", ()=>runConv("to-urdu"));
+$("btnToRoman").addEventListener("click", ()=>runConv("to-roman"));
+$("ttsUndoBtn").addEventListener("click", ()=>{ if(!undoStack) return; const t = ttsText.value; ttsText.value = undoStack; undoStack = t; updateEst(); toast("Restored!"); });
+$("ttsFormat").addEventListener("click", ()=>{
+  saveUndo(ttsText.value);
+  ttsText.value = ttsText.value.replace(/[ \t]+/g," ").replace(/\s+([,.;!?؟،۔])/g,"$1").replace(/([,.;!?؟،۔])([^\s\n0-9])/g,"$1 $2").replace(/\.{4,}/g,"...").trim();
+  updateEst(); toast("Pacing polished!");
+});
+$("ttsCopyMain").addEventListener("click", async()=>{ try{ await navigator.clipboard.writeText(ttsText.value); toast("Copied!"); }catch{} });
+$("ttsClear").addEventListener("click", ()=>{ if(ttsText.value) saveUndo(ttsText.value); ttsText.value = ""; updateEst(); ttsText.focus(); });
+$("ttsStripFx").addEventListener("click", ()=>{ saveUndo(ttsText.value); ttsText.value = cleanText(ttsText.value); updateEst(); toast("Symbols cleaned!"); });
+$("ttsPauses").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-ps]"); if(!b) return;
+  const s = ttsText.selectionStart || ttsText.value.length;
+  ttsText.value = ttsText.value.slice(0,s) + b.dataset.ps + ttsText.value.slice(ttsText.selectionEnd||s);
+  updateEst(); ttsText.focus();
+});
+$("voiceEx").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-vt]"); if(!b) return;
+  if(ttsText.value) saveUndo(ttsText.value); ttsText.value = b.dataset.vt; updateEst(); toast("Template loaded!");
+});
+$("frApply").addEventListener("click", ()=>{
+  const f = $("frFind").value; if(!f){ toast("Enter word to find."); return; }
+  const parts = ttsText.value.split(f); if(parts.length < 2){ toast("Not found."); return; }
+  saveUndo(ttsText.value); ttsText.value = parts.join($("frRep").value); updateEst(); toast("Replaced " + (parts.length-1) + "!");
+});
+$("btnSplitScript").addEventListener("click", ()=>{
+  const raw = ttsText.value.trim(), list = $("chunkList"); list.replaceChildren();
+  if(!raw){ toast("Enter a script first."); return; }
+  const sents = raw.split(/(?<=[.!?؟۔\n])\s+/).filter(Boolean), chunks = []; let buf = "";
+  for(const s of sents){ if((buf+" "+s).trim().split(/\s+/).length > 65 && buf){ chunks.push(buf.trim()); buf = s; } else buf = (buf?buf+" ":"")+s; }
+  if(buf.trim()) chunks.push(buf.trim());
+  chunks.forEach((ch,i)=>{
+    const r = document.createElement("div"); r.className = "item-row";
+    const p = document.createElement("p"); p.textContent = "Part " + (i+1) + ": " + ch;
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "Load";
+    b.onclick = ()=>{ saveUndo(ttsText.value); ttsText.value = ch; updateEst(); toast("Part "+(i+1)+" loaded!"); };
+    r.append(p,b); list.append(r);
+  });
+  toast("Split into " + chunks.length + " part(s)!");
+});
+
+ttsText.addEventListener("input", ()=>{ updateEst(); if(fixedSrc && ttsText.value.trim() !== fixedSrc) fixedSrc = ""; });
+$("ttsOutputLang").addEventListener("change", updateEst);
+ttsSearch.addEventListener("input", ()=>renderVoiceList());
+ttsLang.addEventListener("change", ()=>renderVoiceList());
+ttsVoice.addEventListener("change", renderVoiceInfo);
+$("ttsRetry").addEventListener("click", ()=>loadVoices());
+$("ttsRefresh").addEventListener("click", ()=>loadVoices(ttsVoice.value));
+
+$("ttsPreviewFix").addEventListener("click", async()=>{
+  const raw = ttsText.value.trim(); if(!raw){ $("ttsPronSt").textContent = "Type a script first."; return; }
+  $("ttsPreviewFix").disabled = true; $("ttsPfLabel").textContent = "Fixing…";
+  const lang = $("ttsOutputLang").value === "auto" ? detectLang(raw) : $("ttsOutputLang").value;
+  const out = await optimizePronunciation(raw, lang);
+  $("ttsFixedText").value = out.text; $("ttsFixedWrap").hidden = false; $("ttsResetFix").hidden = false;
+  $("ttsPronSt").textContent = out.note; fixedSrc = raw;
+  $("ttsPreviewFix").disabled = false; $("ttsPfLabel").textContent = "Preview Fixed Urdu Script";
+});
+$("ttsResetFix").addEventListener("click", ()=>{ $("ttsFixedWrap").hidden = true; $("ttsFixedText").value = ""; $("ttsResetFix").hidden = true; $("ttsPronSt").textContent = ""; fixedSrc = ""; });
+$("ttsCopyFix").addEventListener("click", async()=>{ try{ await navigator.clipboard.writeText($("ttsFixedText").value); toast("Copied!"); }catch{} });
+
+$("ttsSpeedBar").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-spd]"); if(!b) return;
+  curSpeed = parseFloat(b.dataset.spd) || 1; ttsAudio.playbackRate = curSpeed;
+  $$("#ttsSpeedBar button[data-spd]").forEach(x=>x.classList.toggle("on", x===b));
+  updateEst(); toast("Speed: " + curSpeed + "x");
+});
+$("ttsLoopBtn").addEventListener("click", ()=>{
+  ttsAudio.loop = !ttsAudio.loop; $("ttsLoopBtn").classList.toggle("on", ttsAudio.loop);
+  $("ttsLoopBtn").setAttribute("aria-pressed", String(ttsAudio.loop));
+  $("ttsLoopBtn").textContent = "↻ Loop: " + (ttsAudio.loop ? "On" : "Off");
+});
+
+function clearAudio(){ ttsAudio.pause(); ttsAudio.removeAttribute("src"); ttsAudio.load(); if(audioUrl){ URL.revokeObjectURL(audioUrl); audioUrl = null; } }
+ttsGen.addEventListener("click", async()=>{
+  if(generating) return;
+  const raw = ttsText.value.trim(), voice = voices.find(v=>v.id===ttsVoice.value);
+  if(!raw){ setSt(ttsSt, "Please write a script first.", "err"); ttsText.focus(); return; }
+  if(!voice){ setSt(ttsSt, "Please choose a voice.", "err"); return; }
+
+  hist = [raw.slice(0,220), ...hist.filter(x=>x!==raw.slice(0,220))].slice(0,6);
+  try{ localStorage.setItem(HIST_KEY, JSON.stringify(hist)); }catch{} renderHist();
+
+  const sel = $("ttsOutputLang").value, scriptLang = sel === "auto" ? detectLang(raw) : sel;
+  const apiLang = (scriptLang === "ur-roman" || scriptLang === "ur") ? "ur" : scriptLang;
+  let finalTxt = raw;
+  const preview = !$("ttsFixedWrap").hidden ? $("ttsFixedText").value.trim() : "";
+  if(preview && fixedSrc === raw) finalTxt = preview;
+  else if($("ttsPronFix").checked){
+    generating = true; ttsGen.disabled = true; $("ttsGl").textContent = "Optimizing…"; $("ttsGs").hidden = false; $("ttsGi").style.display = "none";
+    const out = await optimizePronunciation(raw, scriptLang);
+    finalTxt = out.text; $("ttsFixedText").value = out.text; $("ttsFixedWrap").hidden = false; $("ttsResetFix").hidden = false; $("ttsPronSt").textContent = out.note; fixedSrc = raw; generating = false;
+  }
+
+  const em = emotionOk ? ($$('input[name="ttsEm"]:checked')[0]||{}).value || "" : "";
+  const tags = { happy:"[happy]", sad:"[sad]", angry:"[angry]", excited:"[excited]", calm:"[peaceful]", serious:"[serious]", storytelling:"[expressive storytelling]" };
+  generating = true; ttsGen.disabled = true; stopPreview(); clearAudio();
+  $("ttsGl").textContent = "Generating…"; $("ttsGs").hidden = false; $("ttsGi").style.display = "none";
+  setOut("load"); setSt(ttsSt, "Creating your voice…");
+  const ac = new AbortController(), tm = setTimeout(()=>ac.abort(), 90000);
+  try{
+    const res = await fetch(VOICE_API + "/generate", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ text:(em&&tags[em]?tags[em]+" ":"")+finalTxt, voice_id:voice.id, language_code:apiLang, script_language:scriptLang }), signal:ac.signal });
+    if(!res.ok){ let e = null; try{ e = JSON.parse(await res.text()); }catch{} throw new Error(fmtErr(res.status, e)); }
+    const blob = await res.blob();
+    if(!blob.size || !/^audio\//i.test(blob.type)) throw new Error("No audio returned.");
+    audioUrl = URL.createObjectURL(blob); ttsAudio.src = audioUrl; ttsAudio.playbackRate = curSpeed;
+    $("ttsDl").href = audioUrl; $("ttsDl").download = "trifactyse-voice-" + Date.now() + ".mp3";
+    setOut("ready"); setSt(ttsSt, "Ready! Press Play or Download MP3.", "good"); toast("Voice ready!");
+  }catch(err){ setOut("none"); setSt(ttsSt, "Error: " + (err.name==="AbortError"?"Timed out.":err.message), "err"); }
+  finally{ clearTimeout(tm); generating = false; ttsGen.disabled = !voices.length; $("ttsGl").textContent = "Generate Voice"; $("ttsGs").hidden = true; $("ttsGi").style.display = ""; }
+});
+$("ttsAgain").addEventListener("click", ()=>{ clearAudio(); setOut("none"); setSt(ttsSt, ""); ttsText.focus(); });
+updateEst(); setOut("none"); loadVoices();
+
+
+// ---------- AI Voice Power Tools (uses existing CHAT_API) ----------
+async function callVoiceAI(sys, userText){
+  const ac = new AbortController();
+  const t = setTimeout(()=>ac.abort(), 22000);
+  try{
+    const res = await fetchJson(CHAT_API, {
+      method:"POST", headers:{"Content-Type":"application/json"}, signal:ac.signal,
+      body:JSON.stringify({ messages:[{role:"system",content:sys},{role:"user",content:userText}] })
+    });
+    clearTimeout(t);
+    const ans = res.d && typeof res.d.answer === "string" ? res.d.answer.trim().replace(/^["'“”`]+|["'“”`]+$/g,"") : "";
+    if(res.ok && ans) return { ok:true, text:ans };
+    return { ok:false, error:(res.d && res.d.error) || "AI API did not respond." };
+  }catch(e){
+    clearTimeout(t);
+    return { ok:false, error:"Request timed out or network error." };
+  }
+}
+
+function setAiPtBusy(busy, msg){
+  $("aiWriteScript").disabled = busy;
+  $$(".ai-pt-btn").forEach(b=>b.disabled = busy);
+  $("aiPtStatus").textContent = msg || "";
+}
+
+$("aiWriteScript").addEventListener("click", async()=>{
+  const topic = $("aiTopic").value.trim();
+  if(!topic){ $("aiPtStatus").textContent = "Pehle koi topic likhein."; $("aiTopic").focus(); return; }
+  const langPref = $("ttsOutputLang").value;
+  const det = langPref === "auto" ? detectLang(topic) : langPref;
+  const langLabel = det === "ur" ? "natural Pakistani Urdu script (اردو)" : det === "ur-roman" ? "natural Pakistani Roman Urdu" : "crisp English";
+  setAiPtBusy(true, "AI script likh raha hai…");
+  const sys = "You are a top YouTube & Reels voiceover scriptwriter. Write a punchy, natural 25-30 second spoken voiceover script (around 60-75 words) in " + langLabel + " with natural breathing pauses (punctuation). Return ONLY the ready-to-speak script, no headings or stage directions.";
+  const out = await callVoiceAI(sys, topic);
+  if(out.ok){
+    if(ttsText.value.trim()) saveUndo(ttsText.value);
+    ttsText.value = det === "ur" ? normUrdu(out.text) : out.text;
+    updateEst(); fixedSrc = "";
+    setAiPtBusy(false, "Ready! Script editor mein load ho gaya (Undo se wapas ja sakte hain).");
+    toast("AI Script ready!");
+  } else {
+    setAiPtBusy(false, "Error: " + out.error);
+  }
+});
+
+const AI_PT_PROMPTS = {
+  hook: "Add a super scroll-stopping 1-sentence viral hook at the beginning of this voiceover script while keeping the same language and the rest of the message natural and speakable. Return ONLY the updated script.",
+  shorten: "Tighten this script into a punchy 25-30 second Reel/Short voiceover (around 55-70 words) in the exact same language without losing the core point. Return ONLY the shortened script.",
+  expressive: "Rewrite this script in the exact same language so it sounds much more human, energetic, warm, and natural when read aloud by ElevenLabs AI, adding thoughtful pauses (..., commas, periods). Return ONLY the script.",
+  "to-en": "Translate this voiceover script into natural, conversational, ready-to-speak English. Keep the tone and pacing. Return ONLY the English script.",
+  "to-ur": "Translate this voiceover script into natural, crisp Pakistani Urdu script (اردو، normalized letters ی، ک، ہ، ے) with natural breathing punctuation (، ۔ ؟). Return ONLY the Urdu script.",
+  story: "Adapt this script in the exact same language into a rich, cinematic documentary/storyteller voiceover with dramatic pauses (...). Return ONLY the script."
+};
+
+$$(".ai-pt-btn").forEach(btn=>{
+  btn.addEventListener("click", async()=>{
+    const mode = btn.dataset.aipt;
+    const raw = ttsText.value.trim();
+    if(!raw){ $("aiPtStatus").textContent = "Pehle script likhein ya 'Write Script' use karein."; ttsText.focus(); return; }
+    setAiPtBusy(true, "AI process kar raha hai…");
+    const out = await callVoiceAI(AI_PT_PROMPTS[mode], raw);
+    if(out.ok){
+      saveUndo(ttsText.value);
+      ttsText.value = mode === "to-ur" ? normUrdu(out.text) : out.text;
+      if(mode === "to-ur") $("ttsOutputLang").value = "ur";
+      else if(mode === "to-en") $("ttsOutputLang").value = "en";
+      updateEst(); fixedSrc = "";
+      setAiPtBusy(false, "Done! Tap ↩ Undo if you want the previous version.");
+      toast("AI tool applied!");
+    } else {
+      setAiPtBusy(false, "Error: " + out.error);
+    }
+  });
+});
+
+// ---------- Voice Clone ----------
+const CLONE_KEY = "tf_cloned_voices_v1", MAX_FILES = 5, MAX_MB = 10;
+let samples = [], rec = null, recChunks = [], recTimer = 0, recSecs = 0;
+let clones = []; try{ clones = JSON.parse(localStorage.getItem(CLONE_KEY)||"[]"); if(!Array.isArray(clones)) clones = []; }catch{}
+const fmtSize = b => b < 1048576 ? Math.max(1,Math.round(b/1024))+" KB" : (b/1048576).toFixed(1)+" MB";
+const saveClones = ()=>{ try{ localStorage.setItem(CLONE_KEY, JSON.stringify(clones.slice(0,20))); }catch{} };
+
+function renderSamples(){
+  const w = $("clSamples"); w.replaceChildren(); let tot = 0;
+  samples.forEach((s,i)=>{
+    tot += s.file.size;
+    const d = document.createElement("div"); d.className = "sample-item";
+    const row = document.createElement("div"); row.className = "lb";
+    const nm = document.createElement("span"); nm.textContent = s.file.name + " (" + fmtSize(s.file.size) + ")";
+    const rm = document.createElement("button"); rm.type = "button"; rm.className = "lk"; rm.textContent = "Remove";
+    rm.onclick = ()=>{ URL.revokeObjectURL(s.url); samples.splice(i,1); renderSamples(); };
+    row.append(nm,rm);
+    const a = document.createElement("audio"); a.controls = true; a.src = s.url;
+    d.append(row,a); w.append(d);
+  });
+  $("clQualFill").style.width = Math.min(100,(samples.length/MAX_FILES)*100) + "%";
+  $("clQualCount").textContent = samples.length + " / " + MAX_FILES + " files";
+  $("clQualSize").textContent = fmtSize(tot);
+}
+function addFiles(list){
+  for(const f of list){
+    if(samples.length >= MAX_FILES){ toast("Max 5 files."); break; }
+    if(!/^audio\//i.test(f.type) && !/\.(mp3|wav|m4a|ogg|webm|flac)$/i.test(f.name)){ setSt($("clStatus"), f.name + " unsupported.", "err"); continue; }
+    if(f.size > MAX_MB * 1048576){ setSt($("clStatus"), f.name + " exceeds 10 MB.", "err"); continue; }
+    samples.push({ file:f, url:URL.createObjectURL(f) });
+  }
+  renderSamples();
+}
+const drop = $("clDrop"), fileIn = $("clFile");
+drop.addEventListener("click", ()=>fileIn.click());
+drop.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fileIn.click(); } });
+fileIn.addEventListener("change", ()=>{ addFiles([...fileIn.files]); fileIn.value = ""; });
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev, e=>{ e.preventDefault(); drop.classList.add("dragover"); }));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev, e=>{ e.preventDefault(); drop.classList.remove("dragover"); }));
+drop.addEventListener("drop", e=>{ if(e.dataTransfer && e.dataTransfer.files.length) addFiles([...e.dataTransfer.files]); });
+
+$("clRecBtn").addEventListener("click", async()=>{
+  if(rec){ rec.stop(); return; }
+  if(!navigator.mediaDevices || !window.MediaRecorder){ setSt($("clStatus"), "Mic recording not supported.", "err"); return; }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    recChunks = []; recSecs = 0; rec = new MediaRecorder(stream); const mime = rec.mimeType || "audio/webm";
+    rec.ondataavailable = e=>{ if(e.data.size) recChunks.push(e.data); };
+    rec.onstop = ()=>{
+      clearInterval(recTimer); stream.getTracks().forEach(t=>t.stop()); rec = null;
+      $("clRecBtn").classList.remove("recording"); $("clRecBtn").textContent = "● Record";
+      $("clRecStatus").textContent = "Added (" + recSecs + "s)";
+      if(recChunks.length){ addFiles([new File(recChunks,"sample-"+Date.now()+"."+(mime.includes("mp4")?"m4a":"webm"),{type:mime})]); toast("Sample added!"); }
+    };
+    rec.start(); $("clRecBtn").classList.add("recording"); $("clRecBtn").textContent = "■ Stop"; $("clRecStatus").textContent = "Recording… 0s";
+    recTimer = setInterval(()=>{ recSecs++; $("clRecStatus").textContent = "Recording… " + recSecs + "s"; }, 1000);
+  }catch(err){ rec = null; setSt($("clStatus"), "Mic error: " + (err.message||err.name), "err"); }
+});
+
+function renderClones(){
+  const l = $("clList"); l.replaceChildren(); $("clEmpty").hidden = clones.length > 0;
+  clones.forEach((v,i)=>{
+    const r = document.createElement("div"); r.className = "item-row";
+    const sp = document.createElement("span"); sp.innerHTML = "<b>" + v.name.replace(/</g,"&lt;") + "</b>";
+    const use = document.createElement("button"); use.type = "button"; use.className = "btn pri"; use.textContent = "Use";
+    use.onclick = async()=>{ switchTab("generate", true); activeCat = "all"; ttsSearch.value = ""; await loadVoices(v.voice_id); toast("Selected: " + v.name); };
+    const del = document.createElement("button"); del.type = "button"; del.className = "btn btn-del"; del.textContent = "Delete";
+    del.onclick = async()=>{
+      if(!confirm('Delete "' + v.name + '"?')) return; del.disabled = true;
+      const res = await fetchJson(VOICE_API + "/clone/" + encodeURIComponent(v.voice_id), { method:"DELETE" });
+      if(res.ok || res.s===404){ clones.splice(i,1); saveClones(); renderClones(); toast("Deleted"); if(res.ok) loadVoices(); }
+      else { del.disabled = false; setSt($("clStatus"), fmtErr(res.s,res.d), "err"); }
+    };
+    r.append(sp, use, del); l.append(r);
+  });
+}
+renderClones();
+$("clExportJson").addEventListener("click", async()=>{ if(!clones.length){ toast("Nothing to copy."); return; } try{ await navigator.clipboard.writeText(JSON.stringify(clones,null,2)); toast("Copied JSON!"); }catch{} });
+$("clClearLocal").addEventListener("click", ()=>{ clones = []; saveClones(); renderClones(); toast("Cleared"); });
+
+$("clSubmit").addEventListener("click", async()=>{
+  const name = $("clName").value.trim(), st = $("clStatus");
+  if(!name){ setSt(st, "Enter a voice name.", "err"); $("clName").focus(); return; }
+  if(!samples.length){ setSt(st, "Add at least 1 audio sample.", "err"); return; }
+  if(!$("clConsent").checked){ setSt(st, "Confirm voice permission first.", "err"); return; }
+  const fd = new FormData(); fd.append("name", name);
+  if($("clDesc").value.trim()) fd.append("description", $("clDesc").value.trim());
+  if($("clAccent").value.trim()) fd.append("labels", JSON.stringify({ accent:$("clAccent").value.trim() }));
+  fd.append("remove_background_noise", $("clDenoise").checked ? "true" : "false");
+  samples.forEach(s=>fd.append("files", s.file, s.file.name));
+
+  $("clSubmit").disabled = true; $("clSpin").hidden = false; $("clIco").style.display = "none"; $("clBtnLbl").textContent = "Cloning…";
+  setSt(st, "Creating voice clone…");
+  const res = await fetchJson(VOICE_API + "/clone", { method:"POST", body:fd });
+  $("clSubmit").disabled = false; $("clSpin").hidden = true; $("clIco").style.display = ""; $("clBtnLbl").textContent = "Create Voice Clone";
+  if(!res.ok || !res.d || !res.d.voice_id){ setSt(st, fmtErr(res.s,res.d), "err"); return; }
+  const entry = { voice_id:String(res.d.voice_id), name:String(res.d.name||name), created:new Date().toLocaleDateString() };
+  clones = [entry, ...clones.filter(x=>x.voice_id!==entry.voice_id)]; saveClones(); renderClones();
+  setSt(st, '"' + entry.name + '" cloned! Tap Use to speak with it.', "good"); toast("Voice cloned!");
+  samples.forEach(s=>URL.revokeObjectURL(s.url)); samples = []; renderSamples();
+  $("clName").value = ""; $("clDesc").value = ""; $("clAccent").value = ""; $("clConsent").checked = false;
+  loadVoices(entry.voice_id);
+});
+
+// ---------- Section 3: Voice Enhance HD (1-Tap Heavy Studio Broadcast Chain) ----------
+(function(){
+  function setEnhProg(pct){
+    const w = $("enhProgWrap"), f = $("enhProgFill");
+    if(!w || !f) return;
+    if(pct === null){ w.hidden = true; f.style.width = "0%"; return; }
+    w.hidden = false; f.style.width = Math.max(4, Math.min(100, pct)) + "%";
+  }
+  const enhFile = $("enhFile"), enhDrop = $("enhDrop"), enhRun = $("enhRun"),
+        enhStatus = $("enhStatus"), enhAudio = $("enhAudio"), enhDl = $("enhDl"),
+        enhOut = $("enhOut"), enhFileInfo = $("enhFileInfo"), enhWave = $("enhWave");
+  if(!enhFile || !enhDrop) return;
+
+  let rawFile = null, origUrl = null, enhUrl = null, origBuf = null, enhBuf = null;
+
+  function setEnhFile(f){
+    if(!f) return;
+    if(!/^(audio|video)\//i.test(f.type) && !/\.(mp3|wav|m4a|ogg|flac|mp4|webm|mov)$/i.test(f.name)){
+      setSt(enhStatus, "Unsupported file format. Upload audio or video.", "err"); return;
+    }
+    if(f.size > 150 * 1024 * 1024){
+      setSt(enhStatus, "File is too large (max 150 MB).", "err"); return;
+    }
+    rawFile = f; origBuf = null; enhBuf = null;
+    if(origUrl) URL.revokeObjectURL(origUrl);
+    if(enhUrl){ URL.revokeObjectURL(enhUrl); enhUrl = null; }
+    origUrl = URL.createObjectURL(f);
+    enhOut.hidden = true;
+    $("enhDropTitle").textContent = f.name;
+    const isVid = /^video\//i.test(f.type) || /\.(mp4|webm|mov)$/i.test(f.name);
+    enhFileInfo.textContent = (isVid ? "Video audio" : "Audio") + " · " + fmtSize(f.size) + " · Ready";
+    enhRun.disabled = false;
+    setSt(enhStatus, "");
+  }
+
+  enhDrop.addEventListener("click", ()=>enhFile.click());
+  enhDrop.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); enhFile.click(); } });
+  enhFile.addEventListener("change", ()=>{ if(enhFile.files[0]) setEnhFile(enhFile.files[0]); enhFile.value = ""; });
+  ["dragenter","dragover"].forEach(ev=>enhDrop.addEventListener(ev, e=>{ e.preventDefault(); enhDrop.classList.add("dragover"); }));
+  ["dragleave","drop"].forEach(ev=>enhDrop.addEventListener(ev, e=>{ e.preventDefault(); enhDrop.classList.remove("dragover"); }));
+  enhDrop.addEventListener("drop", e=>{ if(e.dataTransfer && e.dataTransfer.files[0]) setEnhFile(e.dataTransfer.files[0]); });
+
+  function drawStaticWave(buffer, color){
+    if(!enhWave || !buffer) return;
+    const ctx = enhWave.getContext("2d");
+    const W = Math.max(260, enhWave.getBoundingClientRect().width || 320), H = 70;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    enhWave.width = Math.round(W * dpr); enhWave.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const data = buffer.getChannelData(0);
+    const bars = 96, step = Math.max(1, Math.floor(data.length / bars));
+    const grad = ctx.createLinearGradient(0, 0, W, 0);
+    if(color === "orig"){ grad.addColorStop(0, "#64748b"); grad.addColorStop(1, "#94a3b8"); }
+    else { grad.addColorStop(0, "#f59e0b"); grad.addColorStop(0.5, "#34d399"); grad.addColorStop(1, "#38bdf8"); }
+    ctx.fillStyle = grad;
+    for(let i=0;i<bars;i++){
+      let peak = 0;
+      const start = i * step;
+      for(let j=0;j<step;j+=Math.max(1,Math.floor(step/32))){
+        const v = Math.abs(data[start + j] || 0);
+        if(v > peak) peak = v;
+      }
+      const bh = Math.max(4, Math.min(H - 10, peak * (H - 8)));
+      ctx.fillRect(i * (W / bars) + 1, (H - bh) / 2, Math.max(2, (W / bars) - 2), bh);
+    }
+  }
+
+  // Remove DC offset to keep headroom clean
+  function removeDcOffset(buffer){
+    for(let ch=0; ch<buffer.numberOfChannels; ch++){
+      const d = buffer.getChannelData(ch);
+      let sum = 0;
+      for(let i=0; i<d.length; i++) sum += d[i];
+      const mean = sum / Math.max(1, d.length);
+      for(let i=0; i<d.length; i++) d[i] -= mean;
+    }
+  }
+
+  // Mid/Side room reverb & wide background suppression for stereo recordings
+  function reduceStereoRoomEcho(buffer){
+    if(buffer.numberOfChannels < 2) return;
+    const L = buffer.getChannelData(0), R = buffer.getChannelData(1);
+    const sideKeep = 0.34; // Cuts 66% wide room echo & off-center noise
+    for(let i=0; i<L.length; i++){
+      const mid = (L[i] + R[i]) * 0.5;
+      const side = (L[i] - R[i]) * 0.5 * sideKeep;
+      L[i] = mid + side;
+      R[i] = mid - side;
+    }
+  }
+
+  // Fast in-place Radix-2 Cooley-Tukey FFT (for real spectral noise subtraction)
+  function fftRadix2(re, im, invert){
+    const n = re.length;
+    for(let i=1, j=0; i<n; i++){
+      let bit = n >> 1;
+      for(; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if(i < j){
+        let t = re[i]; re[i] = re[j]; re[j] = t;
+        t = im[i]; im[i] = im[j]; im[j] = t;
+      }
+    }
+    for(let len=2; len<=n; len<<=1){
+      const ang = (2 * Math.PI / len) * (invert ? 1 : -1);
+      const wlenRe = Math.cos(ang), wlenIm = Math.sin(ang);
+      for(let i=0; i<n; i+=len){
+        let wRe = 1, wIm = 0;
+        const half = len >> 1;
+        for(let j=0; j<half; j++){
+          const uRe = re[i+j], uIm = im[i+j];
+          const vRe = re[i+j+half]*wRe - im[i+j+half]*wIm;
+          const vIm = re[i+j+half]*wIm + im[i+j+half]*wRe;
+          re[i+j] = uRe + vRe; im[i+j] = uIm + vIm;
+          re[i+j+half] = uRe - vRe; im[i+j+half] = uIm - vIm;
+          const nwRe = wRe*wlenRe - wIm*wlenIm;
+          wIm = wRe*wlenIm + wIm*wlenRe;
+          wRe = nwRe;
+        }
+      }
+    }
+    if(invert){
+      for(let i=0; i<n; i++){ re[i] /= n; im[i] /= n; }
+    }
+  }
+
+  // Real Multi-Band FFT Spectral Denoising (Wiener-style gain smoothing, zero musical noise artifacts)
+  function spectralDenoiseChannel(data, sr){
+    const N = sr > 30000 ? 2048 : 1024;
+    const hop = N >> 2;
+    if(data.length < N * 2) return;
+    const win = new Float32Array(N);
+    for(let i=0; i<N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
+
+    // 1. Locate quietest noise-only frames
+    const frames = [];
+    for(let pos=0; pos + N <= data.length; pos += hop){
+      let sq = 0;
+      for(let i=0; i<N; i+=4){ const v = data[pos+i]; sq += v*v; }
+      frames.push({ pos, e:sq });
+    }
+    if(frames.length < 6) return;
+    const sorted = frames.slice().sort((a,b)=>a.e - b.e);
+    const noiseCount = Math.max(4, Math.min(48, Math.floor(sorted.length * 0.12)));
+
+    // 2. Robust 75th-percentile per-bin noise profile
+    const half = N >> 1;
+    const re = new Float32Array(N), im = new Float32Array(N);
+    const binLists = new Array(half + 1);
+    for(let b=0; b<=half; b++) binLists[b] = new Float32Array(noiseCount);
+    for(let k=0; k<noiseCount; k++){
+      const p = sorted[k].pos;
+      for(let i=0; i<N; i++){ re[i] = data[p+i] * win[i]; im[i] = 0; }
+      fftRadix2(re, im, false);
+      for(let b=0; b<=half; b++) binLists[b][k] = Math.hypot(re[b], im[b]);
+    }
+    const noiseMag = new Float32Array(half + 1);
+    const pIdx = Math.min(noiseCount - 1, Math.floor(noiseCount * 0.75));
+    for(let b=0; b<=half; b++){
+      binLists[b].sort();
+      noiseMag[b] = binLists[b][pIdx];
+    }
+
+    // 3. Frequency-dependent Wiener subtraction with 3-bin + temporal smoothing
+    const out = new Float32Array(data.length);
+    const wsum = new Float32Array(data.length);
+    const prevG = new Float32Array(half + 1); prevG.fill(1);
+    const curG = new Float32Array(half + 1);
+    const smG = new Float32Array(half + 1);
+    const hzPerBin = sr / N;
+
+    for(let f=0; f<frames.length; f++){
+      const p = frames[f].pos;
+      for(let i=0; i<N; i++){ re[i] = data[p+i] * win[i]; im[i] = 0; }
+      fftRadix2(re, im, false);
+
+      for(let b=0; b<=half; b++){
+        const hz = b * hzPerBin;
+        const overSub = hz > 4200 ? 3.2 : (hz < 200 ? 3.0 : 2.35);
+        const minGain = hz > 4200 ? 0.03 : 0.05;
+        const mag = Math.hypot(re[b], im[b]);
+        const nf = noiseMag[b] * overSub;
+        const ratio = mag > 1e-6 ? Math.min(1, (nf / mag) * (nf / mag)) : 1;
+        curG[b] = Math.max(minGain, 1 - ratio);
+      }
+
+      // 3-bin frequency smoothing kills musical/bubbling artifacts
+      smG[0] = curG[0]; smG[half] = curG[half];
+      for(let b=1; b<half; b++) smG[b] = 0.2 * curG[b-1] + 0.6 * curG[b] + 0.2 * curG[b+1];
+
+      for(let b=0; b<=half; b++){
+        const g = 0.48 * prevG[b] + 0.52 * smG[b];
+        prevG[b] = g;
+        re[b] *= g; im[b] *= g;
+        if(b > 0 && b < half){
+          const mb = N - b;
+          re[mb] *= g; im[mb] *= g;
+        }
+      }
+
+      fftRadix2(re, im, true);
+      for(let i=0; i<N; i++){
+        const w = win[i];
+        out[p+i] += re[i] * w;
+        wsum[p+i] += w * w;
+      }
+    }
+    for(let i=0; i<data.length; i++){
+      if(wsum[i] > 1e-5) data[i] = out[i] / wsum[i];
+    }
+  }
+
+  // Subtle High-Frequency Harmonic Exciter (restores crispness on dull phone mics)
+  function applyHarmonicExciter(buffer){
+    const sr = buffer.sampleRate;
+    const rc = 1 / (2 * Math.PI * 2800);
+    const dt = 1 / sr;
+    const alpha = rc / (rc + dt);
+    for(let ch=0; ch<buffer.numberOfChannels; ch++){
+      const d = buffer.getChannelData(ch);
+      let prevIn = 0, prevHp = 0;
+      for(let i=0; i<d.length; i++){
+        const x = d[i];
+        const hp = alpha * (prevHp + x - prevIn);
+        prevIn = x; prevHp = hp;
+        // Soft harmonic sparkle blended at 14%
+        d[i] = x + Math.tanh(hp * 2.2) * 0.14;
+      }
+    }
+  }
+
+  function estimateNoiseFloor(buffer){
+    const sr = buffer.sampleRate;
+    const frame = Math.max(128, Math.floor(sr * 0.02));
+    const d = buffer.getChannelData(0);
+    const energies = [];
+    for(let i=0; i + frame <= d.length; i += frame){
+      let sq = 0;
+      for(let j=0; j<frame; j++){ const v = d[i+j]; sq += v*v; }
+      energies.push(Math.sqrt(sq / frame));
+    }
+    if(!energies.length) return 0.006;
+    energies.sort((a,b)=>a-b);
+    return Math.max(0.002, Math.min(0.045, energies[Math.floor(energies.length * 0.12)]));
+  }
+
+  function applyAdaptiveGate(buffer, noiseFloor){
+    const sr = buffer.sampleRate;
+    const attack = Math.exp(-1 / (sr * 0.003));
+    const release = Math.exp(-1 / (sr * 0.09));
+    const threshold = Math.min(0.055, noiseFloor * 2.05);
+    const floorGain = 0.10; // ~-20 dB silence floor
+    for(let ch=0; ch<buffer.numberOfChannels; ch++){
+      const d = buffer.getChannelData(ch);
+      let env = 0, gain = 1;
+      for(let i=0; i<d.length; i++){
+        const a = Math.abs(d[i]);
+        env = a > env ? attack * env + (1 - attack) * a : release * env + (1 - release) * a;
+        const target = env < threshold ? floorGain : 1;
+        gain = target < gain ? 0.992 * gain + 0.008 * target : 0.89 * gain + 0.11 * target;
+        d[i] *= gain;
+      }
+    }
+  }
+
+  // Mono-safe Transient-Aware Dereverb (cuts room echo tail even on 1-channel phone mics)
+  function applyMonoDereverb(buffer){
+    const sr = buffer.sampleRate;
+    const fastC = Math.exp(-1 / (sr * 0.010));  // ~10 ms speech attack
+    const slowC = Math.exp(-1 / (sr * 0.150));  // ~150 ms room tail
+    const gAtk = Math.exp(-1 / (sr * 0.008));
+    const gRel = Math.exp(-1 / (sr * 0.065));
+    for(let ch=0; ch<buffer.numberOfChannels; ch++){
+      const d = buffer.getChannelData(ch);
+      let fastE = 0, slowE = 0, gain = 1;
+      for(let i=0; i<d.length; i++){
+        const a = Math.abs(d[i]);
+        fastE = a > fastE ? a : fastC * fastE + (1 - fastC) * a;
+        slowE = slowC * slowE + (1 - slowC) * a;
+        let target = 1;
+        // When slow room tail clearly dominates fast direct voice, attenuate echo smoothly
+        if(slowE > fastE * 1.18 && slowE > 0.008){
+          const ratio = Math.min(1, (slowE - fastE) / Math.max(1e-5, slowE));
+          target = 1 - ratio * 0.42; // Max ~42% tail cut keeps voice natural
+        }
+        gain = target < gain ? gAtk * gain + (1 - gAtk) * target : gRel * gain + (1 - gRel) * target;
+        d[i] *= gain;
+      }
+    }
+  }
+
+  // Gentle Pause-Floor Cleaner (quiets long pauses >140ms by -18 dB without clipping syllables)
+  function applyPauseFloorCleaner(buffer, noiseFloor){
+    const sr = buffer.sampleRate;
+    const holdSamples = Math.floor(sr * 0.24);
+    const threshold = Math.min(0.042, Math.max(0.006, noiseFloor * 1.65));
+    const minGain = 0.3; // ~-10 dB natural pause floor
+    const atk = Math.exp(-1 / (sr * 0.004)); // fast open keeps word onsets intact
+    const rel = Math.exp(-1 / (sr * 0.090));
+    const envC = Math.exp(-1 / (sr * 0.012));
+    for(let ch=0; ch<buffer.numberOfChannels; ch++){
+      const d = buffer.getChannelData(ch);
+      let env = 0, hold = 0, gain = 1;
+      for(let i=0; i<d.length; i++){
+        const a = Math.abs(d[i]);
+        env = a > env ? a : envC * env + (1 - envC) * a;
+        if(env >= threshold){
+          hold = holdSamples;
+        }else if(hold > 0){
+          hold--;
+        }
+        const target = hold > 0 ? 1 : minGain;
+        gain = target > gain ? atk * gain + (1 - atk) * target : rel * gain + (1 - rel) * target;
+        d[i] *= gain;
+      }
+    }
+  }
+
+  // 5 ms Look-Ahead Brickwall Limiter (prevents distortion on loud words & plosives)
+  function applyLookAheadLimiter(buffer, ceiling = 0.91){
+    const sr = buffer.sampleRate;
+    const look = Math.max(16, Math.floor(sr * 0.005));
+    const rel = Math.exp(-1 / (sr * 0.045));
+    const n = buffer.length;
+    const numCh = buffer.numberOfChannels;
+    const chData = [];
+    for(let c=0; c<numCh; c++) chData.push(buffer.getChannelData(c));
+    let gain = 1;
+    for(let i=0; i<n; i++){
+      let pk = 0;
+      const end = Math.min(n, i + look);
+      // Sample stride keeps look-ahead blazingly fast on long recordings
+      for(let j=i; j<end; j+=2){
+        for(let c=0; c<numCh; c++){
+          const a = Math.abs(chData[c][j]);
+          if(a > pk) pk = a;
+        }
+      }
+      const req = pk > ceiling ? ceiling / pk : 1;
+      gain = req < gain ? req : rel * gain + (1 - rel) * req;
+      for(let c=0; c<numCh; c++){
+        const v = chData[c][i] * gain;
+        chData[c][i] = v > ceiling ? ceiling : (v < -ceiling ? -ceiling : v);
+      }
+    }
+  }
+
+  // Analyze recording's actual spectral balance so EQ adapts to ANY mic (muffled vs tinny)
+  function analyzeVoiceTone(buffer){
+    const sr = buffer.sampleRate;
+    const d = buffer.getChannelData(0);
+    const N = 1024;
+    const re = new Float32Array(N), im = new Float32Array(N);
+    const win = new Float32Array(N);
+    for(let i=0;i<N;i++) win[i] = 0.5 - 0.5*Math.cos(2*Math.PI*i/(N-1));
+
+    const hzPerBin = sr / N;
+    let eLow = 0, eMud = 0, eMid = 0, ePres = 0, eAir = 0, frames = 0;
+    const stride = Math.max(N, Math.floor(d.length / 80));
+    for(let p=0; p + N <= d.length; p += stride){
+      let rms = 0;
+      for(let i=0;i<N;i++) rms += d[p+i]*d[p+i];
+      rms = Math.sqrt(rms / N);
+      if(rms < 0.015) continue; // Only measure active speech frames
+      for(let i=0;i<N;i++){ re[i] = d[p+i]*win[i]; im[i] = 0; }
+      fftRadix2(re, im, false);
+      for(let b=1; b<=N/2; b++){
+        const hz = b * hzPerBin;
+        const mag = Math.hypot(re[b], im[b]);
+        if(hz >= 85 && hz < 240) eLow += mag;
+        else if(hz >= 240 && hz < 580) eMud += mag;
+        else if(hz >= 580 && hz < 2000) eMid += mag;
+        else if(hz >= 2000 && hz < 5200) ePres += mag;
+        else if(hz >= 5200 && hz < 12000) eAir += mag;
+      }
+      frames++;
+    }
+    if(frames < 3 || eMid < 1e-4){
+      return { warmGain: 2.2, mudCut: -3.8, presGain: 3.8, airGain: 2.0, excAmt: 0.14 };
+    }
+    // Ideal broadcast speech ratios relative to mid-band
+    const rLow  = eLow / eMid;
+    const rMud  = eMud / eMid;
+    const rPres = ePres / eMid;
+    const rAir  = eAir / eMid;
+    const clamp = (v, lo, hi)=>Math.max(lo, Math.min(hi, v));
+    return {
+      warmGain: clamp((0.36 - rLow) * 14, -2.5, 4.2),
+      mudCut:   clamp((0.42 - rMud) * 12 - 2.4, -6.2, -1.2),
+      presGain: clamp((0.55 - rPres) * 13 + 2.2, -1.5, 6.2),
+      airGain:  clamp((0.28 - rAir) * 14 + 1.2, -1.0, 4.8),
+      excAmt:   clamp(0.18 - rAir * 0.25, 0.05, 0.22)
+    };
+  }
+
+  // Real Dynamic De-Esser: only pulls down 5–10 kHz during sharp sibilance ("S/Sh") spikes
+  function applyDynamicDeEsser(buffer){
+    const sr = buffer.sampleRate;
+    const rc = 1 / (2 * Math.PI * 5200);
+    const alpha = rc / (rc + 1 / sr);
+    const atk = Math.exp(-1 / (sr * 0.002));
+    const rel = Math.exp(-1 / (sr * 0.055));
+    for(let ch=0; ch<buffer.numberOfChannels; ch++){
+      const d = buffer.getChannelData(ch);
+      let prevIn = 0, prevHp = 0, fullE = 0, sibE = 0, gr = 0;
+      for(let i=0; i<d.length; i++){
+        const x = d[i];
+        const hp = alpha * (prevHp + x - prevIn);
+        prevIn = x; prevHp = hp;
+        const ax = Math.abs(x), ah = Math.abs(hp);
+        fullE = ax > fullE ? atk*fullE + (1-atk)*ax : rel*fullE + (1-rel)*ax;
+        sibE  = ah > sibE  ? atk*sibE  + (1-atk)*ah : rel*sibE  + (1-rel)*ah;
+        // Trigger reduction only when high-frequency sibilance exceeds 38% of overall voice energy
+        const targetGr = (sibE > fullE * 0.38 && sibE > 0.015) ? Math.min(0.55, (sibE - fullE*0.38) / sibE * 0.9) : 0;
+        gr = targetGr > gr ? atk*gr + (1-atk)*targetGr : rel*gr + (1-rel)*targetGr;
+        d[i] = x - hp * gr;
+      }
+    }
+  }
+
+  // Adaptive Harmonic Exciter (more crispness on muffled mics, gentle on bright mics)
+  function applyAdaptiveExciter(buffer, amount){
+    const sr = buffer.sampleRate;
+    const rc = 1 / (2 * Math.PI * 2900);
+    const alpha = rc / (rc + 1 / sr);
+    for(let ch=0; ch<buffer.numberOfChannels; ch++){
+      const d = buffer.getChannelData(ch);
+      let prevIn = 0, prevHp = 0;
+      for(let i=0; i<d.length; i++){
+        const x = d[i];
+        const hp = alpha * (prevHp + x - prevIn);
+        prevIn = x; prevHp = hp;
+        d[i] = x + Math.tanh(hp * 2.1) * amount;
+      }
+    }
+  }
+
+  // ===== HD engine v2: modes, spectral dereverb, voice leveler, video export =====
+  const MODES = {
+    natural: { dfn: 60, derev: 0.25, exc: 0.6,  lvl: [-21, 6, 6] },
+    studio:  { dfn: 80, derev: 0.55, exc: 1.0,  lvl: [-20, 9, 8] },
+    max:     { dfn: 92, derev: 0.85, exc: 1.15, lvl: [-19, 11, 9] }
+  };
+  let enhMode = "studio";
+  $("enhModes").addEventListener("click", e=>{
+    const b = e.target.closest("button[data-m]"); if(!b) return;
+    enhMode = b.dataset.m;
+    $("enhModes").querySelectorAll(".ab-btn").forEach(x=>x.classList.toggle("on", x === b));
+  });
+  function rmsOf(buf){
+    const d = buf.getChannelData(0); let s = 0;
+    for(let i=0;i<d.length;i+=3) s += d[i]*d[i];
+    return Math.sqrt(s / Math.max(1, d.length / 3));
+  }
+  // Late-reverb suppression: predicts the room tail from older STFT frames and subtracts it spectrally
+  function spectralDereverb(buf, amt){
+    const sr = buf.sampleRate, N = 1024, hop = 512, half = N >> 1, D = 4;
+    const decay = Math.pow(10, -6 * (D * hop / sr) / (0.3 + 0.45 * amt));
+    const beta = 0.5 + 0.9 * amt, floor = 0.55 - 0.35 * amt;
+    const win = new Float32Array(N);
+    for(let i=0;i<N;i++) win[i] = Math.sin(Math.PI * (i + 0.5) / N);
+    for(let c=0;c<buf.numberOfChannels;c++){
+      const x = buf.getChannelData(c);
+      if(x.length < N * 4) continue;
+      const out = new Float32Array(x.length), ws = new Float32Array(x.length);
+      const ring = []; for(let i=0;i<=D;i++) ring.push(new Float32Array(half + 1));
+      const re = new Float32Array(N), im = new Float32Array(N), prev = new Float32Array(half + 1).fill(1);
+      let t = 0;
+      for(let p=0; p + N <= x.length; p += hop, t++){
+        for(let i=0;i<N;i++){ re[i] = x[p+i] * win[i]; im[i] = 0; }
+        fftRadix2(re, im, false);
+        const cur = ring[t % (D + 1)], old = ring[(t + 1) % (D + 1)];
+        for(let b=0;b<=half;b++) cur[b] = re[b]*re[b] + im[b]*im[b];
+        for(let b=0;b<=half;b++){
+          const late = t >= D ? old[b] * decay : 0;
+          let g = cur[b] > 1e-12 ? Math.sqrt(Math.max(0, 1 - beta * late / cur[b])) : 1;
+          g = 0.55 * prev[b] + 0.45 * Math.max(floor, g); prev[b] = g;
+          re[b] *= g; im[b] *= g;
+          if(b > 0 && b < half){ re[N-b] *= g; im[N-b] *= g; }
+        }
+        fftRadix2(re, im, true);
+        for(let i=0;i<N;i++){ out[p+i] += re[i] * win[i]; ws[p+i] += win[i] * win[i]; }
+      }
+      for(let i=0;i<x.length;i++) if(ws[i] > 1e-3) x[i] = out[i] / ws[i];
+    }
+  }
+  // Slow "vocal rider": evens out loud/soft words toward a target level, never boosts pauses or noise
+  function applyVoiceLeveler(buf, tgt, up, dn){
+    const W = Math.floor(buf.sampleRate * 0.05), nF = Math.floor(buf.length / W);
+    if(nF < 8) return;
+    const chs = [];
+    for(let c=0;c<buf.numberOfChannels;c++) chs.push(buf.getChannelData(c));
+    const lv = new Float32Array(nF);
+    for(let f=0;f<nF;f++){
+      let s = 0;
+      for(const d of chs) for(let i=f*W;i<(f+1)*W;i+=2) s += d[i]*d[i];
+      lv[f] = 10 * Math.log10(s / (chs.length * (W / 2)) + 1e-12);
+    }
+    const srt = Array.from(lv).sort((a,b)=>a-b);
+    const thr = Math.max(srt[Math.floor(nF * 0.2)] + 9, -52);
+    const g = new Float32Array(nF + 1);
+    let cur = 0;
+    for(let f=0;f<nF;f++){
+      const want = lv[f] > thr ? Math.max(-dn, Math.min(up, tgt - lv[f])) : cur;
+      cur += (want - cur) * (want < cur ? 0.15 : 0.05);
+      g[f] = Math.pow(10, cur / 20);
+    }
+    g[nF] = g[nF - 1];
+    const iw = 1 / W;
+    for(const d of chs){
+      for(let i=0;i<d.length;i++){
+        const p = i * iw, f = Math.min(nF - 1, p | 0);
+        d[i] *= g[f] + (g[f + 1] - g[f]) * Math.min(1, p - f);
+      }
+    }
+  }
+  // Video: plays the original picture + the enhanced voice together and records them (real-time)
+  const vidBtn = $("enhVid");
+  let vidDl = null;
+  function clearVid(){
+    if(vidDl){ URL.revokeObjectURL(vidDl.href); vidDl.remove(); vidDl = null; }
+    vidBtn.hidden = true; vidBtn.disabled = false;
+  }
+  vidBtn.addEventListener("click", async()=>{
+    if(!enhBuf || !origUrl) return;
+    const v = document.createElement("video");
+    const cap = v.captureStream || v.mozCaptureStream;
+    const mimes = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+    const mime = window.MediaRecorder ? mimes.find(m=>MediaRecorder.isTypeSupported(m)) : null;
+    if(!cap || !mime){ setSt(enhStatus, "Is browser mein video export supported nahi. Android Chrome use karein.", "err"); return; }
+    vidBtn.disabled = true;
+    let ac = null, tm = 0;
+    try{
+      v.muted = true; v.playsInline = true; v.src = origUrl;
+      await new Promise((ok, no)=>{ v.onloadedmetadata = ok; v.onerror = ()=>no(new Error("video load")); });
+      ac = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 });
+      await ac.resume();
+      const dest = ac.createMediaStreamDestination();
+      const bs = ac.createBufferSource(); bs.buffer = enhBuf; bs.connect(dest);
+      const stream = new MediaStream([...cap.call(v).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8e6, audioBitsPerSecond: 192000 });
+      const chunks = [];
+      rec.ondataavailable = e=>{ if(e.data && e.data.size) chunks.push(e.data); };
+      const stopped = new Promise(r=>{ rec.onstop = r; });
+      const ended = new Promise(r=>{ v.onended = r; });
+      rec.start(500);
+      await v.play();
+      bs.start(0, Math.min(v.currentTime, Math.max(0, enhBuf.duration - 0.05)));
+      tm = setInterval(()=>setSt(enhStatus, "Enhanced video ban rahi hai… " + Math.round(100 * v.currentTime / (v.duration || 1)) + "% (real-time, screen on rakhein)"), 700);
+      await ended;
+      await new Promise(r=>setTimeout(r, 300));
+      rec.stop(); await stopped;
+      const blob = new Blob(chunks, { type: mime.split(";")[0] });
+      const a = document.createElement("a");
+      a.className = "btn pri-enh"; a.href = URL.createObjectURL(blob);
+      a.download = rawFile.name.replace(/\.[^.]+$/, "") + "-HD-voice." + (/mp4/.test(mime) ? "mp4" : "webm");
+      a.textContent = "Save Enhanced Video (" + fmtSize(blob.size) + ")";
+      vidBtn.after(a); vidDl = a; vidBtn.hidden = true;
+      setSt(enhStatus, "Enhanced video ready! Neeche Save button dabayein.", "good");
+    }catch(err){
+      console.error("[EnhanceHD video]", err);
+      setSt(enhStatus, "Video export fail hui. Dobara try karein ya Chrome use karein.", "err");
+    }finally{
+      clearInterval(tm); vidBtn.disabled = false;
+      try{ v.pause(); v.removeAttribute("src"); }catch(_){}
+      if(ac && ac.close) ac.close().catch(()=>{});
+    }
+  });
+
+
+  function encodeWav16(buffer){
+    const numCh = buffer.numberOfChannels, sr = buffer.sampleRate, len = buffer.length;
+    const bytesPerSample = 2, blockAlign = numCh * bytesPerSample;
+    const dataSize = len * blockAlign;
+    const ab = new ArrayBuffer(44 + dataSize);
+    const dv = new DataView(ab);
+    const ws = (off, str)=>{ for(let i=0;i<str.length;i++) dv.setUint8(off+i, str.charCodeAt(i)); };
+    ws(0,"RIFF"); dv.setUint32(4, 36 + dataSize, true); ws(8,"WAVE"); ws(12,"fmt ");
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, numCh, true);
+    dv.setUint32(24, sr, true); dv.setUint32(28, sr * blockAlign, true);
+    dv.setUint16(32, blockAlign, true); dv.setUint16(34, 16, true);
+    ws(36,"data"); dv.setUint32(40, dataSize, true);
+    const chData = [];
+    for(let c=0;c<numCh;c++) chData.push(buffer.getChannelData(c));
+    let off = 44;
+    for(let i=0;i<len;i++){
+      for(let c=0;c<numCh;c++){
+        let s = Math.max(-1, Math.min(1, chData[c][i] + (Math.random() - Math.random()) / 32768));
+        dv.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        off += 2;
+      }
+    }
+    return new Blob([ab], { type:"audio/wav" });
+  }
+
+  enhRun.addEventListener("click", async()=>{
+    if(!rawFile) return;
+    const M = MODES[enhMode]; clearVid();
+    enhRun.disabled = true; $("enhSpin").hidden = false; $("enhIco").style.display = "none"; $("enhBtnLbl").textContent = "Mastering…";
+
+    async function resampleTo48k(buf){
+      if(buf.sampleRate === 48000) return buf;
+      const targetLen = Math.max(1, Math.ceil(buf.duration * 48000));
+      const rc = new OfflineAudioContext(buf.numberOfChannels, targetLen, 48000);
+      const rs = rc.createBufferSource();
+      rs.buffer = buf;
+      rs.connect(rc.destination);
+      rs.start(0);
+      return await rc.startRendering();
+    }
+
+    async function runDeepFilterNet3(inputBuf48k){
+      const mod = await Promise.race([
+        import("https://cdn.jsdelivr.net/npm/deepfilternet3-noise-filter@1.3.0/+esm"),
+        new Promise((_, rej)=>setTimeout(()=>rej(new Error("AI module timeout")), 25000))
+      ]);
+      const DeepFilterNet3Core = mod.DeepFilterNet3Core;
+      if(!DeepFilterNet3Core) throw new Error("DeepFilterNet3Core unavailable");
+
+      const ctx = new OfflineAudioContext(inputBuf48k.numberOfChannels, inputBuf48k.length, 48000);
+      if(!ctx.audioWorklet) throw new Error("Offline AudioWorklet unsupported");
+
+      const proc = new DeepFilterNet3Core({ sampleRate: 48000, noiseReductionLevel: M.dfn });
+      try{
+        await Promise.race([
+          proc.initialize(),
+          new Promise((_, rej)=>setTimeout(()=>rej(new Error("AI model timeout")), 45000))
+        ]);
+        const node = await proc.createAudioWorkletNode(ctx);
+        if(typeof proc.setSuppressionLevel === "function") proc.setSuppressionLevel(M.dfn);
+        const src = ctx.createBufferSource();
+        src.buffer = inputBuf48k;
+        src.connect(node);
+        node.connect(ctx.destination);
+        src.start(0);
+        return await ctx.startRendering();
+      }finally{
+        if(typeof proc.destroy === "function"){
+          try{ proc.destroy(); }catch(_){}
+        }
+      }
+    }
+
+    try{
+      setEnhProg(15);
+      setSt(enhStatus, "Step 1/4: Decoding & preparing 48 kHz studio buffer…");
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      const arr = await rawFile.arrayBuffer();
+      origBuf = await ac.decodeAudioData(arr);
+      if(ac.close) ac.close().catch(()=>{});
+      if(origBuf && enhFileInfo){
+        const mins = Math.floor(origBuf.duration / 60), secs = Math.round(origBuf.duration % 60);
+        const durStr = mins > 0 ? (mins + "m " + String(secs).padStart(2,"0") + "s") : (secs + "s");
+        enhFileInfo.textContent = (origBuf.numberOfChannels === 1 ? "Mono" : "Stereo") + " · " + durStr + " · " + fmtSize(rawFile.size);
+      }
+
+      const workBuf48 = await resampleTo48k(origBuf);
+      removeDcOffset(workBuf48);
+      reduceStereoRoomEcho(workBuf48);
+      const beforeFloor = estimateNoiseFloor(workBuf48);
+
+      // Step 2/4: Primary DeepFilterNet3 AI Neural WASM (free, unlimited, on-device) with automatic FFT fallback
+      let usedAI = false;
+      let cleanBuf = workBuf48;
+      try{
+        setEnhProg(38);
+        setSt(enhStatus, "Step 2/4: Loading DeepFilterNet3 AI model (cached after 1st use)…");
+        cleanBuf = await runDeepFilterNet3(workBuf48);
+        if(rmsOf(cleanBuf) < rmsOf(workBuf48) * 0.05) throw new Error("AI output silent");
+        usedAI = true;
+      }catch(aiErr){
+        console.warn("[EnhanceHD] DeepFilterNet3 fallback:", aiErr);
+        setEnhProg(46);
+        setSt(enhStatus, "Step 2/4: Running surgical Hum-Notch + 2048-FFT denoiser…");
+        await new Promise(r=>setTimeout(r, 20));
+        const pre = new OfflineAudioContext(workBuf48.numberOfChannels, workBuf48.length, workBuf48.sampleRate);
+        const ps = pre.createBufferSource(); ps.buffer = workBuf48;
+        const php1 = pre.createBiquadFilter(); php1.type = "highpass"; php1.frequency.value = 90; php1.Q.value = 0.71;
+        const php2 = pre.createBiquadFilter(); php2.type = "highpass"; php2.frequency.value = 90; php2.Q.value = 0.71;
+        const pn50 = pre.createBiquadFilter(); pn50.type = "notch"; pn50.frequency.value = 50; pn50.Q.value = 10;
+        const pn100 = pre.createBiquadFilter(); pn100.type = "notch"; pn100.frequency.value = 100; pn100.Q.value = 14;
+        const pn150 = pre.createBiquadFilter(); pn150.type = "notch"; pn150.frequency.value = 150; pn150.Q.value = 14;
+        ps.connect(php1); php1.connect(php2); php2.connect(pn50); pn50.connect(pn100); pn100.connect(pn150); pn150.connect(pre.destination);
+        ps.start(0);
+        const humFreeBuf = await pre.startRendering();
+        for(let c=0; c<humFreeBuf.numberOfChannels; c++){
+          spectralDenoiseChannel(humFreeBuf.getChannelData(c), humFreeBuf.sampleRate);
+        }
+        cleanBuf = humFreeBuf;
+      }
+
+      // Step 3/4: Adaptive Voice Auto-EQ + Dynamic De-Esser + 3-Band Split Dynamics
+      setEnhProg(68);
+      setSt(enhStatus, "Step 3/4: Dereverb, smart leveling & studio EQ…");
+      if(M.derev) spectralDereverb(cleanBuf, M.derev);
+      applyVoiceLeveler(cleanBuf, ...M.lvl);
+      const tone = analyzeVoiceTone(cleanBuf);
+
+      const off = new OfflineAudioContext(cleanBuf.numberOfChannels, cleanBuf.length, cleanBuf.sampleRate);
+      const src = off.createBufferSource();
+      src.buffer = cleanBuf;
+
+      // Cascaded 24 dB/oct High-Pass (90 Hz) + Surgical 50/100/150 Hz AC/Fan Hum Notches
+      const hp = off.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 90; hp.Q.value = 0.71;
+      const hp2 = off.createBiquadFilter(); hp2.type = "highpass"; hp2.frequency.value = 90; hp2.Q.value = 0.71;
+      const n50 = off.createBiquadFilter(); n50.type = "notch"; n50.frequency.value = 50; n50.Q.value = 10;
+      const n100 = off.createBiquadFilter(); n100.type = "notch"; n100.frequency.value = 100; n100.Q.value = 14;
+      const n150 = off.createBiquadFilter(); n150.type = "notch"; n150.frequency.value = 150; n150.Q.value = 14;
+      const warm = off.createBiquadFilter(); warm.type = "lowshelf"; warm.frequency.value = 135; warm.gain.value = tone.warmGain;
+      const mud = off.createBiquadFilter(); mud.type = "peaking"; mud.frequency.value = 285; mud.Q.value = 1.4; mud.gain.value = tone.mudCut;
+      const box = off.createBiquadFilter(); box.type = "peaking"; box.frequency.value = 480; box.Q.value = 1.7; box.gain.value = -1.8;
+      const pres = off.createBiquadFilter(); pres.type = "peaking"; pres.frequency.value = 3100; pres.Q.value = 0.9; pres.gain.value = tone.presGain;
+      const air = off.createBiquadFilter(); air.type = "highshelf"; air.frequency.value = 10800; air.gain.value = tone.airGain;
+      const lp = off.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 15800; lp.Q.value = 0.71;
+
+      src.connect(hp); hp.connect(hp2); hp2.connect(n50); n50.connect(n100); n100.connect(n150); n150.connect(warm); warm.connect(mud); mud.connect(box); box.connect(pres); pres.connect(air); air.connect(lp);
+
+      // Phase-safe glue: 2 gentle serial compressors (no band-split, so no 250 Hz / 3.8 kHz phase notches)
+      const vc1 = off.createDynamicsCompressor(); vc1.threshold.value = -27; vc1.knee.value = 24; vc1.ratio.value = 2.3; vc1.attack.value = 0.009; vc1.release.value = 0.17;
+      const vc2 = off.createDynamicsCompressor(); vc2.threshold.value = -15; vc2.knee.value = 8; vc2.ratio.value = 3.4; vc2.attack.value = 0.003; vc2.release.value = 0.09;
+      lp.connect(vc1); vc1.connect(vc2); vc2.connect(off.destination);
+      src.start(0);
+
+      enhBuf = await off.startRendering();
+
+      // Step 4/4: Adaptive harmonic exciter + natural blend + pause clean + look-ahead limiter
+      setEnhProg(88);
+      setSt(enhStatus, "Step 4/4: Applying pause cleaner & broadcast limiter…");
+      applyDynamicDeEsser(enhBuf);
+      applyAdaptiveExciter(enhBuf, tone.excAmt * M.exc);
+      if(!usedAI) applyAdaptiveGate(enhBuf, beforeFloor);
+      applyPauseFloorCleaner(enhBuf, usedAI ? beforeFloor * 0.65 : beforeFloor);
+
+      let sumSq = 0, totalSamples = 0;
+      for(let ch=0; ch<enhBuf.numberOfChannels; ch++){
+        const d = enhBuf.getChannelData(ch);
+        for(let i=0; i<d.length; i++){
+          const v = Math.tanh(d[i] * 1.03);
+          d[i] = v; sumSq += v*v;
+        }
+        totalSamples += d.length;
+      }
+      const rms = Math.sqrt(sumSq / Math.max(1, totalSamples));
+      const targetGain = rms > 1e-4 ? Math.min(3.2, 0.158 / rms) : 1;
+      for(let ch=0; ch<enhBuf.numberOfChannels; ch++){
+        const d = enhBuf.getChannelData(ch);
+        for(let i=0; i<d.length; i++) d[i] *= targetGain;
+      }
+      applyLookAheadLimiter(enhBuf, 0.91);
+
+      const afterFloor = estimateNoiseFloor(enhBuf);
+      const noiseDropDb = Math.max(0, Math.round(20 * Math.log10(Math.max(1e-5, beforeFloor) / Math.max(1e-5, afterFloor))));
+      const stWrap = $("enhStats");
+      stWrap.replaceChildren();
+      [
+        (usedAI ? "DeepFilterNet3 AI" : "Hum-Notch + 2048-FFT") + (noiseDropDb > 0 ? " (-" + noiseDropDb + " dB)" : ""),
+        "Auto-EQ: ON",
+        "Dereverb + Leveler",
+        "Peak: -0.8 dB"
+      ].forEach(txt=>{
+        const sp = document.createElement("span"); sp.textContent = txt; stWrap.append(sp);
+      });
+
+      const wavBlob = encodeWav16(enhBuf);
+      if(enhUrl) URL.revokeObjectURL(enhUrl);
+      enhUrl = URL.createObjectURL(wavBlob);
+
+      $("enhPlayOrig").classList.remove("on");
+      $("enhPlayNew").classList.add("on");
+      enhAudio.src = enhUrl;
+      const baseName = rawFile.name.replace(/\.[^.]+$/, "");
+      enhDl.href = enhUrl;
+      enhDl.download = baseName + (usedAI ? "-DFN3-HD.wav" : "-HD-mastered.wav");
+      setEnhProg(100);
+      enhOut.hidden = false; vidBtn.hidden = !(/^video\//i.test(rawFile.type) || /\.(mp4|webm|mov)$/i.test(rawFile.name));
+      const dbB = Math.round(20 * Math.log10(Math.max(1e-5, beforeFloor)));
+      const dbA = Math.round(20 * Math.log10(Math.max(1e-5, afterFloor)));
+      const meter = $("enhMeter");
+      if(meter){
+        meter.hidden = false;
+        const pctB = Math.max(12, Math.min(100, Math.round((dbB + 72) * 1.65)));
+        const pctA = Math.max(6, Math.min(100, Math.round((dbA + 72) * 1.65)));
+        $("enhDbBefore").textContent = dbB + " dB";
+        $("enhDbAfter").textContent = dbA + " dB";
+        requestAnimationFrame(()=>{
+          $("enhBarBefore").style.width = pctB + "%";
+          $("enhBarAfter").style.width = pctA + "%";
+        });
+      }
+      drawStaticWave(enhBuf, "new");
+      setSt(enhStatus, (usedAI ? "DeepFilterNet3 AI HD Master ready!" : "Surgical 2048-FFT + Hum-Notch Master ready!") + " Compare Original vs Enhanced HD.", "good");
+      toast(usedAI ? "DeepFilterNet3 AI HD ready!" : "HD Studio Master ready!");
+    }catch(err){
+      console.error("[EnhanceHD]", err); setSt(enhStatus, "Enhance fail hui: " + ((err && err.message) || "decode error") + ". MP3, WAV, M4A ya MP4 try karein.", "err");
+    }finally{
+      setTimeout(()=>setEnhProg(null), 900);
+      enhRun.disabled = !rawFile; $("enhSpin").hidden = true; $("enhIco").style.display = ""; $("enhBtnLbl").textContent = "Enhance to HD Studio";
+    }
+  });
+
+  $("enhPlayOrig").addEventListener("click", ()=>{
+    if(!origUrl) return;
+    const t = enhAudio.currentTime || 0, playing = !enhAudio.paused;
+    $("enhPlayOrig").classList.add("on"); $("enhPlayNew").classList.remove("on");
+    enhAudio.src = origUrl; enhAudio.currentTime = t;
+    if(origBuf) drawStaticWave(origBuf, "orig");
+    if(playing) enhAudio.play().catch(()=>{});
+  });
+  $("enhPlayNew").addEventListener("click", ()=>{
+    if(!enhUrl) return;
+    const t = enhAudio.currentTime || 0, playing = !enhAudio.paused;
+    $("enhPlayNew").classList.add("on"); $("enhPlayOrig").classList.remove("on");
+    enhAudio.src = enhUrl; enhAudio.currentTime = t;
+    if(enhBuf) drawStaticWave(enhBuf, "new");
+    if(playing) enhAudio.play().catch(()=>{});
+  });
+  document.addEventListener("keydown", e=>{
+    if(e.code !== "Space" || enhOut.hidden || document.body.dataset.mode !== "enhance") return;
+    const tag = (e.target && e.target.tagName || "").toLowerCase();
+    if(tag === "input" || tag === "textarea" || tag === "select" || tag === "button" || tag === "a") return;
+    e.preventDefault();
+    if(enhAudio.paused) enhAudio.play().catch(()=>{}); else enhAudio.pause();
+  });
+  $("enhReset").addEventListener("click", ()=>{
+    enhAudio.pause(); enhAudio.removeAttribute("src");
+    rawFile = null; origBuf = null; enhBuf = null;
+    if(origUrl){ URL.revokeObjectURL(origUrl); origUrl = null; }
+    if(enhUrl){ URL.revokeObjectURL(enhUrl); enhUrl = null; }
+    enhOut.hidden = true; enhRun.disabled = true;
+    $("enhDropTitle").textContent = "Tap or Drop Audio / Video";
+    enhFileInfo.textContent = ""; setSt(enhStatus, "");
+  });
+})();
+
+window.addEventListener("pagehide", ()=>{ if(audioUrl) URL.revokeObjectURL(audioUrl); samples.forEach(s=>URL.revokeObjectURL(s.url)); });
+})();
+
+// ---------- Global Cross-Section Enhancements ----------
+(function(){
+  const pasteBtn = document.getElementById("ttsPasteMain");
+  const ta = document.getElementById("ttsText");
+  if(pasteBtn && ta){
+    pasteBtn.addEventListener("click", async()=>{
+      try{
+        const clip = await navigator.clipboard.readText();
+        if(!clip || !clip.trim()){ toast("Clipboard empty hai."); return; }
+        ta.value = clip.trim().slice(0, 5000);
+        ta.dispatchEvent(new Event("input", { bubbles:true }));
+        ta.focus();
+        toast("Script pasted!");
+      }catch(_){
+        toast("Browser paste permission allow karein ya Ctrl+V use karein.");
+      }
+    });
+  }
+
+  // Ctrl+Enter / Cmd+Enter inside script box triggers Generate Voice
+  const genBtn = document.getElementById("ttsGen");
+  if(ta && genBtn){
+    ta.addEventListener("keydown", e=>{
+      if((e.ctrlKey || e.metaKey) && e.key === "Enter" && !genBtn.disabled){
+        e.preventDefault();
+        genBtn.click();
+      }
+    });
+  }
+
+  // 1-Tap Bridge: Send generated voiceover straight to Enhance HD tab
+  const sendEnh = document.getElementById("ttsSendEnh");
+  if(sendEnh){
+    sendEnh.addEventListener("click", async()=>{
+      const dl = document.getElementById("ttsDl");
+      const href = dl && dl.getAttribute("href");
+      if(!href || href === "#"){ toast("Pehle voice generate karein."); return; }
+      try{
+        const blob = await fetch(href).then(r=>r.blob());
+        const file = new File([blob], (dl.getAttribute("download") || "trifactyse-voice.mp3"), { type: blob.type || "audio/mpeg" });
+        const enhTab = document.querySelector('#voiceTabs .tab[data-tab="enhance"]');
+        if(enhTab) enhTab.click();
+        const inp = document.getElementById("enhFile");
+        if(inp && typeof DataTransfer !== "undefined"){
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          inp.files = dt.files;
+          inp.dispatchEvent(new Event("change", { bubbles:true }));
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        toast("Audio Enhance HD mein load ho gayi! Tap Enhance.");
+      }catch(_){
+        toast("Direct transfer fail hua — MP3 download kar ke upload karein.");
+      }
+    });
+  }
+
+  // Footer quick-jump tab links
+  document.querySelectorAll(".ft-lk[data-jump]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const target = btn.dataset.jump;
+      const tab = document.querySelector('#voiceTabs .tab[data-tab="' + target + '"]');
+      if(tab) tab.click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+})();
+
+// ---------- Final Release UX Helpers ----------
+(function(){
+  const ta = document.getElementById("ttsText");
+  const cap = document.getElementById("ttsCapFill");
+  function syncCap(){
+    if(!ta || !cap) return;
+    const pct = Math.min(100, (ta.value.length / 5000) * 100);
+    cap.style.width = pct + "%";
+    if(pct >= 95) cap.style.background = "linear-gradient(90deg,#f59e0b,#ef4444)";
+    else if(pct >= 80) cap.style.background = "linear-gradient(90deg,#fbbf24,#f97316)";
+    else cap.style.background = "linear-gradient(90deg,#10b981,#38bdf8)";
+  }
+  if(ta && cap){
+    ta.addEventListener("input", syncCap);
+    setTimeout(syncCap, 120);
+  }
+
+  // Keyboard ArrowLeft / ArrowRight navigation inside tablist
+  const tablist = document.getElementById("voiceTabs");
+  if(tablist){
+    const tabBtns = Array.from(tablist.querySelectorAll(".tab"));
+    tablist.addEventListener("keydown", e=>{
+      if(e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const idx = tabBtns.indexOf(document.activeElement);
+      if(idx === -1) return;
+      e.preventDefault();
+      const next = e.key === "ArrowRight" ? (idx + 1) % tabBtns.length : (idx - 1 + tabBtns.length) % tabBtns.length;
+      tabBtns[next].focus();
+      tabBtns[next].click();
+    });
+  }
+
+  // Escape closes open <details> drawers when not typing inside a form field
+  document.addEventListener("keydown", e=>{
+    if(e.key !== "Escape") return;
+    const tag = (e.target && e.target.tagName || "").toLowerCase();
+    if(tag === "input" || tag === "textarea" || tag === "select") return;
+    document.querySelectorAll("details.drw[open]").forEach(d=>d.removeAttribute("open"));
+  });
+
+  // Hide noise meter on reset
+  const resetBtn = document.getElementById("enhReset");
+  if(resetBtn){
+    resetBtn.addEventListener("click", ()=>{
+      const m = document.getElementById("enhMeter");
+      if(m) m.hidden = true;
+    });
+  }
+})();
+</script>
+</body>
+</html>

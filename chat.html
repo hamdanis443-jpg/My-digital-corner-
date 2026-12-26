@@ -608,7 +608,41 @@ async function runImage(prompt, referenceFile) {
     return false;
   }
 }
-async function handleSend() {
+ function isExplicitImageRequest(text) {
+  const t = String(text || "").trim();
+
+  if (!t) return false;
+
+  // Avoid treating informational questions as image requests.
+  if (/^(how|what|why|when|where)\b/i.test(t)) {
+    return false;
+  }
+
+  // English commands.
+  const englishCommand =
+    /^(?:(?:please|plz)\s+)?(?:create|generate|make|draw|design|render)\b/i.test(t) ||
+    /^(?:(?:can|could|would)\s+you\s+)(?:please\s+)?(?:create|generate|make|draw|design|render)\b/i.test(t) ||
+    /^i\s+want\s+you\s+to\s+(?:create|generate|make|draw|design|render)\b/i.test(t);
+
+  const englishObject =
+    /\b(image|picture|photo|illustration|artwork|wallpaper|logo)\b/i.test(t);
+
+  if (englishCommand && englishObject) return true;
+
+  // Roman Urdu commands.
+  const romanUrdu =
+    /\b(?:tasveer|tasvir|image|photo|wallpaper|logo)\b.*\b(?:banao|bnao|bana do|bna do|tayar karo|tayyar karo)\b/i.test(t) ||
+    /\b(?:banao|bnao|bana do|bna do|tayar karo|tayyar karo)\b.*\b(?:tasveer|tasvir|image|photo|wallpaper|logo)\b/i.test(t);
+
+  if (romanUrdu) return true;
+
+  // Urdu commands.
+  const urdu =
+    /تصویر.{0,20}(?:بناؤ|بنا دو|بنائیں|تیار کرو|تیار کریں)|(?:بناؤ|بنا دو|بنائیں).{0,20}تصویر/.test(t);
+
+  return urdu;
+} 
+  async function handleSend() {
   const input = $("messageInput");
   const raw = input.value.trim();
   if (!raw || state.busy) return;

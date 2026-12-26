@@ -464,6 +464,65 @@ async function runChat(userText, extra = {}) {
     return false;
   }
 }
+async function enhanceImagePrompt(userPrompt) {
+  if (!isConfigured(CONFIG.CHAT_WORKER)) {
+    throw new Error("Chat Worker is not configured.");
+  }
+
+  const instruction = `
+You are FACTYSE AI's professional image prompt engineer.
+
+Convert the user's image request into a detailed, high-quality
+image generation prompt.
+
+Improve:
+- Subject and composition
+- Environment and background
+- Lighting and atmosphere
+- Camera angle and perspective
+- Colors and visual style
+- Textures and fine details
+- Overall visual quality
+
+Important rules:
+- Preserve the user's original idea.
+- Do not change the requested subject.
+- Do not add unrelated objects.
+- Return only the final image-generation prompt.
+- Do not include explanations or introductions.
+
+User's image request:
+${userPrompt}
+`;
+
+  const response = await fetchWithTimeout(
+    chatEndpoint("/chat"),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: state.abort?.signal,
+      body: JSON.stringify({
+        messages: [
+          { role: "user", content: instruction }
+        ],
+        depth: "auto",
+        answer_style: "expert",
+        has_document: false,
+        external_consent: false
+      })
+    },
+    90000
+  );
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok || data.success === false ||
+      typeof data.answer !== "string" || !data.answer.trim()) {
+    throw new Error(data.error || "Could not improve the image prompt.");
+  }
+
+  return data.answer.trim();
+}  
 async function runImage(prompt, referenceFile) {
   if (!isConfigured(CONFIG.IMAGE_WORKER)) { toast("Add your Image Worker URL in the CONFIG section first."); return false; }
   const sent = { role: "user", content: `${referenceFile ? "Edit this reference image: " : "Create an image: "}${prompt}`, ts: Date.now() };

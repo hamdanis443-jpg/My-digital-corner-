@@ -681,8 +681,28 @@ async function runImage(prompt, referenceFile) {
     }
 
     if (state.mode === "image") {
-      completed = await runImage(raw, file && file.type.startsWith("image/") ? file : null);
-    } else if (file && file.type.startsWith("image/")) {
+
+  completed = await runImage(
+    raw,
+    file && file.type.startsWith("image/") ? file : null
+  );
+
+} else if (!file && isExplicitImageRequest(raw)) {
+
+  // Automatically generate images directly inside normal chat.
+  completed = await runImage(raw, null);
+
+} else if (file && file.type.startsWith("image/")) {
+
+  toast("Image editing is available in Image Studio. Switching to Image Studio.");
+  setMode("image");
+  completed = await runImage(raw, file);
+
+} else {
+
+  completed = await runChat(userText, extra);
+
+}
       toast("Image editing is available in Image Studio. Switching to Image Studio.");
       setMode("image");
       completed = await runImage(raw, file);

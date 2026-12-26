@@ -7,7 +7,13 @@ All pages are public and static. The private file portal needs an access code fr
 ## Pages
 
 - [Home](https://trifactyse.pages.dev/): Landing page with the Dino Runner game, the Power Tools deck and the file portal.
-- [AI tools](https://trifactyse.pages.dev/ai.html): AI Chat, AI Image, AI Video, AI Media, BG Remover, Photo Enhancer and AI Voice Generator.
+- [AI Chat](https://trifactyse.pages.dev/chat)
+- [AI Image](https://trifactyse.pages.dev/image)
+- [AI Video](https://trifactyse.pages.dev/video)
+- [AI Media](https://trifactyse.pages.dev/media)
+- [BG Remover](https://trifactyse.pages.dev/bg-remover)
+- [Photo Enhancer](https://trifactyse.pages.dev/enhancer)
+- [AI Voice Generator](https://trifactyse.pages.dev/speak)
 - [Games hub](https://trifactyse.pages.dev/game.html): More TRI-FACTYSE games.
 
 ## Optional

@@ -82,17 +82,12 @@
    Keep your existing deployed Chat, Image and Voice Worker URLs here. Provider API keys belong only in Cloudflare Worker Secrets.
    Do NOT put provider API keys in this HTML file.
    ================================================================ */
+
 const CONFIG = {
-  CHAT_WORKER: "https://YOUR-CHAT-WORKER.workers.dev",   // uses POST /chat
-  IMAGE_WORKER: "https://YOUR-IMAGE-WORKER.workers.dev", // uses POST /generate
-  VOICE_WORKER: "https://YOUR-VOICE-WORKER.workers.dev", // uses GET /voices and POST /generate
+  CHAT_WORKER: "https://trifactyse-ai.hamdanis443.workers.dev/",
+  IMAGE_WORKER: "https://trifactyse-image.hamdanis443.workers.dev/",
+  VOICE_WORKER: "https://trifactyse-voice.hamdanis443.workers.dev/",
   CHAT_MAX_MESSAGES: 10,
-  CHAT_TOTAL_CHAR_BUDGET: 26000,
-  PDF_TEXT_LIMIT: 16000,
-  PDF_FILE_LIMIT: 12 * 1024 * 1024,
-  PDF_MAX_PAGES: 30,
-  IMAGE_FILE_LIMIT: 850 * 1024,
-  STORAGE_KEY: "factyse_ai_chats_v1"
 };
 
 const $ = id => document.getElementById(id);

@@ -701,14 +701,7 @@ async function runImage(prompt, referenceFile) {
 } else {
 
   completed = await runChat(userText, extra);
-
 }
-      toast("Image editing is available in Image Studio. Switching to Image Studio.");
-      setMode("image");
-      completed = await runImage(raw, file);
-    } else {
-      completed = await runChat(userText, extra);
-    }
   } catch (error) {
     toast(error.message || "Could not process this message.");
   } finally {

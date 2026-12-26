@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080811">
+<meta name="description" content="FACTYSE AI — your creative and intelligent assistant.">
+<title>FACTYSE AI — Intelligent Workspace</title>
+<meta name="application-name" content="FACTYSE AI">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080811;--panel:#10101c;--panel2:#171726;--line:rgba(255,255,255,.09);--muted:#9595aa;--text:#f5f4fc;--purple:#9476ff;--blue:#58c8ff;--lime:#cbff45;--radius:22px;--sidebar:276px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}body{overflow:hidden;background:radial-gradient(900px 600px at 80% 0%,rgba(101,65,200,.19),transparent 65%),radial-gradient(700px 500px at 45% 100%,rgba(44,131,180,.08),transparent 70%),var(--bg)}button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.app{height:100dvh;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);position:relative}.sidebar{background:rgba(10,10,18,.86);border-right:1px solid var(--line);padding:22px 16px 16px;display:flex;flex-direction:column;min-width:0;z-index:20;backdrop-filter:blur(22px)}.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 26px}.brand-mark{height:38px;width:38px;border-radius:13px;background:linear-gradient(145deg,#8e72ff,#46c9f5);display:grid;place-items:center;color:#070711;font-family:Manrope;font-weight:900;font-size:20px;box-shadow:0 5px 25px rgba(123,95,255,.28)}.brand-name{font:800 16px Manrope;letter-spacing:.12em}.brand-sub{color:#9291a8;font-size:10px;letter-spacing:.2em;margin-top:3px}.new-chat{height:48px;border:1px solid rgba(153,128,255,.32);border-radius:15px;background:linear-gradient(100deg,rgba(124,92,255,.2),rgba(62,174,224,.09));display:flex;align-items:center;gap:11px;padding:0 14px;font-weight:700;text-align:left}.new-chat .plus{font-size:22px;color:#c5b8ff}.side-label{font-size:10px;letter-spacing:.17em;color:#77778f;font-weight:700;margin:27px 11px 10px}.nav-btn,.history-item{border:0;background:transparent;width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-align:left;color:#b9b8ca;font-size:13px}.nav-btn:hover,.history-item:hover{background:rgba(255,255,255,.055);color:white}.nav-btn.active{background:rgba(140,113,255,.13);color:#ddd6ff}.nav-icon{width:19px;text-align:center;font-size:16px}.history-list{overflow:auto;min-height:0}.history-item{font-size:12px;color:#a2a1b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item span:last-child{overflow:hidden;text-overflow:ellipsis}.side-spacer{flex:1}.plan-card{border:1px solid var(--line);background:linear-gradient(140deg,rgba(117,88,223,.17),rgba(31,135,173,.1));border-radius:17px;padding:14px;margin:18px 2px 14px}.plan-card strong{font:700 12px Manrope}.plan-card p{font-size:11px;color:#aaa9ba;line-height:1.5;margin:6px 0 0}.profile{border-top:1px solid var(--line);padding:14px 4px 0;display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#b7a4ff,#3d9bc7);color:#0a0a13;font-weight:800}.profile-name{font-size:12px;font-weight:700}.profile-caption{font-size:10px;color:var(--muted);margin-top:3px}.main{min-width:0;display:flex;flex-direction:column;position:relative}.topbar{height:72px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(9,9,17,.55);backdrop-filter:blur(18px);z-index:5}.top-left,.top-actions{display:flex;align-items:center;gap:13px}.menu-btn{display:none}.page-title{font:700 15px Manrope}.model-badge{font-size:10px;color:#bdb2ff;border:1px solid rgba(155,131,255,.28);background:rgba(142,111,255,.1);border-radius:100px;padding:6px 10px;letter-spacing:.05em}.top-icon{width:37px;height:37px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);color:#b9b8c9}.top-icon:hover{background:rgba(255,255,255,.09)}.deep-toggle{width:auto;min-width:38px;padding:0 10px;font-size:11px;font-weight:800;letter-spacing:.02em}.deep-toggle.active{background:rgba(155,131,255,.2);border-color:rgba(155,131,255,.6);color:#d9ceff;box-shadow:0 0 20px rgba(142,111,255,.18)}.content{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}.welcome{width:min(930px,calc(100% - 48px));margin:auto;padding:26px 0 54px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:auto}.orb{width:108px;height:108px;border-radius:34px;position:relative;margin:0 auto 24px;background:radial-gradient(circle at 35% 25%,#e5dbff 0,#a58aff 20%,#6551bd 48%,#16172e 78%);box-shadow:0 0 55px rgba(144,112,255,.3),inset 0 0 30px rgba(255,255,255,.28);transform:rotate(-8deg);display:grid;place-items:center}.orb:before,.orb:after{content:'';position:absolute;inset:-9px;border-radius:39px;border:1px solid rgba(179,159,255,.38);transform:rotate(19deg)}.orb:after{inset:-17px;border-color:rgba(91,193,247,.2);transform:rotate(-24deg)}.orb-core{width:53px;height:53px;border-radius:50%;background:radial-gradient(circle at 33% 25%,#f6eaff,#b28cff 50%,#6d5bd4);box-shadow:0 0 26px #c7aaff}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.25em;color:#a99aff;margin-bottom:14px}.welcome h1{font:800 clamp(32px,4vw,49px)/1.1 Manrope;letter-spacing:-.045em;margin:0;max-width:740px}.welcome h1 .gradient{background:linear-gradient(90deg,#c5b4ff,#71d5ff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome-sub{font-size:14px;line-height:1.7;color:#a2a1b4;margin:17px 0 29px;max-width:520px}.tool-grid{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:left}.tool-card{border:1px solid var(--line);border-radius:18px;padding:16px 14px;background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(255,255,255,.018));min-height:120px;transition:.2s}.tool-card:hover{border-color:rgba(151,126,255,.48);transform:translateY(-2px);background:rgba(129,105,226,.1)}.tool-card .tool-emoji{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(149,121,255,.17);font-size:17px;margin-bottom:12px}.tool-card strong{font:700 12px Manrope;display:block}.tool-card small{font-size:10px;color:#9695aa;display:block;margin-top:5px;line-height:1.4}.suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:23px}.suggestion{border:1px solid var(--line);border-radius:100px;padding:9px 13px;background:rgba(255,255,255,.025);font-size:11px;color:#bbb9cc}.suggestion:hover{background:rgba(144,115,255,.13);border-color:rgba(144,115,255,.35)}.chat-view{display:none;flex:1;min-height:0;overflow-y:auto;padding:30px 22px 26px;scroll-behavior:smooth}.chat-inner{width:min(850px,100%);margin:0 auto;display:flex;flex-direction:column;gap:22px}.message{display:flex;gap:12px;align-items:flex-start;max-width:100%}.message.user{flex-direction:row-reverse}.message-avatar{width:34px;height:34px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#8b72ed,#48bde5);color:#080811;font:800 12px Manrope}.message.user .message-avatar{background:#252535;color:#e6e2ff;border:1px solid var(--line)}.message-body{max-width:min(760px,calc(100% - 48px));min-width:0}.message.user .message-body{display:flex;flex-direction:column;align-items:flex-end}.bubble{border:1px solid var(--line);background:rgba(255,255,255,.045);padding:14px 16px;border-radius:5px 18px 18px 18px;color:#e8e7f0;font-size:13px;line-height:1.72;overflow-wrap:anywhere}.user .bubble{background:linear-gradient(140deg,rgba(107,86,207,.28),rgba(45,134,169,.15));border-color:rgba(152,131,255,.19);border-radius:18px 5px 18px 18px;color:#f7f5ff}.bubble p{margin:0 0 10px}.bubble p:last-child{margin-bottom:0}.bubble h1,.bubble h2,.bubble h3{font-family:Manrope;margin:13px 0 7px}.bubble ul,.bubble ol{padding-left:22px}.bubble code{font-family:ui-monospace,monospace;font-size:12px;background:rgba(0,0,0,.27);padding:2px 5px;border-radius:5px}.bubble pre{position:relative;overflow:auto;background:#090912;border:1px solid var(--line);border-radius:12px;padding:42px 14px 14px}.code-copy{position:absolute;top:8px;right:8px;border:1px solid var(--line);background:#1b1b2a;color:#c9c6dc;border-radius:7px;padding:5px 8px;font-size:9px}.bubble pre code{background:transparent;padding:0}.bubble a{color:#8ad7ff}.message-tools{display:flex;gap:6px;margin:7px 2px 0;opacity:.75}.message-tools button{background:transparent;border:0;color:#8f8ea2;font-size:10px;padding:4px 7px}.message-tools button:hover{color:white}.message-download{align-self:center;padding:4px 7px;color:#aebcff;font-size:10px;text-decoration:none}.message-download:hover{text-decoration:underline}.generated-image{display:block;max-width:min(100%,560px);max-height:560px;border-radius:13px;margin-top:10px;border:1px solid var(--line)}.audio-player{width:min(460px,100%);display:block;margin-top:9px}.typing{display:flex;gap:5px;padding:8px 3px}.typing i{width:6px;height:6px;border-radius:50%;background:#bcaaff;animation:pulse 1s infinite ease-in-out}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes pulse{0%,70%,100%{opacity:.3;transform:translateY(0)}35%{opacity:1;transform:translateY(-4px)}}.composer-wrap{padding:12px 24px max(18px,env(safe-area-inset-bottom));flex:none;background:linear-gradient(0deg,#090912 65%,rgba(9,9,18,.78),transparent);z-index:4}.composer{width:min(850px,100%);margin:0 auto;border:1px solid rgba(160,143,255,.22);background:rgba(21,20,35,.93);border-radius:22px;padding:10px 11px 9px;box-shadow:0 12px 50px rgba(0,0,0,.25),0 0 35px rgba(119,94,214,.07)}.composer-top{display:flex;align-items:center;gap:8px}.composer textarea{width:100%;resize:none;max-height:150px;min-height:36px;border:0;outline:0;background:transparent;color:#f6f4ff;padding:8px 9px;font-size:13px;line-height:1.5}.composer textarea::placeholder{color:#89889e}.composer-bottom{display:flex;align-items:center;justify-content:space-between;padding:4px 3px 0}.composer-tools{display:flex;align-items:center;gap:5px}.tool-btn{height:32px;padding:0 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#aeadc0;font-size:11px}.tool-btn:hover{background:rgba(255,255,255,.07);color:white}.style-select{height:30px;max-width:86px;border:1px solid var(--line);border-radius:9px;background:#11111d;color:#c8c5da;padding:0 5px;font-size:10px}.style-select:disabled{opacity:.5}.tool-btn .sym{font-size:15px;margin-right:5px}.send-btn{height:39px;width:42px;border:0;border-radius:13px;background:var(--lime);color:#10120a;font-size:19px;font-weight:900;box-shadow:0 4px 18px rgba(203,255,69,.17)}.send-btn:disabled{opacity:.4;cursor:not-allowed}.composer-note{text-align:center;color:#77768b;font-size:9px;margin-top:9px}.attachment-chip{display:none;align-items:center;gap:8px;margin:3px 5px 8px;padding:8px 10px;background:rgba(255,255,255,.06);border-radius:10px;font-size:11px;color:#d6d2e8}.attachment-chip button{border:0;background:transparent;color:#aaa;font-size:15px;margin-left:auto}.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#29283a;border:1px solid var(--line);border-radius:12px;padding:10px 15px;font-size:12px;z-index:80;transition:.2s;box-shadow:0 8px 30px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);background:#141421;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 25px 90px #0009;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modal-head h2{font:800 18px Manrope;margin:0}.close-btn{height:31px;width:31px;border:1px solid var(--line);border-radius:9px;background:#ffffff08}.modal-copy{font-size:12px;color:#aaa9bc;line-height:1.65}.provider-list{display:grid;gap:9px;margin-top:16px}.provider-row{border:1px solid var(--line);border-radius:13px;padding:12px 13px;display:flex;justify-content:space-between;gap:10px;align-items:center}.provider-row strong{font-size:12px}.provider-row small{display:block;color:#9493a8;font-size:10px;margin-top:4px}.status-tag{font-size:9px;border-radius:100px;padding:5px 8px;background:rgba(255,196,93,.1);color:#ffd18b;white-space:nowrap}.status-tag.ready{background:rgba(102,222,160,.1);color:#85e8b2}.form-row{display:grid;gap:6px;margin:12px 0}.form-row label{font-size:11px;color:#aaa9bd}.form-row input,.form-row select,.form-row textarea{border:1px solid var(--line);background:#0c0c16;color:#eee;border-radius:11px;padding:11px;font-size:12px;width:100%}.form-row textarea{min-height:100px;resize:vertical}.primary-action{border:0;border-radius:12px;background:var(--lime);color:#10120a;font-weight:800;padding:11px 16px;font-size:12px}.secondary-action{border:1px solid var(--line);background:#ffffff08;border-radius:12px;padding:10px 14px;font-size:11px}.voice-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mobile-overlay{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:900px){:root{--sidebar:240px}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 18px}}
+@media(max-width:650px){.app{grid-template-columns:1fr}.sidebar{position:fixed;inset:0 auto 0 0;width:min(290px,84vw);transform:translateX(-105%);transition:transform .25s;box-shadow:20px 0 60px #0008}.sidebar.open{transform:translateX(0)}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:15}.menu-btn{display:inline-grid;place-items:center}.topbar{height:60px;padding:0 13px}.page-title{font-size:14px}.model-badge{font-size:9px;padding:5px 8px}.top-icon{width:34px;height:34px}.welcome{width:calc(100% - 30px);padding:24px 0 30px}.orb{width:84px;height:84px;border-radius:28px;margin-bottom:20px}.orb-core{width:43px;height:43px}.orb:before{border-radius:32px}.welcome h1{font-size:34px}.welcome-sub{font-size:12px;margin:13px 0 22px}.tool-grid{gap:9px}.tool-card{min-height:105px;padding:13px}.tool-card strong{font-size:11px}.suggestions{margin-top:16px}.suggestion{font-size:10px;padding:8px 10px}.chat-view{padding:19px 12px}.chat-inner{gap:18px}.message{gap:8px}.message-avatar{width:29px;height:29px;border-radius:10px;font-size:10px}.message-body{max-width:calc(100% - 37px)}.bubble{padding:11px 12px;font-size:12px}.composer-wrap{padding:8px 10px max(12px,env(safe-area-inset-bottom))}.composer{border-radius:18px;padding:7px 8px}.composer textarea{font-size:12px}.tool-btn{padding:0 7px;font-size:10px}.tool-btn .sym{margin-right:3px}.composer-note{font-size:8px}.voice-form-grid{grid-template-columns:1fr}}
+@media(max-height:720px) and (min-width:651px){.welcome{padding:12px 0 24px}.orb{width:75px;height:75px;margin-bottom:15px}.orb-core{width:39px;height:39px}.welcome-sub{margin:10px 0 18px}.tool-card{min-height:96px;padding:12px}.suggestions{margin-top:14px}}
+.app{grid-template-rows:minmax(0,1fr)}.main{min-height:0;overflow:hidden}.welcome{min-height:0}.welcome>*{flex-shrink:0}.bubble table{display:block;overflow:auto;border-collapse:collapse}.bubble td{border:1px solid var(--line);padding:5px 8px}.history-row{display:flex;flex:none}.history-row .history-item{min-width:0}.history-act{border:0;background:none;color:#9595aa;min-width:28px}#chatSearch{width:100%;margin-bottom:6px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#0c0c16;color:#eee;font-size:12px}
+.sidebar{overflow-y:auto}.history-list{min-height:110px}@media(max-height:720px){.plan-card{display:none}}
+@media(max-width:420px){.page-title,.model-badge{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">F</div><div><div class="brand-name">FACTYSE AI</div><div class="brand-sub">INTELLIGENCE WORKSPACE</div></div></div>
+    <button class="new-chat" id="newChatBtn"><span class="plus">＋</span> New conversation</button>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-btn active" data-tool="chat"><span class="nav-icon">✦</span> AI Assistant</button>
+    <button class="nav-btn" data-tool="image"><span class="nav-icon">◈</span> Image Studio</button>
+    <button class="nav-btn" data-tool="voice"><span class="nav-icon">◖</span> Voice Studio</button>
+    <button class="nav-btn" data-tool="pdf"><span class="nav-icon">▤</span> Read a PDF</button>
+    <button class="nav-btn" data-tool="helper"><span class="nav-icon">✧</span> Situation Helper</button>
+    <div class="side-label">RECENT CHATS</div>
+    <input id="chatSearch" type="search" placeholder="Search chats" aria-label="Search chats"><div class="history-list" id="historyList"><div style="font-size:11px;color:#74738a;padding:8px 12px">Your conversations will appear here.</div></div>
+    <div class="side-spacer"></div>
+    <div class="plan-card"><strong>One workspace. Many possibilities.</strong><p>Ask questions, explore ideas, read documents and create with FACTYSE AI.</p></div>
+    <div class="profile"><div class="avatar">F</div><div><div class="profile-name">FACTYSE AI</div><div class="profile-caption">TRI-FACTYSE workspace</div></div></div>
+  </aside>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left"><button class="top-icon menu-btn" id="menuBtn" aria-label="Open menu">☰</button><div class="page-title">Your AI workspace</div><span class="model-badge">FREE-TIER MULTI-AI ENGINE</span></div>
+      <div class="top-actions"><button class="top-icon deep-toggle" id="deepBtn" title="Turn Deep Review on" aria-pressed="false">DEEP REVIEW</button><button class="top-icon" id="modelsBtn" title="AI model setup" aria-label="AI model setup">◎</button><button class="top-icon" id="clearBtn" title="Delete current chat" aria-label="Delete current chat">⌫</button></div>
+    </header>
+    <section class="content">
+      <section class="welcome" id="welcome">
+        <div class="orb"><div class="orb-core"></div></div>
+        <div class="eyebrow">MEET YOUR NEW AI WORKSPACE</div>
+        <h1>Make your ideas<br><span class="gradient">go further.</span></h1>
+        <p class="welcome-sub">Hello! I’m FACTYSE AI. Ask questions, solve problems, explore ideas, create images, generate voice and understand your documents.</p>
+        <div class="tool-grid">
+          <button class="tool-card" data-tool="chat"><span class="tool-emoji">✦</span><strong>Ask anything</strong><small>Answers, learning, coding and ideas</small></button>
+          <button class="tool-card" data-tool="image"><span class="tool-emoji">◈</span><strong>Create an image</strong><small>Turn your imagination into visuals</small></button>
+          <button class="tool-card" data-tool="voice"><span class="tool-emoji">◖</span><strong>Generate a voice</strong><small>Turn your script into audio</small></button>
+          <button class="tool-card" data-tool="pdf"><span class="tool-emoji">▤</span><strong>Read a PDF</strong><small>Understand and ask about a document</small></button>
+        </div>
+        <div class="suggestions"><button class="suggestion" data-prompt="Explain a difficult topic in simple steps.">Explain something simply</button><button class="suggestion" data-prompt="Help me think through a difficult situation. Ask only for essential missing details and give practical, safe next steps.">Help me solve a situation</button><button class="suggestion" data-prompt="Give me 5 original project ideas and explain how to start each one.">Give me project ideas</button></div>
+      </section>
+      <section class="chat-view" id="chatView" aria-live="polite"><div class="chat-inner" id="chatInner"></div></section>
+    </section>
+    <footer class="composer-wrap" id="composerWrap">
+      <div class="composer">
+        <div class="attachment-chip" id="attachmentChip"><span>▤</span><span id="attachmentName">Attached file</span><button id="removeAttachment" aria-label="Remove attachment">×</button></div>
+        <div class="composer-top"><textarea id="messageInput" rows="1" maxlength="25000" placeholder="Message FACTYSE AI..." aria-label="Message FACTYSE AI"></textarea></div>
+        <div class="composer-bottom"><div class="composer-tools"><button class="tool-btn" id="attachBtn"><span class="sym">＋</span>Attach</button><button class="tool-btn" id="imageToolBtn"><span class="sym">◈</span>Image</button><button class="tool-btn" id="voiceToolBtn"><span class="sym">◖</span>Voice</button><select class="style-select" id="answerStyleSelect" aria-label="Answer detail level" title="Answer detail level"><option value="detailed">Detailed</option><option value="expert" selected>Expert</option><option value="concise">Concise</option></select></div><button class="send-btn" id="sendBtn" aria-label="Send message">➤</button></div>
+      </div>
+      <div class="composer-note">FACTYSE AI can make mistakes. Complex questions and Deep Review may be sent to Google Gemini or OpenRouter free models. Never share passwords, API keys or confidential information.</div>
+      <input id="fileInput" type="file" accept="application/pdf,image/png,image/jpeg,image/webp,.txt,.md,.csv" hidden>
+    </footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+
+<script type="module">
+/* ================================================================
+   FACTYSE AI — FRONT-END CONNECTOR
+   Keep your existing deployed Chat, Image and Voice Worker URLs here. Provider API keys belong only in Cloudflare Worker Secrets.
+   Do NOT put provider API keys in this HTML file.
+   ================================================================ */
+const CONFIG = {
+  CHAT_WORKER: "https://YOUR-CHAT-WORKER.workers.dev",   // uses POST /chat
+  IMAGE_WORKER: "https://YOUR-IMAGE-WORKER.workers.dev", // uses POST /generate
+  VOICE_WORKER: "https://YOUR-VOICE-WORKER.workers.dev", // uses GET /voices and POST /generate
+  CHAT_MAX_MESSAGES: 10,
+  CHAT_TOTAL_CHAR_BUDGET: 26000,
+  PDF_TEXT_LIMIT: 16000,
+  PDF_FILE_LIMIT: 12 * 1024 * 1024,
+  PDF_MAX_PAGES: 30,
+  IMAGE_FILE_LIMIT: 850 * 1024,
+  STORAGE_KEY: "factyse_ai_chats_v1"
+};
+
+const $ = id => document.getElementById(id);
+const state = {
+  messages: [], currentId: null, chats: [], busy: false, mode: "chat",
+  attachment: null, voiceList: [], audioUrl: null, deepReview: false, answerStyle: "expert", editing: null, removed: new Set(), imageRatio: "1:1"
+};
+
+function buildEndpoint(base, path) {
+  const value = String(base || "").trim();
+  const route = path.startsWith("/") ? path : `/${path}`;
+  if (!value) return "";
+  try {
+    const url = new URL(value);
+    // Accept either the Worker root URL or a copied route URL such as /chat.
+    // Strip only known route suffixes so /health never becomes /chat/health.
+    const prefix = url.pathname.replace(/\/(chat|health|generate|voices)\/?$/i, "").replace(/\/+$/, "");
+    url.pathname = `${prefix}${route}`;
+    url.search = "";
+    url.hash = "";
+    return url.toString();
+  } catch {
+    return `${value.replace(/\/+$/, "")}${route}`;
+  }
+}
+const chatEndpoint = path => buildEndpoint(CONFIG.CHAT_WORKER, path);
+const imageEndpoint = path => buildEndpoint(CONFIG.IMAGE_WORKER, path);
+const voiceEndpoint = path => buildEndpoint(CONFIG.VOICE_WORKER, path);
+const isConfigured = value => {
+  if (typeof value !== "string" || value.includes("YOUR-")) return false;
+  try { const url = new URL(value); return url.protocol === "https:" && Boolean(url.hostname); }
+  catch { return false; }
+};
+async function fetchWithTimeout(url, options = {}, timeoutMs = 90000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new Error("Request timed out. Please try again.")), timeoutMs);
+  options.signal?.addEventListener("abort", () => controller.abort(options.signal.reason));
+  try { return await fetch(url, { ...options, signal: controller.signal }); }
+  finally { clearTimeout(timer); }
+}
+
+function toast(message) {
+  const el = $("toast"); el.textContent = message; el.classList.add("show");
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove("show"), 2800);
+}
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function safeMarkdown(text) {
+  let raw = escapeHTML(text || "");
+  const blocks = [];
+  raw = raw.replace(/```([\w+#.-]*)\n?([\s\S]*?)(?:```|$)/g, (_, lang, code) => {
+    const token = `%%CODE${blocks.length}%%`;
+    blocks.push(`<pre><code>${code.replace(/\n$/, "")}</code></pre>`); return token;
+  });
+  raw = raw.replace(/^#{3,6} (.+)$/gm,"<h3>$1</h3>").replace(/^## (.+)$/gm,"<h2>$1</h2>").replace(/^# (.+)$/gm,"<h1>$1</h1>");
+  const inline = []; raw = raw.replace(/`([^`\n]+)`/g, (_, c) => `\u0001${inline.push(c) - 1}\u0001`).replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)*]+)\)/g, `<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>`).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>");
+  raw = raw.replace(/^\s*[-*] (.+)$/gm,"<li>$1</li>").replace(/(?:<li>[\s\S]*?<\/li>\n?)+/g, match => `<ul>${match}</ul>`);
+  raw = raw.replace(/(?:^\|.*\|[ \t]*(?:\n|$))+/gm, block => `<table>${block.trim().split("\n").filter(r => !/^\|[\s:|-]+\|\s*$/.test(r)).map(r => `<tr>${r.trim().slice(1,-1).split("|").map(c => `<td>${c.trim()}</td>`).join("")}</tr>`).join("")}</table>`);
+  raw = raw.replace(/(?:^\d+\. .+(?:\n|$))+/gm, block => `<ol>${block.trim().split("\n").map(l => `<li>${l.replace(/^\d+\. /,"")}</li>`).join("")}</ol>`);
+  raw = raw.split(/\n{2,}/).map(part => /^(<h[1-3]>|<ul>|<ol>|<table>|<pre>|%%CODE)/.test(part) ? part : `<p>${part.replace(/\n/g,"<br>")}</p>`).join("");
+  raw = raw.replace(/%%CODE(\d+)%%/g, (_, n) => blocks[Number(n)] || "");
+  return raw.replace(/\u0001(\d+)\u0001/g, (_, n) => `<code>${inline[n]}</code>`);
+}
+function setMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tool === mode));
+  if (mode === "image") { $("messageInput").placeholder = "Describe the image you want to create..."; toast("Image Studio selected. Describe your image and press send."); }
+  else if (mode === "voice") { state.mode = "chat"; closeSidebar(); openVoiceModal(); return; }
+  else if (mode === "pdf") { $("fileInput").accept = "application/pdf"; $("fileInput").click(); }
+  else if (mode === "helper") { $("messageInput").placeholder = "Describe the situation you need help with..."; $("messageInput").value = "Help me think through this situation. Please identify the main issue, what I can control, possible options, risks, and practical next steps.\n\nSituation: "; $("messageInput").focus(); }
+  else { $("messageInput").placeholder = "Message FACTYSE AI..."; $("messageInput").focus(); }
+  closeSidebar();
+}
+function showChat() {
+  $("welcome").style.display = "none"; $("chatView").style.display = "block";
+  $("chatView").scrollTop = $("chatView").scrollHeight;
+}
+function showWelcome() {
+  $("welcome").style.display = "flex"; $("chatView").style.display = "none";
+}
+function renderMessages() {
+  const root = $("chatInner"); root.innerHTML = "";
+  state.messages.forEach((msg, index) => {
+    const wrap = document.createElement("article"); wrap.className = `message ${msg.role === "user" ? "user" : "assistant"}`;
+    const avatar = document.createElement("div"); avatar.className = "message-avatar"; avatar.textContent = msg.role === "user" ? "You" : "F";
+    const body = document.createElement("div"); body.className = "message-body";
+    const bubble = document.createElement("div"); bubble.className = "bubble";
+    bubble.innerHTML = safeMarkdown(msg.display || msg.content || "");
+    bubble.querySelectorAll("pre").forEach((pre, codeIndex) => {
+      const code = pre.querySelector("code");
+      if (!code) return;
+      const copyCode = document.createElement("button");
+      copyCode.className = "code-copy"; copyCode.type = "button"; copyCode.textContent = "Copy code";
+      copyCode.addEventListener("click", async () => { await copyText(code.textContent || ""); });
+      pre.appendChild(copyCode);
+    });
+    if (msg.imageData) { const image = document.createElement("img"); image.className = "generated-image"; image.alt = "Image generated by FACTYSE AI"; image.src = msg.imageData; bubble.appendChild(image); }
+    if (msg.audioUrl) { const audio = document.createElement("audio"); audio.className = "audio-player"; audio.controls = true; audio.src = msg.audioUrl; bubble.appendChild(audio); }
+    body.appendChild(bubble);
+    if (msg.role === "assistant") {
+      const actions = document.createElement("div"); actions.className = "message-tools";
+      const copy = document.createElement("button"); copy.textContent = "Copy answer"; copy.addEventListener("click", () => copyText(msg.content || "")); actions.appendChild(copy);
+      const tool = (label, fn) => { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; actions.appendChild(b); };
+      if (index === state.messages.length - 1 && redoable(state.messages[index - 1])) tool("Regenerate", () => redo(index - 1));
+      tool("Read aloud", () => readAloud(msg.content));
+      if (msg.imageData) {
+        const download = document.createElement("a");
+        const mime = (String(msg.imageData).match(/^data:image\/(png|jpeg|webp);/i) || [,"png"])[1].toLowerCase();
+        download.href = msg.imageData; download.download = `factyse-image.${mime === "jpeg" ? "jpg" : mime}`;
+        download.textContent = "Download image"; download.className = "message-download"; actions.appendChild(download);
+      }
+      if (Array.isArray(msg.modelsUnavailable) && msg.modelsUnavailable.length) {
+        const warning = document.createElement("span"); warning.textContent = `Unavailable: ${msg.modelsUnavailable.map(x => x.provider).join(", ")}`;
+        warning.style.cssText = "font-size:9px;color:#c9a66b;align-self:center;padding:4px 6px"; actions.appendChild(warning);
+      }
+      if (Array.isArray(msg.modelsUsed) && msg.modelsUsed.length) {
+        const used = document.createElement("span"); used.textContent = `AI: ${msg.modelsUsed.map(x => [x.provider, x.model && x.model !== "unavailable" ? x.model : ""].filter(Boolean).join(" / ")).filter(Boolean).join(" · ")}`;
+        used.style.cssText = "font-size:9px;color:#9290ad;align-self:center;padding:4px 6px"; actions.appendChild(used);
+      }
+      body.appendChild(actions);
+    }
+    if (msg.role === "user" && redoable(msg)) {
+      const row = document.createElement("div"); row.className = "message-tools";
+      const edit = document.createElement("button"); edit.textContent = "Edit"; edit.onclick = () => startEdit(index);
+      row.append(edit); body.append(row);
+    }
+    wrap.append(avatar, body); root.appendChild(wrap);
+  });
+  if (state.pending && state.pending === state.currentId) showTyping();
+  $("chatView").scrollTop = $("chatView").scrollHeight;
+}
+const redoable = m => m && !m.content.startsWith("Edit this reference image: ");
+function askedText(m) {
+  if (m.content.startsWith("Create an image: ")) return m.content.slice(17);
+  const cut = m.content.lastIndexOf("\n\nUser request: ");
+  return cut < 0 ? m.content : m.content.slice(cut + 16);
+}
+function setBusy(on) {
+  state.busy = on; if (on) state.abort = new AbortController();
+  $("sendBtn").textContent = on ? "■" : "➤"; $("sendBtn").setAttribute("aria-label", on ? "Stop" : "Send message"); $("attachBtn").disabled = on;
+}
+// Replace a turn and everything after it; put the old turns back if the request fails.
+async function redo(i, text) {
+  const msg = state.messages[i];
+  if (state.busy || !msg) return false;
+  const old = askedText(msg), ask = text ?? old, id = state.currentId, backup = state.messages.slice(), meta = state.chats.find(c => c.id === id);
+  state.messages.splice(i); setBusy(true);
+  const ok = msg.content.startsWith("Create an image: ") ? await runImage(ask, null)
+    : await runChat(msg.content.slice(0, msg.content.length - old.length) + ask, msg.doc ? { doc: true, consent: msg.consent, display: `${(msg.display || "").split("\n\n")[0]}\n\n${ask}` } : {});
+  setBusy(false);
+  if (!ok && !state.removed.has(id)) {
+    if (meta && !state.chats.some(c => c.id === id)) state.chats.unshift(meta);
+    saveCurrentChat(id, backup);
+    if (state.currentId === id) { state.messages = backup; showChat(); renderMessages(); }
+  }
+  return ok;
+}
+function startEdit(i) {
+  if (state.busy) return;
+  state.editing = i;
+  const input = $("messageInput"); input.value = askedText(state.messages[i]); input.focus(); input.dispatchEvent(new Event("input"));
+  toast("Editing. Sending replaces this message and the replies after it.");
+}
+function readAloud(text) {
+  if (!window.speechSynthesis) return toast("Read aloud is not supported in this browser.");
+  if (speechSynthesis.speaking) return speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(text.replace(/```[\s\S]*?```/g, " code block ").replace(/[*#`|]/g, ""));
+  const lang = /[\u0600-\u06FF]/.test(text) ? "ur" : "en"; // prefer an on-device voice
+  speech.voice = speechSynthesis.getVoices().find(v => v.localService && v.lang.startsWith(lang)) || null;
+  speechSynthesis.speak(speech);
+}
+function addMessage(role, content, extras = {}) {
+  state.messages.push({ role, content, ...extras });
+  renderMessages(); saveCurrentChat();
+}
+function showTyping() {
+  const root = $("chatInner"); const wrap = document.createElement("article"); wrap.className = "message assistant"; wrap.id = "typingIndicator";
+  const avatar = document.createElement("div"); avatar.className = "message-avatar"; avatar.textContent = "F";
+  const body = document.createElement("div"); body.className = "message-body"; const bubble = document.createElement("div"); bubble.className = "bubble";
+  bubble.innerHTML = '<div class="typing"><i></i><i></i><i></i></div>'; body.appendChild(bubble); wrap.append(avatar, body); root.appendChild(wrap); $("chatView").scrollTop = $("chatView").scrollHeight;
+}
+function removeTyping() { $("typingIndicator")?.remove(); }
+function store() {
+  try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state.chats, (k, v) => k === "imageData" ? undefined : v)); } catch { toast("Chat history is full. Older chats may not be saved."); }
+}
+// Every request is tied to the chat that sent it, never to whichever chat is open later.
+function begin(sent) {
+  state.currentId ||= `chat_${Date.now()}`;
+  state.pending = state.currentId; state.messages.push(sent); saveCurrentChat(); renderMessages();
+  return state.currentId;
+}
+const listFor = id => state.currentId === id ? state.messages : state.chats.find(c => c.id === id)?.messages;
+function deliver(id, msg) {
+  state.pending = null;
+  const list = listFor(id);
+  if (!list) return;
+  list.push(msg); saveCurrentChat(id, list);
+  if (state.currentId === id) renderMessages();
+}
+function fail(id, sent, error) {
+  state.pending = null;
+  const list = listFor(id), i = list ? list.findIndex(m => m.ts === sent.ts) : -1;
+  if (i >= 0) {
+    list.splice(i, 1);
+    if (list.length) saveCurrentChat(id, list);
+    else { state.chats = state.chats.filter(c => c.id !== id); store(); renderHistory(); }
+  }
+  if (state.currentId === id) { renderMessages(); if (!state.messages.length) showWelcome(); }
+  toast(error.name === "AbortError" ? "Stopped." : error.name === "TypeError" ? "Network error. Check your connection and Worker URL." : error.message || "Request failed.");
+}
+function deleteChat(id) {
+  if (!confirm("Delete this chat? This cannot be undone.")) return;
+  if (state.pending === id) state.abort?.abort();
+  state.removed.add(id); state.chats = state.chats.filter(c => c.id !== id); store();
+  if (state.currentId === id) newChat();
+  renderHistory();
+}
+function saveCurrentChat(id = state.currentId, messages = state.messages) {
+  if (!messages.length) return;
+  if (!id) id = state.currentId = `chat_${Date.now()}`;
+  const old = state.chats.find(c => c.id === id);
+  const firstUser = messages.find(m => m.role === "user");
+  const title = (old?.renamed ? old.title : firstUser?.display || firstUser?.content || "New conversation").replace(/\s+/g," ").slice(0,54);
+  const entry = { id, title, renamed: old?.renamed, messages: messages.map(m => ({...m})), updated: Date.now() };
+  const existing = state.chats.findIndex(c => c.id === entry.id);
+  if (existing >= 0) state.chats[existing] = entry; else state.chats.unshift(entry);
+  state.chats.sort((a,b)=>b.updated-a.updated); state.chats = state.chats.slice(0,30);
+  store();
+  renderHistory();
+}
+function loadChats() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || "[]");
+    state.chats = Array.isArray(raw)
+      ? raw.filter(chat => chat && typeof chat.id === "string" && Array.isArray(chat.messages))
+          .map(chat => ({ ...chat, title: String(chat.title || "Conversation"), messages: chat.messages.filter(m => m && ["user", "assistant"].includes(m.role) && typeof m.content === "string") }))
+          .slice(0, 30)
+      : [];
+  } catch { state.chats = []; }
+  renderHistory();
+}
+function renderHistory() {
+  const root = $("historyList"); root.innerHTML = "";
+  if (!state.chats.length) { root.innerHTML = '<div style="font-size:11px;color:#74738a;padding:8px 12px">Your conversations will appear here.</div>'; return; }
+  const q = $("chatSearch").value.toLowerCase();
+  state.chats.filter(c => (c.title + " " + c.messages.map(m => m.content).join(" ")).toLowerCase().includes(q)).forEach(chat => {
+    const button = document.createElement("button"); button.className = "history-item"; button.innerHTML = `<span>◌</span><span>${escapeHTML(chat.title)}</span>`;
+    button.addEventListener("click", () => { state.editing = null; window.speechSynthesis?.cancel(); state.mode = "chat"; document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tool === "chat")); $("messageInput").placeholder = "Message FACTYSE AI..."; state.currentId = chat.id; state.messages = chat.messages.map(m=>({...m})); showChat(); renderMessages(); closeSidebar(); });
+    const row = document.createElement("div"); row.className = "history-row"; row.append(button);
+    const act = (label, name, fn) => { const b = document.createElement("button"); b.className = "history-act"; b.textContent = label; b.setAttribute("aria-label", name); b.onclick = fn; row.append(b); };
+    act("✎", "Rename chat", () => { const t = prompt("Rename chat", chat.title)?.trim(); if (t) { chat.title = t.slice(0, 54); chat.renamed = true; store(); renderHistory(); } });
+    act("×", "Delete chat", () => deleteChat(chat.id));
+    root.appendChild(row);
+  });
+}
+function newChat() { state.editing = null; window.speechSynthesis?.cancel(); state.currentId = null; state.messages = []; state.attachment = null; showAttachment(null); showWelcome(); renderMessages(); $("messageInput").value = ""; $("messageInput").placeholder = "Message FACTYSE AI..."; state.mode = "chat"; document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.tool==="chat")); }
+async function copyText(text) {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(text);
+    toast("Copied to clipboard.");
+  } catch {
+    toast("Copy was blocked by the browser.");
+  }
+}
+function closeSidebar() { $("sidebar").classList.remove("open"); $("mobileOverlay").classList.remove("show"); }
+function showAttachment(file) {
+  state.attachment = file || null; const chip = $("attachmentChip");
+  if (!file) { chip.style.display="none"; $("attachmentName").textContent=""; return; }
+  chip.style.display="flex"; $("attachmentName").textContent = `${file.name} · ${Math.max(1,Math.round(file.size/1024))} KB`;
+}
+async function extractPdfText(file) {
+  if (!file || file.type !== "application/pdf") throw new Error("Please choose a PDF file.");
+  if (file.size > CONFIG.PDF_FILE_LIMIT) throw new Error("This PDF is larger than 12 MB. Please choose a smaller file.");
+  toast("Reading PDF text in your browser...");
+
+  let pdfjs;
+  try {
+    pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+    pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+  } catch (firstError) {
+    try {
+      pdfjs = await import("https://unpkg.com/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+      pdfjs.GlobalWorkerOptions.workerSrc = "https://unpkg.com/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+    } catch {
+      throw new Error("PDF reader could not load. Check your internet connection and try again.");
+    }
+  }
+
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const loadingTask = pdfjs.getDocument({ data: bytes });
+  const pdf = await loadingTask.promise;
+  let output = "";
+  let pagesRead = 0;
+  const pagesToRead = Math.min(pdf.numPages, CONFIG.PDF_MAX_PAGES);
+
+  try {
+    for (let pageNo = 1; pageNo <= pagesToRead; pageNo++) {
+      const page = await pdf.getPage(pageNo);
+      const text = await page.getTextContent();
+      const line = text.items.map(item => item.str || "").join(" ");
+      output += `\n[Page ${pageNo}]\n${line}\n`;
+      pagesRead = pageNo;
+      if (output.length >= CONFIG.PDF_TEXT_LIMIT) break;
+    }
+  } finally {
+    try { await loadingTask.destroy(); } catch { /* PDF parsing may already be closed */ }
+  }
+
+  output = output.trim().slice(0, CONFIG.PDF_TEXT_LIMIT);
+  if (!output) throw new Error("No selectable text was found. This may be a scanned PDF; OCR is not included in this version.");
+  const truncated = pdf.numPages > pagesRead || output.length >= CONFIG.PDF_TEXT_LIMIT;
+  return { text: output, pages: pdf.numPages, pagesRead, truncated };
+}
+function fileToDataURL(file) {
+  return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(new Error("Could not read the image file."));r.readAsDataURL(file);});
+}
+async function runChat(userText, extra = {}) {
+  if (!isConfigured(CONFIG.CHAT_WORKER)) { toast("Add your Chat Worker URL in the CONFIG section first."); return false; }
+  if (userText.length > 25000) { toast("This message, including PDF text, is too long. Shorten the question or use a smaller PDF."); return false; }
+
+  const current = { role: "user", content: userText };
+  let remaining = CONFIG.CHAT_TOTAL_CHAR_BUDGET - userText.length;
+  const retained = [];
+  for (const old of [...state.messages].slice(-CONFIG.CHAT_MAX_MESSAGES + 1).reverse()) {
+    if (remaining <= 0) break;
+    const source = String(old.content || "");
+    const take = Math.min(source.length, remaining, 18000);
+    if (take > 0) {
+      retained.push({ role: old.role, content: take < source.length ? (old.doc ? source.slice(0, take) : source.slice(-take)) : source });
+      remaining -= take;
+    }
+  }
+  const messages = [...retained.reverse(), current];
+  const sent = { ...current, ...extra, ts: Date.now() };
+  const docs = [...state.messages, sent].filter(m => m.doc);
+  const id = begin(sent);
+  try {
+    const response = await fetchWithTimeout(chatEndpoint("/chat"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: state.abort.signal,
+      body: JSON.stringify({ messages, depth: state.deepReview ? "deep" : "auto", answer_style: state.answerStyle, has_document: docs.length > 0, external_consent: docs.length > 0 && docs.every(m => m.consent) })
+    }, 160000);
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || data.success === false) throw new Error(data.error || `Chat Worker returned ${response.status}.`);
+    if (typeof data.answer !== "string" || !data.answer.trim()) throw new Error("The chat Worker returned an empty answer.");
+
+    deliver(id,
+      {
+        role: "assistant",
+        content: data.answer.trim(),
+        modelsUsed: Array.isArray(data.models_used) ? data.models_used : [],
+        modelsUnavailable: Array.isArray(data.models_unavailable) ? data.models_unavailable : [],
+        task: data.task || "general",
+        depth: data.depth || (state.deepReview ? "deep" : "auto"),
+        synthesis: data.synthesis || "",
+        privacyNote: data.privacy_note || ""
+      });
+    return true;
+  } catch (error) {
+    fail(id, sent, error);
+    return false;
+  }
+}
+async function runImage(prompt, referenceFile) {
+  if (!isConfigured(CONFIG.IMAGE_WORKER)) { toast("Add your Image Worker URL in the CONFIG section first."); return false; }
+  const sent = { role: "user", content: `${referenceFile ? "Edit this reference image: " : "Create an image: "}${prompt}`, ts: Date.now() };
+  const id = begin(sent);
+  try {
+    const body = { prompt, ratio: state.imageRatio || "1:1" };
+    if (referenceFile) {
+      if (referenceFile.size > CONFIG.IMAGE_FILE_LIMIT) throw new Error("Reference image is too large. Choose an image under 850 KB for this Worker limit.");
+      body.image = await fileToDataURL(referenceFile);
+      body.keep = true;
+    }
+    const response = await fetchWithTimeout(imageEndpoint("/generate"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: state.abort.signal,
+      body: JSON.stringify(body)
+    }, 150000);
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.success || !data.image) throw new Error(data.error || `Image Worker returned ${response.status}.`);
+    deliver(id,
+      { role: "assistant", content: `Image created with ${data.model || "the image model"}.`, imageData: data.image });
+    return true;
+  } catch (error) {
+    fail(id, sent, error);
+    return false;
+  }
+}
+async function handleSend() {
+  const input = $("messageInput");
+  const raw = input.value.trim();
+  if (!raw || state.busy) return;
+  if (state.editing != null) {
+    const i = state.editing, id = state.currentId; state.editing = null; input.value = ""; input.style.height = "auto";
+    if (!await redo(i, raw) && state.currentId === id) { state.editing = i; input.value ||= raw; }
+    return;
+  }
+
+  const file = state.attachment;
+  if (state.mode === "image" && file && !file.type.startsWith("image/")) {
+    toast("Image Studio accepts an image reference, not a PDF. Switch to chat to read the PDF.");
+    return;
+  }
+
+  input.value = "";
+  input.style.height = "auto";
+  showChat();
+  state.busy = true; // Lock immediately, including while PDF.js is loading/extracting.
+  state.abort = new AbortController();
+  const openedIn = state.messages;
+  $("sendBtn").textContent = "■"; $("sendBtn").setAttribute("aria-label", "Stop");
+  $("attachBtn").disabled = true;
+  let completed = false;
+
+  try {
+    let userText = raw, extra = {};
+    if (file && !file.type.startsWith("image/") && state.mode !== "image") {
+      const pdf = file.type === "application/pdf" ? await extractPdfText(file) : await extractText(file);
+      if (state.abort.signal.aborted || state.messages !== openedIn) throw new Error("Not sent: stopped or chat changed.");
+      extra = { doc: true, display: `📎 ${file.name}${pdf.truncated ? " (only part of the file was read)" : ""}\n\n${raw}`, consent: confirm("Let external reviewers (Google Gemini / OpenRouter) see this document?\n\nCancel = use only your Cloudflare Gemma model.") };
+      const pageNote = pdf.truncated
+        ? `Only the first ${pdf.pagesRead} pages or the first ${CONFIG.PDF_TEXT_LIMIT.toLocaleString()} characters were extracted; the PDF is longer.`
+        : `Extracted text from ${pdf.pagesRead} pages.`;
+      userText = `Use the following document text as source material. Answer from the document and say clearly when it does not contain the answer. Cite page labels in your answer where possible.\n\nDOCUMENT: ${file.name} (${pdf.pages} total pages). ${pageNote}\n\n${pdf.text}\n\nUser request: ${raw}`;
+    }
+
+    if (state.mode === "image") {
+      completed = await runImage(raw, file && file.type.startsWith("image/") ? file : null);
+    } else if (file && file.type.startsWith("image/")) {
+      toast("Image editing is available in Image Studio. Switching to Image Studio.");
+      setMode("image");
+      completed = await runImage(raw, file);
+    } else {
+      completed = await runChat(userText, extra);
+    }
+  } catch (error) {
+    toast(error.message || "Could not process this message.");
+  } finally {
+    state.busy = false;
+    $("sendBtn").textContent = "➤"; $("sendBtn").setAttribute("aria-label", "Send message");
+    $("attachBtn").disabled = false;
+    if (completed && state.attachment === file) showAttachment(null);
+    else if (!completed) {
+      input.value ||= raw; // Keep the user's draft so a failed request can be retried.
+      input.style.height = "auto";
+      input.style.height = `${Math.min(input.scrollHeight, 150)}px`;
+      if (file) showAttachment(file);
+    }
+  }
+}
+async function extractText(file) {
+  if (file.size > CONFIG.PDF_FILE_LIMIT) throw new Error("This file is larger than 12 MB.");
+  const all = (await file.text()).trim();
+  if (!all) throw new Error("This file is empty.");
+  return { text: all.slice(0, CONFIG.PDF_TEXT_LIMIT), pages: 1, pagesRead: 1, truncated: all.length > CONFIG.PDF_TEXT_LIMIT };
+}
+async function loadVoices() {
+  if (!isConfigured(CONFIG.VOICE_WORKER)) throw new Error("Add your Voice Worker URL in CONFIG first.");
+  const response = await fetchWithTimeout(voiceEndpoint("/voices"), { method: "GET" }, 45000); const data = await response.json().catch(()=>({}));
+  if (!response.ok || !data.success || !Array.isArray(data.voices)) throw new Error(data.error || "Could not load voices.");
+  state.voiceList=data.voices; return data.voices;
+}
+function openModal(content) { $("modal").innerHTML=content; $("modalBackdrop").classList.add("open"); $("modal").setAttribute("role","dialog"); $("modal").querySelector(".close-btn")?.focus(); }
+function closeModal() { $("modalBackdrop").classList.remove("open"); }
+async function openVoiceModal() {
+  openModal(`<div class="modal-head"><h2>Voice Studio</h2><button class="close-btn" id="modalClose">×</button></div><p class="modal-copy">Turn your script into audio using the voices available to your ElevenLabs account.</p><div class="form-row"><label for="voiceText">Your script</label><textarea id="voiceText" maxlength="2000" placeholder="Type the words you want FACTYSE AI to speak..."></textarea></div><div class="voice-form-grid"><div class="form-row"><label for="voiceSelect">Voice</label><select id="voiceSelect"><option>Loading voices...</option></select></div><div class="form-row"><label for="languageMode">Pronunciation</label><select id="languageMode"><option value="auto">Auto detect</option><option value="english">English</option><option value="urdu">Urdu</option><option value="roman_urdu">Roman Urdu</option></select></div></div><div class="form-row"><label for="voiceStability">Voice stability</label><input id="voiceStability" type="range" min="0" max="1" step="0.01" value="0.48"></div><div style="display:flex;gap:8px;align-items:center"><button class="primary-action" id="generateVoiceBtn">Generate voice</button><span id="voiceStatus" class="modal-copy"></span></div><div id="voiceResult"></div>`);
+  $("modalClose").onclick=closeModal;
+  try { const voices=await loadVoices(); const select=$("voiceSelect"); if(!select)return; select.innerHTML=""; voices.forEach(v=>{const o=document.createElement("option");o.value=v.voice_id;o.textContent=v.name+(v.category?` · ${v.category}`:"");select.appendChild(o);}); if(!voices.length)select.innerHTML='<option value="">No voices available</option>'; }
+  catch(error) { if(!$("voiceSelect"))return; $("voiceSelect").innerHTML='<option value="">Could not load voices</option>'; $("voiceStatus").textContent=error.message; }
+  $("generateVoiceBtn").onclick=generateVoice;
+}
+async function generateVoice() {
+  const text=$("voiceText").value.trim(), voice_id=$("voiceSelect").value;
+  if(!text){toast("Enter a script first.");return;} if(!voice_id){toast("Select an available voice.");return;}
+  const button=$("generateVoiceBtn"); button.disabled=true; button.textContent="Generating..."; $("voiceStatus").textContent="Creating audio...";
+  try {
+    const response=await fetchWithTimeout(voiceEndpoint("/generate"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,voice_id,language_mode:$("languageMode").value,stability:Number($("voiceStability").value),similarity_boost:0.82,output_format:"mp3_44100_128"})},120000);
+    if(!response.ok){const err=await response.json().catch(()=>({}));throw new Error(err.error||`Voice Worker returned ${response.status}.`);}
+    const blob=await response.blob(); if(!blob.size)throw new Error("The voice service returned an empty audio file.");
+    if(!$("voiceResult"))return; if(state.audioUrl)URL.revokeObjectURL(state.audioUrl);state.audioUrl=URL.createObjectURL(blob);
+    $("voiceResult").innerHTML=''; const audio=document.createElement("audio");audio.className="audio-player";audio.controls=true;audio.src=state.audioUrl;$("voiceResult").appendChild(audio);
+    const download=document.createElement("a");download.href=state.audioUrl;download.download="factyse-voice.mp3";download.textContent="Download audio";download.style="display:inline-block;color:#bdb1ff;font-size:11px;margin-top:10px";$("voiceResult").appendChild(download);
+    $("voiceStatus").textContent="Audio ready.";
+  } catch(error){const s=$("voiceStatus");if(s)s.textContent=error.message;}
+  finally{button.disabled=false;button.textContent="Generate voice";}
+}
+function openModelsModal() {
+  openModal(`<div class="modal-head"><h2>FACTYSE AI · Free Model Network</h2><button class="close-btn" id="modalClose">×</button></div><p class="modal-copy">Checking your deployed Chat Worker. A configured key does not guarantee that a provider quota is available. This build uses free-route safeguards: OpenRouter uses only <b>openrouter/free</b>, there is no paid fallback, and Groq is not called. Your Cloudflare and Google account plans still control any over-quota charges.</p><div class="provider-list" id="providerStatus"><div class="provider-row"><div><strong>Checking providers…</strong><small>Connecting to your Chat Worker health endpoint.</small></div><span class="status-tag">CHECKING</span></div></div><p class="modal-copy" style="margin-top:14px"><b>Auto:</b> Gemma handles normal chat; one configured reviewer may be used for a complex task. <b>Deep Review:</b> Gemini and OpenRouter Free can independently review the answer before Gemma's final synthesis, when both are configured and available.</p><p class="modal-copy">Gemini is enabled only after you set <code>GEMINI_FREE_TIER_CONFIRMED=true</code> in Worker Variables, and only if your Google AI Studio project really has Free Tier access with no billing-enabled paid usage. OpenRouter's free router may choose different available models (including models from Meta or NVIDIA); the exact model is shown below each answer. Avoid sending confidential content to external providers.</p>`);
+  $("modalClose").onclick = closeModal;
+  if (!isConfigured(CONFIG.CHAT_WORKER)) {
+    $("providerStatus").innerHTML = '<div class="provider-row"><div><strong>Chat Worker URL missing</strong><small>Set CHAT_WORKER in the HTML CONFIG section.</small></div><span class="status-tag">NOT SET</span></div>';
+    return;
+  }
+  fetchWithTimeout(chatEndpoint("/health"), { method: "GET" }, 12000)
+    .then(r => r.json().then(data => ({ ok: r.ok, data })))
+    .then(({ ok, data }) => {
+      const root = $("providerStatus"); if (!root) return;
+      if (!ok || !data.providers) throw new Error(data.error || "Health check failed.");
+      const items = [
+        ["gemma", "Cloudflare · Gemma 4", "Primary AI and final answer synthesis"],
+        ["gemini", "Google · Gemini 3.5 Flash-Lite", "Extra reviewer; enabled only after Free Tier confirmation"],
+        ["openrouter", "OpenRouter · Free Router", "Dynamic free models only; no paid fallback"],
+        ["groq", "Groq", "Intentionally disabled to prevent paid API usage"]
+      ];
+      root.innerHTML = items.map(([key, title, desc]) => {
+        const p = data.providers[key] || {};
+        let status = "NOT CONFIGURED", cls = "";
+        if (key === "groq") status = p.key_present ? "KEY SET · NOT USED" : "DISABLED · $0 POLICY";
+        else if (key === "gemini" && p.key_present && !p.configured) status = "KEY SET · FREE CHECK NEEDED";
+        else if (p.configured) { status = key === "openrouter" ? "FREE KEY SET · QUOTA UNVERIFIED" : "CONFIGURED · QUOTA UNVERIFIED"; cls = "ready"; }
+        const extra = p.model ? ` · ${p.model}` : "";
+        return `<div class="provider-row"><div><strong>${escapeHTML(title)}</strong><small>${escapeHTML(desc)}${escapeHTML(extra)}</small></div><span class="status-tag ${cls}">${escapeHTML(status)}</span></div>`;
+      }).join("");
+      const policy = data.billing_policy || {};
+      const note = document.createElement("p");
+      note.className = "modal-copy";
+      note.textContent = `Routing policy: ${policy.mode || "unknown"} · OpenRouter paid fallback: ${policy.paid_fallback === false ? "OFF" : "check Worker"}.`;
+      root.appendChild(note);
+    })
+    .catch(error => {
+      const root = $("providerStatus");
+      if (root) root.innerHTML = `<div class="provider-row"><div><strong>Could not read Worker status</strong><small>${escapeHTML(error.message || "Unknown error")}</small></div><span class="status-tag">OFFLINE</span></div>`;
+    });
+}
+
+// UI events
+document.querySelectorAll("[data-tool]").forEach(el=>el.addEventListener("click",()=>setMode(el.dataset.tool)));
+document.querySelectorAll("[data-prompt]").forEach(el=>el.addEventListener("click",()=>{$("messageInput").value=el.dataset.prompt;showChat();$("messageInput").focus();}));
+$("newChatBtn").addEventListener("click",newChat);$("clearBtn").addEventListener("click",()=>state.currentId?deleteChat(state.currentId):newChat());$("chatSearch").addEventListener("input",renderHistory);$("modelsBtn").addEventListener("click",openModelsModal);
+$("deepBtn").addEventListener("click",()=>{state.deepReview=!state.deepReview;$("deepBtn").classList.toggle("active",state.deepReview);$("deepBtn").setAttribute("aria-pressed",String(state.deepReview));$("deepBtn").title=state.deepReview?"Deep Review is ON — uses both configured free reviewers":"Turn Deep Review on";toast(state.deepReview?"Deep Review enabled. Both configured free reviewers may be used.":"Auto mode enabled. Provider usage is reduced.");});
+$("sendBtn").addEventListener("click",()=>state.busy?state.abort?.abort():handleSend());
+$("answerStyleSelect")?.addEventListener("change",e=>{state.answerStyle=e.target.value;toast(`Answer style: ${e.target.options[e.target.selectedIndex].text}`);});
+$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();handleSend();}});
+$("messageInput").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=`${Math.min(e.target.scrollHeight,150)}px`;});
+$("attachBtn").addEventListener("click",()=>{$("fileInput").accept="application/pdf,image/png,image/jpeg,image/webp,.txt,.md,.csv";$("fileInput").click();});
+$("imageToolBtn").addEventListener("click",()=>setMode("image"));$("voiceToolBtn").addEventListener("click",()=>openVoiceModal());
+$("fileInput").addEventListener("change",e=>{const file=e.target.files?.[0];if(file){if(file.type==="application/pdf"||file.type.startsWith("image/")||/\.(txt|md|csv)$/i.test(file.name)){showAttachment(file);if(file.type.startsWith("image/"))setMode("image");}else toast("Choose a PDF, PNG, JPG or WebP file.");}e.target.value="";});
+$("removeAttachment").addEventListener("click",()=>showAttachment(null));
+$("menuBtn").addEventListener("click",()=>{$("sidebar").classList.add("open");$("mobileOverlay").classList.add("show");});$("mobileOverlay").addEventListener("click",closeSidebar);
+$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeSidebar();}});
+
+loadChats();
+</script>
+</body>
+</html>

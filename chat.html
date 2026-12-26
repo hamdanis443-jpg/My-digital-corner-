@@ -524,27 +524,85 @@ ${userPrompt}
   return data.answer.trim();
 }  
 async function runImage(prompt, referenceFile) {
-  if (!isConfigured(CONFIG.IMAGE_WORKER)) { toast("Add your Image Worker URL in the CONFIG section first."); return false; }
-  const sent = { role: "user", content: `${referenceFile ? "Edit this reference image: " : "Create an image: "}${prompt}`, ts: Date.now() };
+  if (!isConfigured(CONFIG.IMAGE_WORKER)) {
+    toast("Image Worker URL is not configured.");
+    return false;
+  }
+
+  const sent = {
+    role: "user",
+    content: `${referenceFile ? "Edit this reference image: " : "Create an image: "}${prompt}`,
+    ts: Date.now()
+  };
+
   const id = begin(sent);
+
   try {
-    const body = { prompt, ratio: state.imageRatio || "1:1" };
+    let improvedPrompt = prompt;
+
+    // Ask FACTYSE Chat AI to improve the image prompt.
+    if (!referenceFile) {
+      try {
+        toast("FACTYSE AI is improving your image prompt...");
+        improvedPrompt = await enhanceImagePrompt(prompt);
+      } catch (error) {
+        if (state.abort?.signal.aborted) throw error;
+
+        // If Chat AI is unavailable, use the original prompt.
+        toast("Prompt enhancement unavailable. Using your original prompt.");
+        improvedPrompt = prompt;
+      }
+    }
+
+    if (state.abort?.signal.aborted) {
+      throw new DOMException("Request stopped.", "AbortError");
+    }
+
+    toast("Creating your image...");
+
+    const body = {
+      prompt: improvedPrompt,
+      ratio: state.imageRatio || "1:1"
+    };
+
     if (referenceFile) {
-      if (referenceFile.size > CONFIG.IMAGE_FILE_LIMIT) throw new Error("Reference image is too large. Choose an image under 850 KB for this Worker limit.");
+      if (referenceFile.size > CONFIG.IMAGE_FILE_LIMIT) {
+        throw new Error(
+          "Reference image is too large. Choose an image under 850 KB."
+        );
+      }
+
       body.image = await fileToDataURL(referenceFile);
       body.keep = true;
     }
-    const response = await fetchWithTimeout(imageEndpoint("/generate"), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: state.abort.signal,
-      body: JSON.stringify(body)
-    }, 150000);
+
+    const response = await fetchWithTimeout(
+      imageEndpoint("/generate"),
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: state.abort.signal,
+        body: JSON.stringify(body)
+      },
+      150000
+    );
+
     const data = await response.json().catch(() => ({}));
-    if (!response.ok || !data.success || !data.image) throw new Error(data.error || `Image Worker returned ${response.status}.`);
-    deliver(id,
-      { role: "assistant", content: `Image created with ${data.model || "the image model"}.`, imageData: data.image });
+
+    if (!response.ok || !data.success || !data.image) {
+      throw new Error(
+        data.error || `Image Worker returned ${response.status}.`
+      );
+    }
+
+    deliver(id, {
+      role: "assistant",
+      content: `Your image has been created using ${data.model || "the image model"}.`,
+      imageData: data.image
+    });
+
     return true;
+
   } catch (error) {
     fail(id, sent, error);
     return false;
